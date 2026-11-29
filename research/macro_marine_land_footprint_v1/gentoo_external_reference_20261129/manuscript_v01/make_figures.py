@@ -71,7 +71,7 @@ def main(inputs,out):
     a.set_title("b  Linear redundancy",loc="left",fontweight="bold")
     d=[x["metrics"]["p100"] for x in matched]
     pointplot(axes[2],[f"{s} ({x['matched_tiles']})" for s,x in zip(NAMES,matched)],[x["difference"] for x in d],[x["lobo_min"] for x in d],[x["lobo_max"] for x in d],"Recorded minus matched P100 (pp)","c  Local breeding geography")
-    axes[2].text(.02,.02,"Ranges: leave-one-block-out, not CIs",transform=axes[2].transAxes,fontsize=8)
+    axes[2].set_xlabel("Recorded minus matched P100 (pp)\nLOBO ranges, not confidence intervals",fontsize=9)
     save(fig,"Fig1_present_marine_geography")
     # Figure 2: different physical and biological estimands, separate scales.
     n=snapshot("npp_results.csv").set_index("outcome");f=snapshot("foodweb_results.csv");k=snapshot("krill_results.csv")
@@ -128,7 +128,7 @@ def main(inputs,out):
     for i,m in enumerate(MODELS):
         d=s.query("model==@m and weighting=='tile'").set_index("species").loc[SPECIES]
         ax.scatter(d.future,np.arange(3)+(i-1)*.17,label=SHORT[i],color=COLORS[i],s=40)
-    ax.set_yticks(range(3),[f"{n} ({c})" for n,c in zip(NAMES,[31,62,37])]);ax.invert_yaxis();ax.set_xlim(-3,103);ax.set_xlabel("Novel recorded tiles (%)");ax.legend(fontsize=8,loc="lower right")
+    ax.set_yticks(range(3),[f"{n} ({c})" for n,c in zip(NAMES,[31,62,37])]);ax.invert_yaxis();ax.set_xlim(-3,103);ax.set_xlabel("Novel recorded tiles (%)");ax.legend(fontsize=8,loc="center left",bbox_to_anchor=(.03,.42),frameon=False)
     ax.set_title("a  Recorded ranges",loc="left",fontweight="bold")
     ax=axs[1]
     for i,m in enumerate(MODELS):
@@ -137,14 +137,14 @@ def main(inputs,out):
         for y,x1,x2 in zip(yy,r.future,v.future):ax.plot([x1,x2],[y,y],color=COLORS[i],lw=1)
         ax.scatter(r.future,yy,color=COLORS[i],s=30);ax.scatter(v.future,yy,facecolors="white",edgecolors=COLORS[i],s=30)
     ax.set_yticks(range(3),NAMES);ax.invert_yaxis();ax.set_xlim(-3,103);ax.set_xlabel("Novel tiles (%), equal block weights");ax.set_title("b  Recorded vs local background",loc="left",fontweight="bold")
-    ax.text(.02,.02,"Filled: recorded; open: background",transform=ax.transAxes,fontsize=8)
+    ax.set_xlabel("Novel tiles (%), equal block weights\nFilled: recorded; open: background",fontsize=9)
     ax=axs[2];pairs=["ADPE-CHPE","ADPE-GEPE","CHPE-GEPE"]
     ax.axvline(0,ls="--",lw=.8,color=".5")
     for i,m in enumerate(MODELS):
         d=cb.query("model==@m").set_index("pair").loc[pairs];y=np.arange(3)+(i-1)*.18
         ax.errorbar(d.delta,y,xerr=np.maximum(0,np.array([d.delta-d.delta_lobo_min,d.delta_lobo_max-d.delta])),fmt="o",capsize=3,color=COLORS[i],ms=4)
     ax.set_yticks(range(3),["Adélie − chinstrap (3)","Adélie − gentoo (4)","Chinstrap − gentoo (4)"]);ax.invert_yaxis();ax.set_xlabel("Difference in novelty change (pp)");ax.set_title("c  Common-region contrasts",loc="left",fontweight="bold")
-    ax.text(.02,.02,"LOBO ranges; discriminating blocks in ()",transform=ax.transAxes,fontsize=8)
+    ax.set_xlabel("Difference in novelty change (pp)\nLOBO ranges; discriminating blocks in ()",fontsize=9)
     save(fig,"Fig4_species_geography")
     (out/"receipt.json").write_text(json.dumps({"status":"FIGURES_FROM_PINNED_OUTPUTS","input_sha256":PINS,"input_git_blobs":BLOBS,"figure_files":sorted(p.name for p in out.glob("*") if p.suffix in [".png",".svg"]),"note":"Fig2a colony scale values from V38b decision 63e53748; distinct designs, no direct coefficient comparison test. Maps show sampled tile centers in EPSG:3031, not continuous coast. LOBO ranges in F1/F4 not CIs."},indent=2))
 if __name__=="__main__":
