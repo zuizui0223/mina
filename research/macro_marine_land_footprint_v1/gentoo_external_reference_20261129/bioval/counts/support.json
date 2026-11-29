@@ -1,0 +1,456 @@
+{
+  "release": {
+    "version": "5.0",
+    "release_date": "2026-10-21",
+    "citation": "Oceanites, Inc. (2026). MAPPPD: census counts of Antarctic and sub-Antarctic breeding penguins. MAPPPD version 5.0. https://www.penguinmap.com",
+    "doi": "",
+    "release_notes_html": "<p data-block-key=\"hoxh1\">MAPPPD version 5.0 includes a full redesign of the interface to modernize. On the backend we have added updated security and checks on data quality, and and now added a full API for accessing the data. </p>",
+    "changelog_url": "",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  "pins": {
+    "release.json": [
+      "release/?format=json",
+      "8f676f6498b1bc79708a67fb05d4ac8ee73249444e85402af87f6a3c64280a65"
+    ],
+    "sites.csv": [
+      "sites/?format=csv",
+      "36059537701069c934227148d32296368943b978b988fb415e07873e48c5ae34"
+    ],
+    "p1.csv": [
+      "observations/?format=csv&page_size=5000&page=1",
+      "cd751e43ab61d57a6e7d3c7e918d673cf699392ac4bfccd546d29b99ea62f075"
+    ],
+    "p2.csv": [
+      "observations/?format=csv&page_size=5000&page=2",
+      "c2b054fb687d13eb93e67d48a2b492cd47c94ccdef75b562680b770ad6be18f3"
+    ]
+  },
+  "fixed_tiles": 1401,
+  "fixed_blocks": 56,
+  "compared_original_tile_assignments": 594,
+  "all_gepe_nest_rows": 1239,
+  "gepe_frame_nest_rows": 1236,
+  "periods": {
+    "pre_1995_2014": {
+      "original_nest_rows": 628,
+      "all_positive_sites": 71,
+      "all_positive_tiles": 46,
+      "all_positive_blocks": 7,
+      "explicit_zero_rows": 12,
+      "explicit_zero_tiles": 4,
+      "explicit_zero_records": [
+        [
+          "GALE",
+          1999,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "GALS",
+          1999,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "HURW",
+          2010,
+          "ground",
+          "lynch2013antarctic"
+        ],
+        [
+          "ORNE",
+          1995,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "ORNE",
+          1995,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "ORNE",
+          1996,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "ORNE",
+          1997,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "ORNE",
+          1998,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "ORNE",
+          1998,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "TXRX",
+          1995,
+          "ground",
+          "lynch2013antarctic"
+        ],
+        [
+          "TXRX",
+          2003,
+          "ground",
+          "lynch2013antarctic"
+        ],
+        [
+          "VERN",
+          1999,
+          "ground",
+          "lynch2013antarctic"
+        ]
+      ],
+      "missing_or_inconsistent_rows": 1,
+      "vantage_counts": {
+        "ground": 606,
+        "": 6,
+        "offshore vessel": 15,
+        "ground photo": 1
+      },
+      "eligible_ground_seasons": 307,
+      "eligible_ground_sites": 70,
+      "eligible_ground_tiles": 45,
+      "eligible_ground_blocks": 7,
+      "eligible_ground_zero_seasons": 8
+    },
+    "post_2015_2025": {
+      "original_nest_rows": 455,
+      "all_positive_sites": 91,
+      "all_positive_tiles": 57,
+      "all_positive_blocks": 8,
+      "explicit_zero_rows": 3,
+      "explicit_zero_tiles": 3,
+      "explicit_zero_records": [
+        [
+          "DUND",
+          2021,
+          "offshore vessel",
+          "lynchunpublished"
+        ],
+        [
+          "PABE",
+          2018,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "WILD",
+          2019,
+          "ground",
+          "strycker2020fifty-year"
+        ]
+      ],
+      "missing_or_inconsistent_rows": 1,
+      "vantage_counts": {
+        "ground": 361,
+        "uav": 90,
+        "offshore vessel": 3,
+        "vhr": 1
+      },
+      "eligible_ground_seasons": 182,
+      "eligible_ground_sites": 75,
+      "eligible_ground_tiles": 50,
+      "eligible_ground_blocks": 7,
+      "eligible_ground_zero_seasons": 2
+    },
+    "post_2015_2023": {
+      "original_nest_rows": 363,
+      "all_positive_sites": 81,
+      "all_positive_tiles": 52,
+      "all_positive_blocks": 8,
+      "explicit_zero_rows": 3,
+      "explicit_zero_tiles": 3,
+      "explicit_zero_records": [
+        [
+          "DUND",
+          2021,
+          "offshore vessel",
+          "lynchunpublished"
+        ],
+        [
+          "PABE",
+          2018,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "WILD",
+          2019,
+          "ground",
+          "strycker2020fifty-year"
+        ]
+      ],
+      "missing_or_inconsistent_rows": 1,
+      "vantage_counts": {
+        "ground": 318,
+        "uav": 41,
+        "offshore vessel": 3,
+        "vhr": 1
+      },
+      "eligible_ground_seasons": 159,
+      "eligible_ground_sites": 75,
+      "eligible_ground_tiles": 50,
+      "eligible_ground_blocks": 7,
+      "eligible_ground_zero_seasons": 2
+    },
+    "strict_post_2024_2025": {
+      "original_nest_rows": 92,
+      "all_positive_sites": 39,
+      "all_positive_tiles": 24,
+      "all_positive_blocks": 5,
+      "explicit_zero_rows": 0,
+      "explicit_zero_tiles": 0,
+      "explicit_zero_records": [],
+      "missing_or_inconsistent_rows": 0,
+      "vantage_counts": {
+        "ground": 43,
+        "uav": 49
+      },
+      "eligible_ground_seasons": 23,
+      "eligible_ground_sites": 18,
+      "eligible_ground_tiles": 14,
+      "eligible_ground_blocks": 5,
+      "eligible_ground_zero_seasons": 0
+    },
+    "early_2005_2014": {
+      "original_nest_rows": 464,
+      "all_positive_sites": 63,
+      "all_positive_tiles": 39,
+      "all_positive_blocks": 6,
+      "explicit_zero_rows": 1,
+      "explicit_zero_tiles": 1,
+      "explicit_zero_records": [
+        [
+          "HURW",
+          2010,
+          "ground",
+          "lynch2013antarctic"
+        ]
+      ],
+      "missing_or_inconsistent_rows": 0,
+      "vantage_counts": {
+        "ground": 444,
+        "": 4,
+        "offshore vessel": 15,
+        "ground photo": 1
+      },
+      "eligible_ground_seasons": 197,
+      "eligible_ground_sites": 59,
+      "eligible_ground_tiles": 36,
+      "eligible_ground_blocks": 6,
+      "eligible_ground_zero_seasons": 1
+    },
+    "late_2015_2024": {
+      "original_nest_rows": 400,
+      "all_positive_sites": 84,
+      "all_positive_tiles": 54,
+      "all_positive_blocks": 8,
+      "explicit_zero_rows": 3,
+      "explicit_zero_tiles": 3,
+      "explicit_zero_records": [
+        [
+          "DUND",
+          2021,
+          "offshore vessel",
+          "lynchunpublished"
+        ],
+        [
+          "PABE",
+          2018,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "WILD",
+          2019,
+          "ground",
+          "strycker2020fifty-year"
+        ]
+      ],
+      "missing_or_inconsistent_rows": 1,
+      "vantage_counts": {
+        "ground": 338,
+        "uav": 58,
+        "offshore vessel": 3,
+        "vhr": 1
+      },
+      "eligible_ground_seasons": 169,
+      "eligible_ground_sites": 75,
+      "eligible_ground_tiles": 50,
+      "eligible_ground_blocks": 7,
+      "eligible_ground_zero_seasons": 2
+    },
+    "early_2015_2019": {
+      "original_nest_rows": 244,
+      "all_positive_sites": 75,
+      "all_positive_tiles": 48,
+      "all_positive_blocks": 7,
+      "explicit_zero_rows": 2,
+      "explicit_zero_tiles": 2,
+      "explicit_zero_records": [
+        [
+          "PABE",
+          2018,
+          "ground",
+          "lynchantarctic"
+        ],
+        [
+          "WILD",
+          2019,
+          "ground",
+          "strycker2020fifty-year"
+        ]
+      ],
+      "missing_or_inconsistent_rows": 0,
+      "vantage_counts": {
+        "ground": 234,
+        "uav": 8,
+        "vhr": 1,
+        "offshore vessel": 1
+      },
+      "eligible_ground_seasons": 120,
+      "eligible_ground_sites": 71,
+      "eligible_ground_tiles": 47,
+      "eligible_ground_blocks": 7,
+      "eligible_ground_zero_seasons": 2
+    },
+    "late_2020_2025": {
+      "original_nest_rows": 211,
+      "all_positive_sites": 54,
+      "all_positive_tiles": 33,
+      "all_positive_blocks": 6,
+      "explicit_zero_rows": 1,
+      "explicit_zero_tiles": 1,
+      "explicit_zero_records": [
+        [
+          "DUND",
+          2021,
+          "offshore vessel",
+          "lynchunpublished"
+        ]
+      ],
+      "missing_or_inconsistent_rows": 1,
+      "vantage_counts": {
+        "uav": 82,
+        "ground": 127,
+        "offshore vessel": 2
+      },
+      "eligible_ground_seasons": 62,
+      "eligible_ground_sites": 37,
+      "eligible_ground_tiles": 24,
+      "eligible_ground_blocks": 5,
+      "eligible_ground_zero_seasons": 0
+    }
+  },
+  "paired_support": {
+    "1995-2014__2015-2025_citation0_min1": {
+      "sites": 50,
+      "tiles": 33,
+      "blocks": 6,
+      "regions": 5
+    },
+    "1995-2014__2015-2025_citation0_min2": {
+      "sites": 36,
+      "tiles": 24,
+      "blocks": 5,
+      "regions": 3
+    },
+    "1995-2014__2015-2025_citation1_min1": {
+      "sites": 25,
+      "tiles": 18,
+      "blocks": 5,
+      "regions": 3
+    },
+    "1995-2014__2015-2025_citation1_min2": {
+      "sites": 7,
+      "tiles": 4,
+      "blocks": 3,
+      "regions": 2
+    },
+    "2005-2014__2015-2024_citation0_min1": {
+      "sites": 46,
+      "tiles": 29,
+      "blocks": 5,
+      "regions": 3
+    },
+    "2005-2014__2015-2024_citation0_min2": {
+      "sites": 33,
+      "tiles": 22,
+      "blocks": 5,
+      "regions": 3
+    },
+    "2005-2014__2015-2024_citation1_min1": {
+      "sites": 25,
+      "tiles": 18,
+      "blocks": 5,
+      "regions": 3
+    },
+    "2005-2014__2015-2024_citation1_min2": {
+      "sites": 7,
+      "tiles": 4,
+      "blocks": 3,
+      "regions": 2
+    },
+    "2015-2019__2020-2025_citation0_min1": {
+      "sites": 33,
+      "tiles": 21,
+      "blocks": 5,
+      "regions": 3
+    },
+    "2015-2019__2020-2025_citation0_min2": {
+      "sites": 8,
+      "tiles": 6,
+      "blocks": 2,
+      "regions": 1
+    },
+    "2015-2019__2020-2025_citation1_min1": {
+      "sites": 7,
+      "tiles": 6,
+      "blocks": 3,
+      "regions": 2
+    },
+    "2015-2019__2020-2025_citation1_min2": {
+      "sites": 0,
+      "tiles": 0,
+      "blocks": 0,
+      "regions": 0
+    },
+    "1995-2014__2024-2025_citation0_min1": {
+      "sites": 18,
+      "tiles": 14,
+      "blocks": 5,
+      "regions": 3
+    },
+    "1995-2014__2024-2025_citation0_min2": {
+      "sites": 4,
+      "tiles": 4,
+      "blocks": 2,
+      "regions": 2
+    },
+    "1995-2014__2024-2025_citation1_min1": {
+      "sites": 0,
+      "tiles": 0,
+      "blocks": 0,
+      "regions": 0
+    },
+    "1995-2014__2024-2025_citation1_min2": {
+      "sites": 0,
+      "tiles": 0,
+      "blocks": 0,
+      "regions": 0
+    }
+  }
+}

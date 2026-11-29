@@ -1,0 +1,140 @@
+{
+  "frame_tiles": 1401,
+  "blocks": 56,
+  "baseline": "1995\u20132014, Aug\u2013Nov; SIC within 100 km, nearest GLORYS surface wet cell for SSS and SST.",
+  "pre2015_training_seasons": [
+    1995,
+    2014
+  ],
+  "pre2015_sites": 69,
+  "pre2015_site_seasons": 319,
+  "pre2015_antarctic_tiles": 45,
+  "2011_external_localities": 6,
+  "2011_external_wet_cells": 4,
+  "modern_external_records": 44,
+  "pre2015_external_rows": 69,
+  "pre2015_external_unique_vectors": 59,
+  "pre2015_external_years": [
+    2005,
+    2013
+  ],
+  "pre2015_external_regions": [
+    "Falklands",
+    "South Georgia",
+    "South Sandwich Islands",
+    "Tierra del Fuego"
+  ],
+  "weight": "Availability rock-hit pixels for physical climatology SD, equal weight per distinct vector for nearest distance.",
+  "scales_sic_pct_sss_sst_c": [
+    27.144192174945374,
+    0.36656063316800025,
+    0.26027351039681845
+  ],
+  "zero_cross_block_native_or_vector_overlaps_verified": true,
+  "warnings": "Climatologies are static. Nearby tiles may share OSI satellite pixels within 100 km. Modern scores may only be joined to 2024+ outcomes and do not constitute a prospective forecast.",
+  "artifact_sha256": {
+    "frame": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+    "future": "bac958ee1c96168e730a1f5c23c13614da6d3da322d04ee29ee504d857466e94",
+    "hydro": "b52f0f5f534690fc26b3dd95b8a9db14d840c462362040c3939ba6d06f8d013f"
+  },
+  "training_file_sha256": "756573fc36cee9e930d75810520932f241751f11f102b44aacf45655c70694d8",
+  "score_sha256": "442e31108b734203b491da9b1fb227d1cb5b40012e4a974fc559cf9406f54865",
+  "reference_input_sha256": {
+    "ssi2011_audit.csv": "85edf006414a2134beb7f69022c5633ac3bfe726f4ab54152d4f15447e0ec205",
+    "external_pre2015.csv": "3c93038a93df622255501257014fbb805ca76f21f55a8736c1ff73356e363474",
+    "reference_climate.csv": "388b442396b9a0adc5c97cbb79adfc294f0688f8787c9f6b1fd957122b98f066",
+    "roster.csv": "739530856cc98ad14de6fff0dd6dd73baabe72342d2c87405bf88072a577a1cc"
+  },
+  "support": {
+    "pre2015_expanded": {
+      "training_reference_rows": [
+        101,
+        114
+      ],
+      "training_unique_vectors": [
+        91,
+        104
+      ],
+      "training_antarctic_tiles": [
+        32,
+        45
+      ],
+      "training_blocks": [
+        13,
+        14
+      ]
+    },
+    "pre2015_ssi": {
+      "training_reference_rows": [
+        38,
+        51
+      ],
+      "training_unique_vectors": [
+        38,
+        51
+      ],
+      "training_antarctic_tiles": [
+        32,
+        45
+      ],
+      "training_blocks": [
+        8,
+        9
+      ]
+    },
+    "pre2015_antarctic": {
+      "training_reference_rows": [
+        32,
+        45
+      ],
+      "training_unique_vectors": [
+        32,
+        45
+      ],
+      "training_antarctic_tiles": [
+        32,
+        45
+      ],
+      "training_blocks": [
+        6,
+        7
+      ]
+    },
+    "modern_antarctic": {
+      "training_reference_rows": [
+        27,
+        37
+      ],
+      "training_unique_vectors": [
+        27,
+        37
+      ],
+      "training_antarctic_tiles": [
+        27,
+        37
+      ],
+      "training_blocks": [
+        5,
+        6
+      ]
+    },
+    "modern_expanded": {
+      "training_reference_rows": [
+        71,
+        81
+      ],
+      "training_unique_vectors": [
+        58,
+        68
+      ],
+      "training_antarctic_tiles": [
+        27,
+        37
+      ],
+      "training_blocks": [
+        14,
+        15
+      ]
+    }
+  }
+}
