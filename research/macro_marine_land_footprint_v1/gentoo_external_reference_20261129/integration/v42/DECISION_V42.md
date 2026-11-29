@@ -1,0 +1,33 @@
+# V42 — seasonal marine accessibility, mapped vegetation and conditional future marine exposure
+Parent V41 96021b64973ecc607a97b4265db67b0df303b6d5; protocol 40ec668430dfadc57ba0b46c29a736d7917ef666, frozen before calculating outcomes. Exploratory geographic integration, not independent biological replication, causal inference or demographic projection. Main and prior formal manuscripts unchanged.
+
+## Common historical frame and matched geography
+Verified V25 fixed coastal frame, V29b common physical calendar, V30 terrain and original matching weights, V37 observed ensuing DJF fractional open water (100 minus passive-microwave sea ice concentration). Exact six input hashes and all 33 internal V37 manifest members verified. Common terrain/marine frame 1323 tiles, 51 250-km blocks, thirteen summers following winters 2004–2010 and 2013–2018. Low-three summer open water = arithmetic mean of the three smallest of 13 annual seasonal fractions in each tile; these are not necessarily the same three summers in focal and matched tiles. Not continuous ice-free duration or individual penguin accessibility. Reuse the original four terrain designs and eight design/season combinations, including available comparison tiles with breeding records, same-block support, original rock-hit weights, and nonexclusive recorded species labels. Seasonal versions use identical terrain candidate sets for the summer metrics, not independent replications.
+
+|Recorded group|Matched tiles / blocks|Mean summer OW contrast pp [95% JK]|Low-three summer OW contrast pp [95% JK]|
+|---|---|---|---|
+|ADPE|28 / 8|-1.966 [-5.579,1.646]|-2.903 [-6.336,.531]|
+|CHPE|59 / 6|2.046 [-3.465,7.558]|2.814 [-4.855,10.484]|
+|GEPE|35 / 6|3.145 [-.189,6.479]|4.721 [.533,8.909]|
+|Any modern|103 / 12|1.318 [-2.146,4.782]|1.888 [-2.797,6.573]|
+
+GEPE low-three focal mean 85.829931% vs matched 81.108759%. Primary five of six blocks positive, tile-weighted LOBO [3.685149,5.722596]. Equal-block 4.194818 [-.116049,8.505685]. Four terrain-design estimates +4.721 to +6.384 pp (equal focal tile weight), all block-deletion estimates positive; strict design 25 tiles/five blocks estimate +5.191, interval [-3.387,13.769]. The lower-tail contrast is geographically positive in the studied gentoo support, not a tested difference from its mean-OW contrast or a direct difference among species; prior V34/V35 limitations remain. Six blocks, correlated buffers and uneven recording make intervals descriptive jackknife diagnostics only.
+
+## Land context
+GEPE mapped plant-rock fraction +7.282 pp [1.132,13.431] vs original matched coast, 35 tiles/six blocks. Equal-block +6.561 [-2.030,15.151]. All four designs' equal-tile point estimates positive (+4.99 to +8.36 pp); strict and elevation sensitivity intervals include zero. Plant-rock fraction denotes fraction of mapped rock-hit raster cells with vegetation co-detection, not true plant percentage cover. Whole-frame 787/1323 tiles have plant detection. Equal-tile OLS within geographic blocks, adjusting log mapped rock area, coastal distance, log relief, log median slope, winter SIC/SSS/SST/P100: mean summer OW +2.608 pp [.414,4.801] for plant-detected vs not; low-three summer OW +2.237 [-.391,4.864]. 37 blocks contain both plant categories; 41 blocks have any nonzero within-block predictor/outcome variation in full fit. No vegetation change, plant facilitation, guano effect or causal partition.
+
+## Conditional future marine exposure
+Exact original V31c scenario artifact 15249889624, SHA256 bac958ee1c96168e730a1f5c23c13614da6d3da322d04ee29ee504d857466e94. Preserve original 1401-tile/56-block historic reference, unweighted historic standardization and held-block nearest-neighbour Q95 0.4148342151263905. Joint support 1208 tiles, 51 blocks; 107 modern recorded tiles (ADPE31, CHPE61, GEPE37), not the same roster as matched primary. Historical low-three OW quartiles on this overlap cut at 24.697635,57.912593,85.230014 pp; 301/303/302/302 tiles. Twelve panels with fixed historical geography; novelty = conditional future Aug–Nov SIC/SSS/SST distance exceeding historical Q95, NOT future open-water, polynya, vegetation or habitat projection.
+
+Late SSP585 percentage of tiles flagged:
+
+|Model|Lowest OW quartile|Highest OW quartile|Highest quartile with plant detection|
+|---|---:|---:|---:|
+|ACCESS-CM2|34.884|99.007|99.590|
+|BCC-CSM2-MR|15.947|98.013|98.770|
+|CESM2|52.492|98.675|99.180|
+
+Highest vs lowest difference positive across all 12 panels (46.184–88.376 pp), not independent model replications. Highest quartile 302 tiles/10 blocks, with plant detection 244 tiles/nine blocks. Post-result bounded support/clipping diagnostic: only two blocks contain both extreme quartiles (33 low and 56 high). Within these common blocks, equal-block difference high-minus-low future binary novelty is 0,-2.222,0 pp, reflecting near saturation; mean continuous distance-change contrast +3.965,+.329,+5.931 standardized units, just two blocks. The subset with no SIC clipping in any of the three late panels has 650 tiles (276 low and 41 high); global high/low contrast still positive, but only one common block, containing one high tile. Thus geographical exposure contrast only, not established local or independent effect of past summer accessibility. Do not infer that accessible coasts or vegetation will disappear or that penguin populations will decrease.
+
+## Reproduction and disposition
+Actual complete executable archive delivered in conversation: polynya_v42_integration_replay.zip, 12763997 bytes, SHA256 a83e99073f9941764c07a713846f7e7b4362b6fcfdc72afe76e13e25ce1ed837, 20 members (19 manifest entries). All CRC and manifest digests verified. Six pinned input ZIPs and executed analyze.py, check.py, all matched rows, full 12-panel stratification, QA and independent diagnostics retained. Unzip; sha256sum -c manifest.sha256; OPENBLAS_NUM_THREADS=1 python analyze.py inputs replay; OPENBLAS_NUM_THREADS=1 python check.py inputs replay. Reproduced 1692 original matching rows and 64 original means to 1.32e-16. Independently verified 225 primary lower-three contrasts (max difference 5.69e-14 pp), explicit dummy regression (max 1.96e-14), 3624 late future classifications (max distance error 1.78e-15). Repository contains result tables and decision; full source bundle is in conversation rather than duplicated. No claim of new prey linkage or causality. The paper may integrate historical seasonal physical coupling, recorded breeding and mapped vegetation geography, and conditional future exposure as separate supported comparisons. Do not treat the set of findings as a validated mediation chain. 
