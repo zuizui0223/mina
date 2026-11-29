@@ -1,0 +1,225 @@
+{
+  "source_citation": "Oceanites, Inc. (2026). MAPPPD: census counts of Antarctic and sub-Antarctic breeding penguins. MAPPPD version 5.0. https://www.penguinmap.com",
+  "release_date": "2026-10-21",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "inputs": {
+    "release.json": {
+      "url": "https://www.penguinmap.com/api/v1/release/?format=json",
+      "sha256": "8f676f6498b1bc79708a67fb05d4ac8ee73249444e85402af87f6a3c64280a65",
+      "bytes": 556
+    },
+    "sites.csv": {
+      "url": "https://www.penguinmap.com/api/v1/sites/?format=csv",
+      "sha256": "36059537701069c934227148d32296368943b978b988fb415e07873e48c5ae34",
+      "bytes": 64956
+    },
+    "p1.csv": {
+      "url": "https://www.penguinmap.com/api/v1/observations/?format=csv&page_size=5000&page=1",
+      "sha256": "cd751e43ab61d57a6e7d3c7e918d673cf699392ac4bfccd546d29b99ea62f075",
+      "bytes": 518644
+    },
+    "p2.csv": {
+      "url": "https://www.penguinmap.com/api/v1/observations/?format=csv&page_size=5000&page=2",
+      "sha256": "c2b054fb687d13eb93e67d48a2b492cd47c94ccdef75b562680b770ad6be18f3",
+      "bytes": 50959
+    }
+  },
+  "source_observations_all_species": 5487,
+  "source_site_catalogue": {
+    "sites": 729,
+    "north_of_60S_sites": 0,
+    "at_60S_sites": 0,
+    "latitude_min_max": [
+      -77.71,
+      -60.554
+    ],
+    "northernmost_site": {
+      "site_id": "PURD",
+      "site_name": "Purdy Point",
+      "region": "South Orkney Islands",
+      "latitude": -60.554,
+      "longitude": -45.432
+    },
+    "distinct_sites_by_source_region": {
+      "Adelie Land": 1,
+      "Central-west Antarctic Peninsula": 110,
+      "Coats Land": 4,
+      "Elephant Island": 54,
+      "Ellsworth Land": 4,
+      "Enderby Land": 12,
+      "Kemp Land": 2,
+      "Mac. Robertson Land": 30,
+      "Marie Byrd Land": 20,
+      "Northeast Antarctic Peninsula": 47,
+      "Northwest Antarctic Peninsula": 22,
+      "Palmer Land": 10,
+      "Princess Elizabeth Land": 19,
+      "Queen Elizabeth Land": 1,
+      "Queen Mary Land": 4,
+      "Queen Maud Land": 26,
+      "South Orkney Islands": 96,
+      "South Shetland Islands": 144,
+      "Southwest Antarctic Peninsula": 31,
+      "Victoria Land": 61,
+      "Wilkes Land": 31
+    }
+  },
+  "GEPE_record_flags": {
+    "adults|presence=1": 21,
+    "chicks|presence=1": 325,
+    "nests|presence=0": 19,
+    "nests|presence=1": 1220
+  },
+  "cohorts": {
+    "GEPE_all_observation_types_and_flags": {
+      "sites": 142,
+      "north_of_60S_sites": 0,
+      "at_60S_sites": 0,
+      "latitude_min_max": [
+        -65.324,
+        -60.636
+      ],
+      "northernmost_site": {
+        "site_id": "WEDD",
+        "site_name": "Weddell Island",
+        "region": "South Orkney Islands",
+        "latitude": -60.636,
+        "longitude": -44.848
+      },
+      "distinct_sites_by_source_region": {
+        "Central-west Antarctic Peninsula": 59,
+        "Elephant Island": 9,
+        "Northeast Antarctic Peninsula": 27,
+        "Northwest Antarctic Peninsula": 5,
+        "South Orkney Islands": 8,
+        "South Shetland Islands": 34
+      },
+      "source_rows": 1585,
+      "distinct_site_seasons": 989,
+      "north_of_60S_rows": 0,
+      "season_min_max": [
+        1892,
+        2025
+      ]
+    },
+    "GEPE_presence_1_positive_nests": {
+      "sites": 120,
+      "north_of_60S_sites": 0,
+      "at_60S_sites": 0,
+      "latitude_min_max": [
+        -65.324,
+        -60.636
+      ],
+      "northernmost_site": {
+        "site_id": "WEDD",
+        "site_name": "Weddell Island",
+        "region": "South Orkney Islands",
+        "latitude": -60.636,
+        "longitude": -44.848
+      },
+      "distinct_sites_by_source_region": {
+        "Central-west Antarctic Peninsula": 56,
+        "Elephant Island": 9,
+        "Northeast Antarctic Peninsula": 23,
+        "Northwest Antarctic Peninsula": 3,
+        "South Orkney Islands": 6,
+        "South Shetland Islands": 23
+      },
+      "source_rows": 1215,
+      "distinct_site_seasons": 868,
+      "north_of_60S_rows": 0,
+      "season_min_max": [
+        1892,
+        2025
+      ]
+    },
+    "GEPE_single_eligible_record_per_site_season_positive_nests": {
+      "sites": 119,
+      "north_of_60S_sites": 0,
+      "at_60S_sites": 0,
+      "latitude_min_max": [
+        -65.324,
+        -60.636
+      ],
+      "northernmost_site": {
+        "site_id": "WEDD",
+        "site_name": "Weddell Island",
+        "region": "South Orkney Islands",
+        "latitude": -60.636,
+        "longitude": -44.848
+      },
+      "distinct_sites_by_source_region": {
+        "Central-west Antarctic Peninsula": 55,
+        "Elephant Island": 9,
+        "Northeast Antarctic Peninsula": 23,
+        "Northwest Antarctic Peninsula": 3,
+        "South Orkney Islands": 6,
+        "South Shetland Islands": 23
+      },
+      "source_rows": 645,
+      "distinct_site_seasons": 645,
+      "north_of_60S_rows": 0,
+      "season_min_max": [
+        1892,
+        2025
+      ]
+    },
+    "GEPE_modern_2017_2023_positive_nests": {
+      "sites": 59,
+      "north_of_60S_sites": 0,
+      "at_60S_sites": 0,
+      "latitude_min_max": [
+        -65.324,
+        -62.133
+      ],
+      "northernmost_site": {
+        "site_id": "LION",
+        "site_name": "Lions Rump",
+        "region": "South Shetland Islands",
+        "latitude": -62.133,
+        "longitude": -58.123
+      },
+      "distinct_sites_by_source_region": {
+        "Central-west Antarctic Peninsula": 42,
+        "Northeast Antarctic Peninsula": 5,
+        "South Shetland Islands": 12
+      },
+      "source_rows": 242,
+      "distinct_site_seasons": 156,
+      "north_of_60S_rows": 0,
+      "season_min_max": [
+        2017,
+        2023
+      ]
+    },
+    "GEPE_V25b_modern_2017_2023_single_positive_nests_before_latitude_filter": {
+      "sites": 57,
+      "north_of_60S_sites": 0,
+      "at_60S_sites": 0,
+      "latitude_min_max": [
+        -65.324,
+        -62.133
+      ],
+      "northernmost_site": {
+        "site_id": "LION",
+        "site_name": "Lions Rump",
+        "region": "South Shetland Islands",
+        "latitude": -62.133,
+        "longitude": -58.123
+      },
+      "distinct_sites_by_source_region": {
+        "Central-west Antarctic Peninsula": 41,
+        "Northeast Antarctic Peninsula": 5,
+        "South Shetland Islands": 11
+      },
+      "source_rows": 110,
+      "distinct_site_seasons": 110,
+      "north_of_60S_rows": 0,
+      "season_min_max": [
+        2017,
+        2023
+      ]
+    }
+  },
+  "interpretation": "A gap in this exact API snapshot concerns source coverage; species absence north of 60 S cannot be inferred. Site counts precede tiling and environmental complete-case filters."
+}
