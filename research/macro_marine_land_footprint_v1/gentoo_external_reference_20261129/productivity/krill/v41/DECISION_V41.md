@@ -1,0 +1,33 @@
+# V41 — paired-winter timing asymmetry and size-frequency data support
+Parent V40 cf727d3f553e2f200d0e3df075d08b322b06655c. Exploratory physical diagnostic protocol c2a5be6e3cbd702faad55ae932c964a6a22373af, fixed before paired contrasts. No main merge, independent adult density result, demographic forecast or causal mechanism.
+
+## Paired winters
+The original V37 derived source ZIP SHA256 61bb935c47da6ebca48481b5bf8acdd2a63f1bcdbb7a5321e9b1e1df167770e8 and all 33 manifest members were verified; all seven V37 estimates and intervals reproduced. On the unchanged 1525 tiles, retain summers with both adjacent winters: y=2004–09, 2013–17 (DJF y/y+1). This excludes 2010 and 2018 without bridging missing years. 16775 tile-years, 57 geographic blocks. Simultaneous P100 of preceding Aug–Oct and following Aug–Oct, and SIC, SSS, SST from each respective winter. Equal weight per tile (balanced panel), tile/year FE; same rows with tile/block-by-year FE as scale diagnostic. Nine single-tile blocks have no identifying local variation. Geographic deletion-jackknife centred on mean deletions, t(G-1), as V37. Outcomes observed summer fractional open water (pp) and secondary reconstructed DbPM log NPP.
+
+|Outcome / FE|Rows / informative blocks|Preceding beta [95% interval]|Following beta [95% interval]|Paired difference [95% interval]|
+|---|---|---|---|---|
+|Open water, tile/year|16775 / 57|1.173704 [.812308,1.535100]|.653143 [.386767,.919520]|.520560 [.219786,.821335]|
+|Open water, tile/block-year|16775 / 48|.918842 [.303087,1.534598]|.301496 [-.030803,.633795]|.617346 [.042937,1.191756]|
+|Open water, block-mean component|16775 / 57|1.267138 [.667155,1.867122]|.743699 [.231759,1.255639]|.523439 [-.020108,1.066986]|
+|NPP, tile/year|12408 / 54|.004590 [.000587,.008593]|.000171 [-.002923,.003265]|.004419 [-.000405,.009243]|
+|NPP, tile/block-year|12408 / 46|.005505 [-.000546,.011557]|-.000912 [-.004967,.003142]|.006418 [-.002824,.015660]|
+
+Betas per 1 percentage point of P100; NPP in log units. Both primary and local open-water timing differences remain positive after all block and year omissions (primary minima .458646 and .334000; local minima .507372 and .437805). All eight joint ice contrasts across year/block-year FE, equal tile/block weighting and Aug–Oct/Jun–Oct seasons have positive intervals. Block-mean-only timing contrasts are positive point estimates but their intervals contain zero. Identifying preceding P100 residual SD 3.184 pp for primary, 1.711 pp local; largest block contributes 13.79%/21.52% respectively. Ten-point reporting scale is not typical residual variation. Secondary 1128-tile reconstructed NPP timing difference is uncertain in primary and local equal-tile analyses, even though equal-block estimates are positive. No independent process-model confirmation. Decomposition verifies common-year FE residual equals local plus block-mean residual to 7.11e-15, orthogonality to 4.29e-11. Four independent simultaneous sparse-dummy fits agree with primary coefficient vectors within 2.04e-12.
+
+**Interpretation:** Conditional timing asymmetry supports a seasonal association beyond stable location and shared block-year conditions. Following-winter exposure can itself be affected by the summer and shared drivers; it is not a true causal negative control. Overlapping 100-km buffers, serial dependence, only 11 seasons, and exploratory analysis history limit inference. No claim of causal carryover, diet mediation or future projection. NPP timing contrast remains unresolved.
+
+## Body-size source and support
+Atkinson et al. (2020), KRILLBASE-length frequency, DOI 10.5285/dfbcbbf9-8673-4fef-913f-64ea7942d97a, OGL v3. Catalogue run 46314363021 artifact 15330824299 SHA256 c6f215a4963ad3494171c7ccb6c87f0e35d2d2a0800a53a99b332833a772f31d; initial HTML lacked anchors but publicly listed file entries embedded in the client-rendered JSON. Original six CSV/text files fetched using exact public IDs, not credentials: run 46314650188 artifact 15331985099 SHA256 c63eac3615e64afd3f35c8924df46856a76eefa4acbec00c2cf18bcae0364f36. All catalogue sizes, acquisition SHA256 and CRC verified. Metadata SHA256 28bd62a666bf08141511f45b7cfb1b271f1bb63b7e2425b70790dc5440fa56d5, length table 9cff574a1f422a762e6d6e260bd83dcd4b646441ba3677e1bed356b002397165. 6470 unique hauls and 613487 unique individual identifiers with exact REF coverage. Size/maturity outcome values not read for analysis. Larvae DOI 10.5285/946546c8-b24f-422f-96e1-3bd872506c5f remains embargoed pending publication; reviewer access not used. US AMLR raw acoustic/net data remain request-based.
+
+Support protocol 10101b0a02bd9f580c119721a52d3b48f1bb9998. 237 calendar/coordinate-compatible hauls; season label verified (July-June end year). Geodesic nearest of all 1722 frame tiles, then complete climate support, not nearest available climate. Fixed eligible methods OB/DO/OD/OU/V, mesh >0 to 6 mm, depth top 0-20 m and bottom >=50 m, at least 20 measured identifiers. Require coherent programme/net stratum and >=3 seasons spanning >=4 years per tile, >=100 repeated tile-years and >=5 blocks. Metadata-only result:
+|Radius|Design|Hauls|Individual IDs|Tiles|Tile-years|Blocks|Years|Repeat tiles|
+|---|---|---|---|---|---|---|---|---|
+|100km|All matched metadata|123|7538|22|56|5|5|0|
+|100km|Eligible method|52|3501|17|30|2|2|0|
+|50km|All matched metadata|71|4939|20|52|4|5|0|
+|50km|Eligible method|33|2468|16|27|2|2|0|
+
+All eligible method records US AMLR IKMT. Even relaxed geometry has no qualifying repeat tiles. Independent roster set arithmetic checked. No length or maturity model, no juvenile age inference, no independent biological validation or promotion of prior regional prey tendency.
+
+## Disposition and reproducibility
+Retain V41 physical timing contrast as new macro-scale support; V37 NPP remains measurement-sensitive and V38 isotope relationship is not mechanistically explained. Stop additional outcome-driven windows or sampling-radius tuning. Actual full executed scripts timing.py and length_support.py, four pinned input ZIPs, 68 contrasts, omission results, matched panels and QA in delivered polynya_v41_timing_length_replay.zip (12213749 bytes, 16 members, SHA256 4d6bdef863761ffa26f1f57d55f2e6712057e17000059f29cc964fe0a29c73b9); ZIP CRC and all manifest SHA256 verified. After extraction: sha256sum -c manifest.sha256; OPENBLAS_NUM_THREADS=1 python timing.py inputs/polynya_npp_v37_replay.zip replay; python length_support.py inputs/v41_length_source2.zip inputs/v25frame.zip inputs/polynya_npp_v37_replay.zip replay. No background analysis pending. Prior formal manuscripts unchanged; only research synthesis updated.
