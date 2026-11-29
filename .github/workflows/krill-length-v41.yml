@@ -1,0 +1,23 @@
+name: KRILLBASE length frequency source gate
+on:
+  push:
+    branches: [analysis/polynya-krill-20261130]
+    paths: ['.github/workflows/krill-length-v41.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/krill/v41/length_source.py']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/krill/v41/length_source.py length_source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: krill-length-source
+          path: length_source/
