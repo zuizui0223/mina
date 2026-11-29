@@ -1,0 +1,24 @@
+name: SO CPR provider download UI audit
+on:
+  push:
+    branches: [analysis/polynya-krill-20261130]
+    paths: ['.github/workflows/socpr-ui.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/krill/v40/ui.py']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/krill/v40/ui.py socpr_ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: socpr-public-ui
+          path: socpr_ui/
