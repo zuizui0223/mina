@@ -1,7 +1,7 @@
 """Retrieve the published KRILLBASE-length-frequency catalogue and explicitly linked data files only."""
 import requests,sys,json,hashlib,zipfile,io,re
 from html.parser import HTMLParser
-from urllib.parse import urljoin,urlparse
+from urllib.parse import urljoin,urlparse,quote
 from pathlib import Path
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 u='https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=dfbcbbf9-8673-4fef-913f-64ea7942d97a'
@@ -34,4 +34,15 @@ if 'sha256' in r:
  (out/'links.json').write_text(json.dumps(urls,indent=2))
  files=[x for x in urls if re.search(r'\.(zip|csv|xlsx)(?:\?|$)|/entry/get',x,re.I)]
  for i,x in enumerate(files[:12]):get(x,f'data_{i:02d}',60000000)
+ # RAMADDA renders the publicly listed file entries client-side. Use the exact publisher-supplied entry IDs, sizes and filenames.
+ html=(out/'catalogue.html').read_text(errors='replace')
+ match=re.search(r'var entries_[a-f0-9_]+\s*=\s*(\[\{.*?\}\]);',html,re.S)
+ if not match:raise ValueError('public file list missing')
+ listing=json.loads(match.group(1));(out/'public_file_listing.json').write_text(json.dumps(listing,indent=2))
+ names=['HAUL_METADATA_20200201.csv','LENGTH_DATA_20200201.csv','NET_CODES20200201.csv','NET_TRAJECTORY_20200201.csv','README_HAUL_METADATA.txt','README_LENGTH_DATA.txt']
+ for name in names:
+  v=next(x for x in listing if x.get('filename')==name and x.get('isfile'))
+  q=get('https://ramadda.data.bas.ac.uk/repository/entry/get/'+quote(name)+'?entryid='+quote(v['id'],safe=''),name,60000000)
+  q['catalogue_size']=v['filesize'];q['size_match']=q.get('bytes')==v['filesize']
+  if not q['size_match'] and (out/name).exists():(out/name).rename(out/(name+'.unverified'))
 (out/'receipts.json').write_text(json.dumps(receipts,indent=2))
