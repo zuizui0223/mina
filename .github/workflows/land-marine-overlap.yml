@@ -1,0 +1,34 @@
+name: Land marine overlap
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths: ['.github/workflows/land-marine-overlap.yml', 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/diagnostics/land_marine_overlap.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir inputs
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15249701928/zip" > inputs/terrain.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15249889624/zip" > inputs/future.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15249954003/zip" > inputs/ACCESS-CM2.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15250117023/zip" > inputs/BCC-CSM2-MR.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15249859620/zip" > inputs/CESM2.zip
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/diagnostics/land_marine_overlap.py inputs overlap
+      - uses: actions/upload-artifact@v4
+        with:
+          name: land-marine-overlap
+          path: overlap/
