@@ -1,0 +1,24 @@
+name: ECCO Darwin author code time crosswalk
+on:
+  push:
+    branches: [analysis/polynya-npp-20261129]
+    paths: ['.github/workflows/ecco-author-time-crosswalk.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/npp/foodweb/ecco_time_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/npp/foodweb/ecco_time_audit.py ecco_time_audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ecco-time-crosswalk
+          path: ecco_time_audit/
