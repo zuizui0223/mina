@@ -44,7 +44,7 @@ def run(root):
                 hn=h>threshold+1e-12; fn=f>threshold+1e-12
                 d=base[["tile","block"]+LABELS].copy()
                 d["hist"]=hn.astype(float)*100;d["future"]=fn.astype(float)*100
-                d["delta"]=d.future-d.hist;d["joint_only"]=(fn&~marginal)*100.
+                d["delta"]=d["future"]-d["hist"];d["joint_only"]=(fn&~marginal)*100.
                 d["marginal"]=marginal*100.;d["distance_delta"]=f-h
                 metrics=["hist","future","delta","joint_only","marginal","distance_delta"]
                 for scope,keep in [("all",np.ones(len(x),bool)),("common_unclipped",common[key[1:]])]:
