@@ -1,0 +1,24 @@
+name: KRILLBASE and Palmer zooplankton source gate
+on:
+  push:
+    branches: [analysis/polynya-krill-20261130]
+    paths: ['.github/workflows/coastal-krill-source.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/krill/source.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/krill/source.py krill_source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: krill-source-gate
+          path: krill_source/
