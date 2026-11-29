@@ -1,0 +1,40 @@
+name: East Antarctic census source audit
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths: ['.github/workflows/east-antarctic-census-source.yml']
+  workflow_dispatch:
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python - <<'PY'
+          import urllib.request,json,hashlib,zipfile,io,pathlib
+          out=pathlib.Path("source");out.mkdir()
+          req=urllib.request.Request("https://api.figshare.com/v2/articles/22341229",headers={"User-Agent":"Antarctic census source audit/1.0"})
+          with urllib.request.urlopen(req,timeout=40) as r: raw=r.read()
+          meta=json.loads(raw);(out/"metadata.json").write_bytes(raw)
+          print("METADATA",json.dumps({k:meta.get(k) for k in ["id","title","doi","version","license","description","published_date"]},ensure_ascii=False))
+          receipt=[]
+          for f in meta["files"]:
+              name=pathlib.Path(f["name"]).name
+              if f["size"]>100_000_000: raise ValueError("Size cap")
+              with urllib.request.urlopen(f["downloadUrl"],timeout=90) as r: b=r.read()
+              if len(b)!=f["size"] or (f.get("computed_md5") and hashlib.md5(b).hexdigest()!=f["computed_md5"]): raise ValueError("Source mismatch")
+              (out/name).write_bytes(b)
+              d={"name":name,"size":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+              if zipfile.is_zipfile(io.BytesIO(b)):
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      d["members"]=[{"name":i.filename,"size":i.file_size} for i in z.infolist()]
+              receipt.append(d);print("FILE",json.dumps(d))
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pointe-geologie-original
+          path: source/
