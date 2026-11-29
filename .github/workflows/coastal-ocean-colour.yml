@@ -1,0 +1,29 @@
+name: Coastal ocean colour source and lag panel
+on:
+  push:
+    branches: [analysis/polynya-chlorophyll-lag-20261129]
+    paths: ['.github/workflows/coastal-ocean-colour.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/acquire.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj netCDF4 requests
+      - run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/bioval/offline_inputs.zip" -d /tmp/offline
+          F=$(find /tmp/offline -name frame.zip -print -quit)
+          test -n "$F"
+          python "$D/productivity/acquire.py" "$F" ocean_colour
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coastal-ocean-colour
+          path: ocean_colour/
