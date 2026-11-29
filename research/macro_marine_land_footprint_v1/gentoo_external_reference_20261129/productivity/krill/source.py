@@ -36,6 +36,7 @@ if 'sha256' in rec:
     # Follow direct original data/file or child entry links only. No authenticated endpoints.
     candidates=[u for u in urls if re.search(r'\.csv(?:\?|$)|\.zip(?:\?|$)|entry/get',u,re.I)]
     for i,u in enumerate(candidates[:8]):receipts.append(get(u,f'bas_file_{i:02d}',30_000_000))
+receipts.append(get('https://ramadda.data.bas.ac.uk/repository/entry/get/krillbase.zip?entryid=synth%3A8b00a915-94e3-4a04-a903-dd4956346439%3AL2tyaWxsYmFzZS56aXA%3D','krillbase_original.zip',30_000_000))
 er='https://pallter-data.marine.rutgers.edu/erddap'
 jobs=[]
 for nm in ['ZooplanktonDensityHistorical','ZooplanktonDensityCurrent']:
