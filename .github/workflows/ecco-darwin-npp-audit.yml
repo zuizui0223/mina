@@ -1,0 +1,24 @@
+name: ECCO Darwin baseline NPP source audit
+on:
+  push:
+    branches: [analysis/polynya-npp-20261129]
+    paths: ['.github/workflows/ecco-darwin-npp-audit.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/npp/ecco_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy h5py requests
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/productivity/npp/ecco_audit.py ecco_audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ecco-darwin-baseline-npp-audit
+          path: ecco_audit/
