@@ -1,0 +1,25 @@
+name: Coastal novelty follow-up
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths: ['.github/workflows/coastal-novelty-followup.yml', 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/diagnostics/coastal_novelty.py']
+  workflow_dispatch:
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name future.zip -print -quit)
+          test -n "$F"
+          python "$D/diagnostics/coastal_novelty.py" "$(dirname "$F")" coastal_novelty.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coastal-novelty
+          path: coastal_novelty.csv
