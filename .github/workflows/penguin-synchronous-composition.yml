@@ -1,0 +1,28 @@
+name: Penguin synchronous composition support
+on:
+  push:
+    branches: [analysis/penguin-synchronous-composition-20261129]
+    paths: ['.github/workflows/penguin-synchronous-composition.yml', 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/composition/support.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyproj
+      - run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/bioval/offline_inputs.zip" -d /tmp/offline
+          R=$(find /tmp/offline -path '*/raw/release.json' -print -quit)
+          F=$(find /tmp/offline -name frame.zip -print -quit)
+          test -n "$F" && test -n "$R"
+          python "$D/composition/support.py" "$(dirname "$R")" "$F" composition_support
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synchronous-composition-support
+          path: composition_support/
