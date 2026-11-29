@@ -23,7 +23,7 @@ jobs:
           for f in meta["files"]:
               name=pathlib.Path(f["name"]).name
               if f["size"]>100_000_000: raise ValueError("Size cap")
-              with urllib.request.urlopen(f["downloadUrl"],timeout=90) as r: b=r.read()
+              with urllib.request.urlopen((f.get("downloadUrl") or f.get("download_url") or "https://api.figshare.com/v2/file/download/"+str(f["id"])),timeout=90) as r: b=r.read()
               if len(b)!=f["size"] or (f.get("computed_md5") and hashlib.md5(b).hexdigest()!=f["computed_md5"]): raise ValueError("Source mismatch")
               (out/name).write_bytes(b)
               d={"name":name,"size":len(b),"sha256":hashlib.sha256(b).hexdigest()}
