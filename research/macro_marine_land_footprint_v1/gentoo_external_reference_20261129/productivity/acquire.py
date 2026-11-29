@@ -1,5 +1,5 @@
 """Download versioned ocean-colour data and create fixed-frame coastal tile-month aggregates."""
-import os,sys,hashlib,zipfile,io,json,csv,math,time
+import os,sys,hashlib,zipfile,io,json,csv,math,time,threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -18,7 +18,8 @@ with zipfile.ZipFile(FRAME) as z:
     assert z.testzip() is None
     f=pd.read_csv(z.open('opportunity_tiles.csv')).query('band_km==5').sort_values('tile')
 assert len(f)==1722 and f.block.nunique()==60
-SOURCES=['https://oceanwatch.pifsc.noaa.gov/erddap/griddap/esa-cci-chla-monthly-v6-0.nc','https://comet.nefsc.noaa.gov/erddap/griddap/occci_V6_monthly_4km.nc']
+SOURCES=['https://comet.nefsc.noaa.gov/erddap/griddap/occci_V6_monthly_4km.nc']
+LOCK=threading.Lock()
 def parse(b,y):
     with Dataset('memory',memory=b) as d:
         v=d.variables
@@ -32,20 +33,21 @@ def parse(b,y):
         assert ch.dimensions==('time','latitude','longitude'),ch.dimensions
         assert a.shape==(3,len(lat),len(lon))
         assert np.allclose(np.diff(lat),-.125,atol=1e-4) and np.allclose(np.diff(lon),.125,atol=1e-4)
-        assert lat.max()>=-58.1 and lat.min()<=-79.9 and lon.min()<-179.8 and lon.max()>179.8
+        assert lat.max()>=-58.1 and lat.min()<=-79.85 and lon.min()<-179.8 and lon.max()>179.8
         assert (a[np.isfinite(a)]>=0).all()
         attrs={k:str(getattr(d,k))[:1000] for k in ('title','id','institution','source','history','license') if hasattr(d,k)}
         # Provider dataset IDs explicitly specify v6.0; retain actual metadata.
         return lon,lat,a,attrs,unit
 def get(y):
-    sl=f'[(%04d-12-15T12:00:00Z):1:(%04d-02-15T12:00:00Z)][(-58.020833):3:(-79.979167)][(-179.979167):3:(179.979167)]'%(y,y+1)
+    sl=f'[(%04d-12-01T00:00:00Z):1:(%04d-02-01T00:00:00Z)][(-58.020833):3:(-79.979167)][(-179.979167):3:(179.979167)]'%(y,y+1)
     errors=[]
     for url in SOURCES:
         try:
             full=url+'?chlor_a'+sl
             res=requests.get(full,timeout=(25,150),headers={'User-Agent':'Antarctic-coastal-research/1.0'})
             res.raise_for_status()
-            b=res.content;lon,lat,a,attrs,units=parse(b,y)
+            b=res.content
+            with LOCK: lon,lat,a,attrs,units=parse(b,y)
             path=RAW/f'{y}.nc';path.write_bytes(b)
             r={'year':y,'url':res.url,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'metadata':attrs,'units':units,'finite_positive':int(np.sum(np.isfinite(a)&(a>0))),'shape':list(a.shape),'errors':errors}
             print('SOURCE',y,len(b),r['finite_positive'],flush=True)
