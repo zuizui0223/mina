@@ -1,0 +1,57 @@
+name: DDI editorial draft v07
+on:
+  push:
+    branches: [analysis/single-paper-framing-v07-20261130]
+    paths: ['.github/workflows/ddi-editorial-draft-v07.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01
+          mkdir output
+          cp "$D"/DDI_{MAIN_TEXT,SUPPORTING_INFORMATION,COVER_LETTER,IDENTIFYING_TITLE_PAGE,ANONYMOUS_TITLE_PAGE}_v07.md output/
+          python - <<'PY'
+          from pathlib import Path
+          import json,re,hashlib
+          d=Path('research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01')
+          m=(d/'DDI_MAIN_TEXT_v07.md').read_text()
+          old=(d/'MANUSCRIPT_INTEGRATED_v06.md').read_text()
+          s=(d/'DDI_SUPPORTING_INFORMATION_v07.md').read_text()
+          c=(d/'DDI_COVER_LETTER_v07.md').read_text()
+          def body(x):
+              a=x.index('## Results\n');b=x.index('## Discussion\n',a)
+              return '\n'.join(l for l in x[a:b].splitlines() if not l.startswith('#')).strip()
+          assert body(m)==body(old),'Scientific Results body changed'
+          assert not re.search(r'zuizui0223|github\.com|claude\.ai/code/session',m+'\n'+s,re.I),'Identity link'
+          h=re.findall(r'^## (.+)$',m,re.M)
+          assert h==['Abstract','Introduction','Methods','Results','Discussion','References','Data Accessibility Statement','Figure legends'],h
+          ab=m[m.index('## Abstract')+len('## Abstract'):m.index('Keywords:')]
+          assert all(x in ab for x in ['**Aim:**','**Location:**','**Methods:**','**Results:**','**Main conclusions:**'])
+          w=len(ab.split());assert w<=300,w
+          kw=m.split('Keywords:',1)[1].split('\n',1)[0].strip().split(', ')
+          assert len(kw) in range(6,11) and kw==sorted(kw,key=str.casefold),kw
+          rt=re.search(r'^Running title: (.+)$',m,re.M).group(1);assert len(rt)<40
+          main=m[m.index('## Introduction'):m.index('## References')]
+          words=len(main.split());assert words<=6000
+          parts=re.split(r'^## \d\..*$',c,flags=re.M)[1:]
+          cw=[len(v.split('[Confirm before sending:',1)[0].split()) for v in parts]
+          assert len(cw)==5 and max(cw)<=100,cw
+          assert len(re.findall(r'^## Appendix S[1-8]\.',s,re.M))==8
+          assert len(re.findall(r'^\*\*Figure [1-4]\.\*\*',m,re.M))==4
+          assert '[Before submission:' in m
+          result={'status':'PASS_EDITORIAL_TEXT_CHECKS_NOT_SUBMISSION_READY','results_body_sha256':hashlib.sha256(body(m).encode()).hexdigest(),'results_unchanged':True,'abstract_words_including_headings':w,'body_words_including_headings_excluding_title_abstract_references_figures_acknowledgements':words,'keywords':kw,'running_title_characters':len(rt),'cover_answer_words':cw,'main_sections':h,'unresolved':['author approval and details','anonymized underlying data access or explicit Senior Editor exception','copyright-holder code license','source-specific redistribution scope','reference verification and final author read-through'],'note':'No submission, new analysis, publication or DOI; identifying page and cover contain deliberate placeholders.'}
+          Path('output/editorial_receipt.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
+          print(result)
+          PY
+          (cd output && sha256sum * > manifest.sha256 && sha256sum -c manifest.sha256)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-editorial-source-v07
+          path: output/
