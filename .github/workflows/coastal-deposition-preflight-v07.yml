@@ -1,0 +1,65 @@
+name: Coastal deposition preflight v07
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths: ['.github/workflows/coastal-deposition-preflight-v07.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01
+          mkdir output inputs
+          cp "$D"/{MANUSCRIPT_INTEGRATED_v06.md,SUPPORTING_INFORMATION_v06.md,SOURCE_ATTRIBUTION_AND_RELEASE_v07.md,CMIP6_STORE_CITATIONS_v07.csv,DEPOSITION_PREFLIGHT_v07.md,REVIEW_V06_REPLAY_DECISION.md,DDI_EDITORIAL_GATE.md} output/
+          for id in 15250056990 15249954003 15250117023 15249859620 15390145039; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/$id.zip"
+          done
+          python - <<'PY'
+          import csv,hashlib,json,zipfile,pathlib
+          pins={15250056990:'9b30ce7d9ed05c12d723b82a9b1951bf80ad4078d5de8636542425927afb23ee',15249954003:'1c7d282e4d77930679b1bd444f624fc7aa513f1f2b70c857e6e8254defb79bd5',15250117023:'57d1b908cb18a0e8f6cd4a3fab116220915e28daacf707bb7639629c87c7cca3',15249859620:'f514be11e1ad3d175631a994a326981e6ddd11d75c5ff661212f10c082b2ee87',15390145039:'66ecb56c78d2a90250846999f8559230113c09495d4d3d8e3654fddd897895d5'}
+          z={}
+          for i,h in pins.items():
+              p=pathlib.Path(f'inputs/{i}.zip');assert hashlib.sha256(p.read_bytes()).hexdigest()==h,i
+              z[i]=zipfile.ZipFile(p);assert z[i].testzip() is None
+          rr=json.loads(z[15250056990].read('receipt.json'))['stores']
+          key=lambda r:(r['source_id'],r['experiment_id'],r['variable_id'])
+          ref={key(r):r for r in rr};assert len(ref)==27
+          p=pathlib.Path('output/CMIP6_STORE_CITATIONS_v07.csv')
+          rows=list(csv.DictReader(p.open(newline='')))
+          assert len(rows)==27 and {key(r) for r in rows}==set(ref)
+          for r in rows:
+              a=ref[key(r)]
+              for k in ['member_id','grid_label','version','zstore','tracking_id']:
+                  assert r[k]==a[k],(key(r),k,r[k],a[k])
+              r['metadata_sha256']=a['metadata_sha256']
+          for m,i in [('ACCESS-CM2',15249954003),('BCC-CSM2-MR',15250117023),('CESM2',15249859620)]:
+              native=json.loads(z[i].read('source_metadata.json'))['stores']
+              assert len(native)==9
+              for r in native:
+                  a=ref[m,r['experiment'],r['variable']]
+                  assert r['metadata_sha256']==a['metadata_sha256']
+                  assert r['tracking_id']==a['tracking_id']
+                  assert r['url'].replace('https://storage.googleapis.com/','gs://').rstrip('/')==a['zstore'].rstrip('/')
+          with pathlib.Path('output/CMIP6_STORE_CITATIONS_WITH_HASHES.csv').open('w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          assert len(set(r['collection_doi'] for r in rows))==9
+          md=json.loads(z[15390145039].read('metadata_receipt.json'))
+          # Extracted receipt only, not full third-party XML/HTML responses.
+          pathlib.Path('output/metadata_receipt.json').write_text(json.dumps(md,indent=2,ensure_ascii=False))
+          receipt={'status':'PASS_METADATA_AND_CITATION_CROSSWALK_NOT_PUBLIC_RELEASE','exact_versioned_stores':len(rows),'collection_dois':9,'metadata_endpoints_successful':sum('error' not in x for x in md),'metadata_endpoints_unresolved':[x['key'] for x in md if 'error' in x],'source_archive_sha256':pins,'release_authorized':False,'original_data_included':False}
+          pathlib.Path('output/preflight_receipt.json').write_text(json.dumps(receipt,indent=2));print(receipt)
+          PY
+          (cd output && sha256sum * > manifest.sha256 && sha256sum -c manifest.sha256)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coastal-deposition-preflight-v07
+          path: output/
