@@ -1,0 +1,75 @@
+name: GCB expanded CMIP6 projection from closed roster
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-cmip6-expanded-projection.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/expanded_projection.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj xarray fsspec matplotlib
+      - name: Require exact independently closed support gate
+        run: |
+          set -euo pipefail
+          RUN=46583795494
+          for i in $(seq 1 48); do
+            rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+            test "$(jq -r .head_sha <<<"$rec")" = f8e5cbf533b8074642eaceaa2ce6f8e10196e54d
+            status=$(jq -r .status <<<"$rec")
+            [ "$status" = completed ] && break
+            sleep 10
+          done
+          test "$status" = completed
+          test "$(jq -r .conclusion <<<"$rec")" = success
+          row=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" | jq -c '.artifacts|map(select(.name=="expanded-roster-observation-support" and .expired==false))|if length==1 then .[0] else error("roster artifact mismatch") end')
+          ID=$(jq -r .id <<<"$row")
+          DIGEST=$(jq -r .digest <<<"$row")
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > roster.zip
+          echo "${DIGEST#sha256:}  roster.zip" | sha256sum -c -
+          unzip -q roster.zip -d roster
+          (cd roster; sha256sum -c SHA256SUMS)
+          jq -e '.status=="ROSTER_AND_SUPPORT_READY" and .support.expanded.models>=10 and .support.expanded.tile_pct>=80 and .support.expanded.area_pct>=80 and (.unresolved_technical|length)==0' roster/roster.json
+          echo "ROSTER_ARTIFACT=$ID $DIGEST"
+      - name: Re-read accepted model artifacts on frozen roster only
+        run: |
+          set -euo pipefail
+          mkdir -p models inputs result
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+          jq -r '.accepted[].folder' roster/roster.json | while read -r name; do
+            read -r id found digest < <(awk -v s="$name" '$2==s{print}' roster/model_artifacts.txt)
+            test "$found" = "$name"
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > model.zip
+            echo "${digest#sha256:}  model.zip" | sha256sum -c -
+            mkdir "models/$name"
+            unzip -q model.zip -d "models/$name"
+            (cd "models/$name"; sha256sum -c SHA256SUMS)
+          done
+          python "$D/ensemble_expansion/expanded_projection.py" inputs models roster/roster.json result
+          cp roster/roster.json result/frozen_roster.json
+          cp roster/model_artifacts.txt result/
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-cmip6-projection
+          path: result/
+          retention-days: 30
