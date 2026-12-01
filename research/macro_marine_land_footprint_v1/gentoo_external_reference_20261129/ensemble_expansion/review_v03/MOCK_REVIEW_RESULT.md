@@ -25,3 +25,6 @@ Historical joint rate 5.1395%; scalar union 14.1703%; pair union 12.4816%. Union
 
 ## Reviewer 4: submission blockers
 Current QA numerical/structural figures only, not human visual review. Formal 441-store experiment citations, approved lawful data/code access, source rights, full archive replay and authorship/AI disclosure/reviewer conflicts still open. Prior anonymous repack secondary held-tile rank discrepancies 16/864 summary and 16/21228 block rows (BCC SSP245 mid-century); no primary/sign change. Targeted original-environment replay launched; does not by itself validate anonymous repack. No automatic merge, correspondence, release or submission. 
+
+## Strict legacy replay follow-up
+Run 46604635601 success in Python 3.12.16 / NumPy 2.5.5 / pandas 3.1.1 / SciPy 1.18.1 with the six exact original pinned inputs. All six legacy polynya/future overlap CSVs match archived values using unchanged rtol 1e-9 and atol 1e-10: summary 864, blocks 21228, quartiles 96, local_quartiles 1632, species 72, tiles 33624 rows. Artifact 15465890215 SHA256 cc86148c1b83bcfc46fe36fd50d8fb96a78831796b684f17de6643100b149376. This verifies original-source replay and suggests a runtime/representation difference in the prior anonymous repack; it does not isolate the cause or establish that the repack itself passes. Full current replay and redistribution still held.
