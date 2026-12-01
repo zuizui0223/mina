@@ -1,0 +1,13 @@
+# Completed additional-member and expanded manuscript diagnostics — 2026-12-01
+
+The extra-member protocol and selection are frozen in ADDITIONAL_MEMBER_PROTOCOL.md. Source gate 46601141535 selected 31 extra candidates, 22 metadata-verified across 12 models, including 21 with only r differing from their primary member. The 9 exclusions were verified by source attributes: seven scenario variants used a different historical parent (CESM2-WACCM r2/r3, EC-Earth3 r6, FGOALS-g3 r2/r3, MIROC-ES2L r3/r4), two HadGEM3-GC31-LL r2/r3 SSP245 stores were truncated to 72 months. No replacements. All 22 exact annual native extracts completed in 46601351628 on fixed primary coordinate matches. Source metadata and failure artifacts 15464500241 and 15463656751.
+
+Nested run 46602038305 failed because matplotlib was not installed; 46602207698 computed support and aggregate tables but failed writing receipt (q variable shadowing); dependency and receipt-only fixes 24dc3099 and 2bcfd733. Run 46602860529 succeeded; artifact 15464262969, SHA256 1f891042a6386719e0ab96a2bc5e93eab81bcf8e0aa0be9c9875622420d0bbc3. 49 total members, 27 models, 12 multi-member models, complete common 1362 tiles, 94.8727% original mapped area, 108 recorded. 48-member sensitivity excludes one extra CanESM5 p-variant. Nested equal-model weight verified within each model, equal institution sensitivity separately; not a balanced ensemble.
+| Variant | SSP245 late area % | SSP585 late area % | net pp | 2096 cumulative onset | earlier coast / recorded |
+|---|---:|---:|---:|---|---|
+| Primary27 |32.652|49.432|16.781|409/675|16/6|
+| Nested49 |34.309|49.392|15.083|419/667|9/2|
+| Nested48 |34.353|49.318|14.966|422/662|9/2|
+All 48 designs nested49 complete net +7.466–30.390 pp, unclipped +1.359–45.217. No primary >=5 or >=10 year agreement. 361 period-unclipped, 312 all-window-unclipped coast; 14 recorded, all Adélie. No demographic or reproductive effect. Primary 27 unchanged.
+
+Expanded descriptive diagnostic and figure run 46601676569 (artifact 15463164961 SHA256 dbf543df3498a6bba9962d0a2055069b178d75d579be974eb7ecfac6c407c9f5) reconciled all 108 model-period joint counts and tile fractions. Late SSP585 joint-not-SIC median 27.2394% (11.6006–52.9369); reverse median 1.3216% (0.2203–9.6182); historical matched 4.4787/4.2584%. Unconditional joint-only median 17.1806% (4.3319–36.9310), historical 5.1395%, 25/27 above history; all 27 conditional within-range shares above historical, but changing denominator. No biological predictive claim. Five primary and two supplementary figures rendered and structurally verified; not visually inspected. Formal source citation completion, author review, access/rights, old secondary replay and CEMP biological-data hold remain.
