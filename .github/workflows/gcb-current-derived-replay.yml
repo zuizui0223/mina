@@ -1,0 +1,84 @@
+name: GCB current derived-stage replay
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-current-derived-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: pip install numpy==2.5.5 pandas==3.1.1 scipy==1.18.1 pyproj xarray fsspec matplotlib
+      - name: Rerun current projections and reviewer diagnostics from exact derived native archives
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          S="$D/ensemble_expansion"
+          mkdir inputs models extras result
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > archive.zip
+            echo "$2  archive.zip" | sha256sum -c -
+            unzip -q archive.zip -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch_zip 15456910411 f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197 roster
+          fetch_zip 15457205010 1fad20adeb6ea970a92011c31c78edd865dedec2be9878b404851bd9e7dcdfe5 primary
+          fetch_zip 15464262969 1f891042a6386719e0ab96a2bc5e93eab81bcf8e0aa0be9c9875622420d0bbc3 members
+          fetch_zip 15464500241 1e1422f86096563550b19662876ba63c309dfc5862145a2964800495aee0186c member_catalog
+          fetch_zip 15463656751 264dccd67f98f512d7886368d8d26c150c19f9be50dd91b03f011fafa7f1621c member_failures
+          fetch_zip 15465346698 2f8c1aaa0d802234d69871a5259a698d52ae5238b222e54f8b5c074db804fb63 subset
+          jq -r '.accepted[].folder' roster/roster.json | while read -r name; do
+            read -r id found digest < <(awk -v s="$name" '$2==s{print}' roster/model_artifacts.txt)
+            test "$found" = "$name"
+            fetch_zip "$id" "${digest#sha256:}" "models/$name"
+          done
+          while read -r id name digest; do
+            fetch_zip "$id" "${digest#sha256:}" "extras/$name"
+          done < members/extra_artifacts.txt
+          test "$(find models -mindepth 1 -maxdepth 1 -type d|wc -l)" = 27
+          test "$(find extras -mindepth 1 -maxdepth 1 -type d|wc -l)" = 22
+          for item in '15169338322 frame 13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060' '15249889624 future bac958ee1c96168e730a1f5c23c13614da6d3da322d04ee29ee504d857466e94'; do
+            read -r id name digest <<<"$item"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/$name.zip"
+            echo "$digest  inputs/$name.zip" | sha256sum -c -
+          done
+          python "$S/expanded_projection.py" inputs models roster/roster.json fresh_primary > result/primary.log
+          python "$S/nested_member_sensitivity.py" inputs roster member_catalog/receipt.json member_failures/metadata_failures.json models extras fresh_members > result/members.log
+          python "$S/review_v03/subset_diagnostic.py" inputs models roster primary fresh_subset > result/subset.log
+          python - <<'PY'
+          from pathlib import Path
+          import json,platform,pandas as pd,numpy as np,scipy
+          rows=[]
+          for ref,fresh in [('primary','fresh_primary'),('members','fresh_members'),('subset','fresh_subset')]:
+              for p in sorted(Path(fresh).glob('*.csv')):
+                  a=pd.read_csv(Path(ref)/p.name);b=pd.read_csv(p)
+                  try:
+                      pd.testing.assert_frame_equal(a,b,check_dtype=False,check_exact=False,rtol=1e-9,atol=1e-10)
+                      rows.append(dict(stage=ref,table=p.name,rows=len(b),cols=len(b.columns),status='MATCH'))
+                  except AssertionError as e:rows.append(dict(stage=ref,table=p.name,rows=len(b),cols=len(b.columns),status='MISMATCH',detail=str(e)[:1200]))
+          assert rows
+          rec=dict(status='PASS_CURRENT_DERIVED_REPLAY' if all(r['status']=='MATCH' for r in rows) else 'MISMATCH',comparisons=rows,runtime=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__),scope='current expanded 27-model, 49-member and all-subset calculations from extracted native annual inputs; not raw grid retrieval or anonymous historical biology replay')
+          Path('result/receipt.json').write_text(json.dumps(rec,indent=2))
+          print('CURRENT_REPLAY',json.dumps(rec))
+          assert rec['status']=='PASS_CURRENT_DERIVED_REPLAY'
+          PY
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gcb-current-derived-replay
+          path: result/
+          retention-days: 30
