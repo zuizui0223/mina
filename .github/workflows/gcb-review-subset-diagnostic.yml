@@ -1,0 +1,51 @@
+name: GCB v03 bounded reviewer subset diagnostic
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-review-subset-diagnostic.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/review_v03/subset_diagnostic.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj xarray fsspec
+      - name: Verify sources and run frozen all-subset comparator
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir inputs models result
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > archive.zip
+            echo "$2  archive.zip" | sha256sum -c -
+            unzip -q archive.zip -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch_zip 15456910411 f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197 roster
+          fetch_zip 15457205010 1fad20adeb6ea970a92011c31c78edd865dedec2be9878b404851bd9e7dcdfe5 projection
+          jq -r '.accepted[].folder' roster/roster.json | while read -r name; do
+            read -r id found digest < <(awk -v s="$name" '$2==s{print}' roster/model_artifacts.txt)
+            test "$found" = "$name"; fetch_zip "$id" "${digest#sha256:}" "models/$name"
+          done
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit); test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+          python "$D/ensemble_expansion/review_v03/subset_diagnostic.py" inputs models roster projection result
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-review-subset-diagnostic
+          path: result/
+          retention-days: 30
