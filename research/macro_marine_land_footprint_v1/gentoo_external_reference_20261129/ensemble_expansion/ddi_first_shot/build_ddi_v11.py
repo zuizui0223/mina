@@ -141,7 +141,7 @@ Within comparable geographic blocks, surveys should measure actual foraging acce
     newcaps=[]
     for n,o in mapping.items():
         cap=require(caps[o-1],f"**Figure {o}.**",f"**Figure {n}.**")
-        if n in [2,3,4]:cap+=" Map display: Antarctic coastal tile centres in EPSG:6932 (equal-area); a scale bar is required in the final journal-formatted map."
+        if n in [2,3,4]:cap+=" Map display: Antarctic coastal tile centres in EPSG:6932 (equal-area); scale bar represents 1,000 km eastward at 70°S (distances vary with latitude and direction)."
         if n==1:cap+=" Taxon names follow source-record labels."
         newcaps.append(cap)
     main="\n\n".join(["# "+TITLE,"Running title: "+RUNNING,"## Abstract\n"+abstract,"Keywords: "+KEYWORDS,"## Introduction\n"+intro,"## Methods\n### Coastal frame and historical measurements\n"+coast,"### Conditional future marine fields\n"+future,"### Multivariate novelty\n"+novel,"### Paired scenario exposure and timing\n"+paired,"### Terrestrial and recorded-breeding exposure\n"+land,"### Historical ecological context\n"+seasonal,"## Results\n### 1. Historical marine environmental geography\n"+hist,"### 2. Historical model agreement and complementary classifications\n"+obs,"### 3. Extent of coastal novelty under contrasting pathways\n"+extent,"### 4. Recorded breeding geography and monitoring strata\n"+recorded,"### 5. Aggregate timing and local uncertainty\n"+timing,"### 6. Historical ecological context and failed biological checks\n"+bio+"\n\n"+context+"\n\n"+failure,"## Discussion\n"+discussion,"## References\n"+refs,"## Data Accessibility Statement\n"+availability,"## Tables\n"+table,"## Figure legends\n"+"\n\n".join(newcaps)])
@@ -206,7 +206,7 @@ Climate-smart conservation biogeography must avoid interpreting projected exposu
         with Image.open(p) as im:im.verify()
         ET.parse(p.with_suffix(".svg"))
     assert len(list(review.glob("Fig*.png")))==7
-    receipt=dict(status="DDI_V11_AUTHOR_REVIEW_QA_PASS",first_target="Diversity and Distributions",abstract_words=abstract_words,main_words=body_words,cover_answer_words=counts,models=27,members=49,collections=81,stores=441,recorded_monitoring_strata=[56,21,0,31],figures=7,unchanged_scientific_endpoints=True,new_biological_effect=False,anonymous_repository="HOLD",full_anonymous_replay="HOLD",rights="HOLD",author_approval="HOLD",submission=False,notes="Review-format Markdown, not submission-ready Word; scale bars on projected maps pending. Author-only receipts are not for anonymous reviewer upload.")
+    receipt=dict(status="DDI_V11_AUTHOR_REVIEW_QA_PASS",first_target="Diversity and Distributions",abstract_words=abstract_words,main_words=body_words,cover_answer_words=counts,models=27,members=49,collections=81,stores=441,recorded_monitoring_strata=[56,21,0,31],figures=7,unchanged_scientific_endpoints=True,new_biological_effect=False,anonymous_repository="HOLD",full_anonymous_replay="HOLD",rights="HOLD",author_approval="HOLD",submission=False,notes="Review-format Markdown, not submission-ready line-numbered Word; map scale bars rendered, visual readback pending. Author-only receipts are not for anonymous reviewer upload.")
     write(author/"QA.json",json.dumps(receipt,indent=2))
     print("DDI_V11_QA",json.dumps(receipt))
     print("MONITORING_STRATA",strata.to_json(orient="records"))
