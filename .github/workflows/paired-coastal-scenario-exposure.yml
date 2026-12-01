@@ -1,0 +1,30 @@
+name: Paired coastal scenario exposure
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths:
+      - '.github/workflows/paired-coastal-scenario-exposure.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/scenario_exposure/paired_scenario.py'
+  workflow_dispatch:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj matplotlib
+      - name: Replay pinned inputs
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name future.zip -print -quit)
+          test -n "$F"
+          python "$D/scenario_exposure/paired_scenario.py" "$(dirname "$F")" scenario_output
+          sha256sum scenario_output/* > scenario_output/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-coastal-scenario-exposure
+          path: scenario_output/
