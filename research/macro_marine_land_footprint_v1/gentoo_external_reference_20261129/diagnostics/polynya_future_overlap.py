@@ -25,7 +25,8 @@ def read(root,stem,member):
         if z.testzip() is not None:raise ValueError("CRC "+stem)
         n=[x for x in z.namelist() if Path(x).name==member]
         if len(n)!=1:raise ValueError("member "+member)
-        return pd.read_csv(z.open(n[0]))
+        # Preserve serialized binary64 values; default parser may reverse near ties.
+        return pd.read_csv(z.open(n[0]), float_precision="round_trip")
 def summaries(d,ident,feature,metric,blocks):
     rows=[]
     for b,g in d.groupby("block"):
