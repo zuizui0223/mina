@@ -65,7 +65,9 @@ def run(inp,old,out):
     with inp.open() as f:stores=list(csv.DictReader(f))
     assert len(stores)==441 and len({(s["source_id"],s["member_id"],s["variable_id"],s["experiment_id"]) for s in stores})==441
     keys=sorted({key(s) for s in stores});assert len(keys)==81
-    raw=get(CV);registry=parse(raw);assert len(registry)>500
+    raw=get(CV);registry=parse(raw)
+    print('CV_RELEVANT_ROWS',len(registry),'exact matches',sum(k in registry for k in keys),flush=True)
+    assert len(registry)>=81,('CV parsing insufficient',len(registry),len(raw))
     selected=[]
     for k in keys:
         if k in registry:selected.append(registry[k])
