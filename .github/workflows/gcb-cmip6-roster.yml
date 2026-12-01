@@ -1,0 +1,75 @@
+name: GCB expanded CMIP6 roster and observation closure
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-cmip6-roster.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/freeze_roster.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj
+      - name: Verify exact source-run completion and every archived receipt
+        run: |
+          set -euo pipefail
+          mkdir -p inputs catalog models
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          for RUN in 46581986946 46583239039; do
+            for i in $(seq 1 60); do
+              status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .status)
+              [ "$status" = completed ] && break
+              sleep 10
+            done
+            test "$status" = completed
+            rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+            if [ "$RUN" = 46581986946 ]; then
+              test "$(jq -r .head_sha <<<"$rec")" = 362710f4116e912c7537d7f62612b15948199320
+              N=28
+            else
+              test "$(jq -r .head_sha <<<"$rec")" = d4eebba597ffd51fd71be037027d7a1d5be57b11
+              N=16
+            fi
+            list=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100")
+            test "$(jq '.artifacts|length' <<<"$list")" = "$N"
+            jq -r '.artifacts[]|[.id,.name,.digest,.expired]|@tsv' <<<"$list" | while IFS=$'\t' read -r id name digest expired; do
+              test "$expired" = false
+              [[ "$name" =~ ^(expanded-native|equivalent-native)-[a-zA-Z0-9.-]+$ ]]
+              [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > model.zip
+              echo "${digest#sha256:}  model.zip" | sha256sum -c -
+              mkdir "models/$name"
+              unzip -q model.zip -d "models/$name"
+              (cd "models/$name"; sha256sum -c SHA256SUMS)
+              echo "$id $name $digest" >> model_artifacts.txt
+            done
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > catalog.zip
+          echo 'eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47  catalog.zip' | sha256sum -c -
+          unzip -q catalog.zip -d catalog
+          (cd catalog; sha256sum -c SHA256SUMS)
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"
+            cp "$F" "inputs/$S.zip"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15171205908/zip" > inputs/ice.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15170756736/zip" > inputs/hydro.zip
+          python "$D/ensemble_expansion/freeze_roster.py" inputs catalog/metadata_receipt.json models roster
+          cp model_artifacts.txt roster/
+          (cd roster; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-roster-observation-support
+          path: roster/
+          retention-days: 30
