@@ -1,0 +1,58 @@
+name: DDI v09 timing integration QA
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths: ['.github/workflows/ddi-v09-timing-integration.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/make_figure5_v09.py','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/DDI_*v09*.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib pyproj
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01
+          mkdir -p inputs output
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/46570027534 --jq .conclusion)" = success
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/46570226329 --jq .conclusion)" = success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15449438857/zip" > inputs/emergence.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15449119176/zip" > inputs/timing.zip
+          python "$D/make_figure5_v09.py" inputs output
+          python - "$D" <<'PY'
+          import re, sys, json
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          m=(d/'DDI_MAIN_TEXT_v09.md').read_text()
+          s=(d/'DDI_SUPPORTING_INFORMATION_v09.md').read_text()
+          old=(d/'DDI_MAIN_TEXT_v07.md').read_text()
+          abstract=m.split('## Abstract',1)[1].split('## Introduction',1)[0].split('Keywords:',1)[0]
+          words=len(abstract.split())
+          assert words<=300, words
+          assert all(x in m for x in ['224/1,401','+123 to +277','+69 to +114','35 recorded tiles','18 recorded tiles','29.0%','50.2%','2096','Henson et al., 2017','10.1038/ncomms14682','not a signal-to-noise'])
+          assert all(x in s for x in ['224 | 139 | 79','0/35 recorded','754 coast, 35 recorded','2034','2096','2097','Table S3.2','Table S3.3'])
+          for i in range(1,5):
+              legend=lambda t:next(l for l in t.splitlines() if l.startswith(f'**Figure {i}.**'))
+              assert legend(m)==legend(old),i
+          assert len(re.findall(r'^\*\*Figure [1-5]\.\*\*',m,re.M))==5
+          assert 'anonymized persistent repository link' in m
+          assert 'No public data DOI is yet claimed.' in s
+          assert m.splitlines()[0]==old.splitlines()[0]
+          print('MANUSCRIPT_QA_PASS abstract_words='+str(words)+' main_words='+str(len(m.split('## References')[0].split())))
+          Path('output/editorial_qa.json').write_text(json.dumps({'status':'PASS','abstract_words':words,'figure_count':5,'prior_legends_unchanged':True,'release_status':'HOLD_AUTHOR_REVIEW'},indent=2)+'\n')
+          PY
+          cp "$D"/DDI_MAIN_TEXT_v09.md "$D"/DDI_SUPPORTING_INFORMATION_v09.md "$D"/DDI_COVER_LETTER_v09.md "$D"/DDI_EDITORIAL_GATE_v09.md "$D"/DDI_TIMING_INTEGRATION_v09_DECISION.md output/
+          (cd output; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-v09-author-review-amendment
+          path: output/
+          retention-days: 30
