@@ -23,7 +23,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15438439268/zip" > stage1.zip
           echo '42ac1bc59c62a9dd7df9776f4afcad5db869842547bd5e8e97c17e9900f08377  stage1.zip' | sha256sum -c -
           unzip -q stage1.zip -d stage1
-          (cd stage1; sha256sum -c SHA256SUMS || (cd ..; sha256sum -c stage1/SHA256SUMS)) || true
+          (cd stage1; sed 's#  scenario_output/#  #' SHA256SUMS | sha256sum -c -)
           mkdir review
           python - <<'PY'
           import pandas as pd
