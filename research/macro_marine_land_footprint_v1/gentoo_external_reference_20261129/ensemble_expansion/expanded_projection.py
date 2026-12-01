@@ -19,7 +19,7 @@ def wmodels(names,inst,kind):
     groups=[inst[n] for n in names];u=set(groups)
     return np.array([1/(len(u)*groups.count(g)) for g in groups])
 def score(flags,w):
-    return np.tensordot(w,flags.astype(float),axes=(0,0))
+    return np.einsum("i,i...->...",w,flags,dtype=float,optimize=False)
 def agree(frac,p):return frac>=p-EPS
 def weights(b,mask,corrected):
     bl=b.block[mask];bc=bl.value_counts()
@@ -55,7 +55,7 @@ def run(root,models,roster_path,out):
             paths[m,e]=(raw-mu)/sd;clips[m,e]=clip
             if m in OLD:
                 for yr in ENDS:
-                    g=old.query("model==@m and experiment==@e and period==@period") if False else old[(old.model==m)&(old.experiment==e)&(old.period==f"{yr-19}-{yr}")].sort_values("tile")
+                    g=old[(old.model==m)&(old.experiment==e)&(old.period==f"{yr-19}-{yr}")].sort_values("tile")
                     j=yr-2034;expected=g[[v+"_conditional" for v in AXES]].to_numpy(float)
                     assert np.array_equal(g.tile,tile) and np.allclose(raw[j],expected,rtol=0,atol=1e-8)
                     qa.append(float(np.max(np.abs(raw[j]-expected))))
