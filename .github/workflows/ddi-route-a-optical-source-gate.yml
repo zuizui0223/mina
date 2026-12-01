@@ -1,0 +1,38 @@
+name: DDI source repair A optical cross-product gate
+on:
+  push:
+    branches: [submission/ddi-first-shot-20261201]
+    paths: ['.github/workflows/ddi-route-a-optical-source-gate.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/source_repair_A/compare_optical_sic.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 pandas==3.1.1 scipy==1.18.1 h5py pyproj
+      - name: Reconstruct original privately in runner; retrieve only seven public OSI November files and report aggregate comparison
+        run: |
+          set -euo pipefail
+          mkdir inputs
+          for id in 14328755565 14539723210 14680080746 15314678792 15315721311; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/github-actions-artifact-$id.zip"
+          done
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/source_repair_A/compare_optical_sic.py" inputs receipt
+          (cd receipt; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-route-a-optical-comparison-metadata-only
+          path: receipt/
+          retention-days: 30
