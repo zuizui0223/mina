@@ -1,0 +1,35 @@
+name: Audit completed emergence timing and geography
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths: ['.github/workflows/review-emergence-timing.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/scenario_exposure/review_emergence.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/46570027534 --jq .conclusion)" = success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15449438857/zip" > result.zip
+          echo 'e9283793d610fd6c6373f3dbe88f2133c02a7e1b34111965e20e86d195039883  result.zip' | sha256sum -c -
+          unzip -q result.zip -d result
+          (cd result; sha256sum -c SHA256SUMS)
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/scenario_exposure/review_emergence.py" result timing
+          (cd timing; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emergence-timing-geography
+          path: timing/
+          retention-days: 30
