@@ -41,7 +41,7 @@ def archive(b):
     except tarfile.TarError:return None
 def get(url):
     with requests.get(url,headers={"User-Agent":"research-source-audit/1.0 (academic reproducibility)"},timeout=(12,35),stream=True) as r:
-        rec={"url":url,"final_url":r.url,"http":r.status_code,"content_type":r.headers.get("Content-Type")}
+        rec={"url":url,"final_url":r.url.split("?")[0] if "X-Amz-Signature" in r.url else r.url,"http":r.status_code,"content_type":r.headers.get("Content-Type")}
         if r.status_code!=200:return None,rec
         chunks=[];n=0
         for c in r.iter_content(65536):
@@ -162,8 +162,18 @@ def inspect_table(name,rows):
     summary={"table":name,"columns":cols,"roles":{k:cols[i] for k,i in role.items()},"outcome_fields_missingness_only":fields,"rows":n,"unresolved_key_rows":unresolved,"rookery_species_seasons":len(detail),"candidate_keys":sum(d["physical_year_candidate"] for d in detail),"candidate_rookeries":sorted({d["rookery"] for d in detail if d["physical_year_candidate"]}),"season_start_years":sorted({d["season_start"] for d in detail})}
     return summary,detail
 def inspect(files):
+    # Dryad version ZIP contains a second archive, data_files.zip. Unpack in
+    # memory, with bounded depth and aggregate size, without redistributing data.
+    expanded=[]
+    def add(name,b,depth):
+        expanded.append((name,b))
+        if depth<2 and name.lower().endswith((".zip",".tar.gz",".tgz")):
+            for n,raw in archive(b) or []:
+                add(name+"::"+n,raw,depth+1)
+    for name,b in files:add(name,b,0)
+    assert sum(len(b) for _,b in expanded)<MAX*3
     summaries=[];details=[];inventory=[]
-    for name,b in files:
+    for name,b in expanded:
         inventory.append({"member":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
         try:
             if name.lower().endswith(".xlsx"):
