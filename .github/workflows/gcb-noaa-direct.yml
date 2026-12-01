@@ -1,0 +1,28 @@
+name: GCB NOAA exact reproductive source audit
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths: ['.github/workflows/gcb-noaa-direct.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/audit_noaa_direct.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 openpyxl pandas
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/gcb_reproductive_bridge/audit_noaa_direct.py" audit
+          (cd audit; sha256sum result.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noaa-reproductive-exact-support
+          path: audit/
+          retention-days: 30
