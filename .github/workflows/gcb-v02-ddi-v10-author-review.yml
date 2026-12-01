@@ -1,0 +1,131 @@
+name: GCB v02 and DDI v10 expanded author review QA
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-v02-ddi-v10-author-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pillow
+      - name: Verify archived analyses and manuscript versions
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          M="$D/manuscript_v01"
+          mkdir -p out/GCB_v02 out/DDI_v10 out/numerical_evidence
+          git diff --exit-code 81fa69f7c2fb29f89bdc27cc3bef17a7bc2efae4 HEAD -- "$M/gcb_first_shot_v01" "$M/DDI_MAIN_TEXT_v09.md" "$M/DDI_SUPPORTING_INFORMATION_v09.md" "$M/DDI_COVER_LETTER_v09.md"
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > archive.zip
+            echo "$2  archive.zip" | sha256sum -c -
+            unzip -q archive.zip -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch_zip 15463164961 dbf543df3498a6bba9962d0a2055069b178d75d579be974eb7ecfac6c407c9f5 figures
+          fetch_zip 15457205010 1fad20adeb6ea970a92011c31c78edd865dedec2be9878b404851bd9e7dcdfe5 primary
+          fetch_zip 15456910411 f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197 roster
+          fetch_zip 15464262969 1f891042a6386719e0ab96a2bc5e93eab81bcf8e0aa0be9c9875622420d0bbc3 members
+          fetch_zip 15454259117 eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47 catalog
+          fetch_zip 15464500241 1e1422f86096563550b19662876ba63c309dfc5862145a2964800495aee0186c member_catalog
+          fetch_zip 15463656751 264dccd67f98f512d7886368d8d26c150c19f9be50dd91b03f011fafa7f1621c member_failures
+          cp "$M/gcb_first_shot_v02"/GCB_* out/GCB_v02/
+          cp "$M"/DDI_*_v10.md out/DDI_v10/
+          cp figures/Fig*.png figures/Fig*.svg out/GCB_v02/
+          cp figures/Fig[345S]*.png figures/Fig[345S]*.svg out/DDI_v10/
+          for EXT in png svg; do
+            cp "figures/Fig2_present_marine_geography.$EXT" "out/DDI_v10/Fig1_present_marine_geography.$EXT"
+            cp "figures/Fig1_seasonal_foodweb_evidence.$EXT" "out/DDI_v10/Fig2_seasonal_foodweb_evidence.$EXT"
+          done
+          cp primary/*.csv primary/*.json roster/historical_common_diagnostics.csv roster/observed_decade_change_diagnostics.csv roster/common_support.csv members/*.csv members/member_receipt.json members/extra_artifacts.txt figures/expanded_joint_marginal_sic.csv figures/figure_qa.json out/numerical_evidence/
+          cp roster/roster.json out/numerical_evidence/primary_roster.json
+          cp catalog/metadata_receipt.json out/numerical_evidence/primary_catalog_receipt.json
+          cp member_catalog/receipt.json out/numerical_evidence/additional_member_catalog_receipt.json
+          cp member_failures/metadata_failures.json out/numerical_evidence/
+          cp "$D/ensemble_expansion/"{FROZEN_PROTOCOL.md,GEOMETRY_EQUIVALENCE_ADDENDUM.md,ADDITIONAL_MEMBER_PROTOCOL.md,ADDITIONAL_MEMBER_RESULT.md,EXPANDED_PROJECTION_RESULT.md,ROSTER_AND_OBSERVATION_RESULT.md,MANUSCRIPT_V02_FIGURE_POLICY.md} out/numerical_evidence/
+          cp "$M/CMIP6_STORE_CITATIONS_v07.csv" out/numerical_evidence/original_three_store_citations.csv
+          python - <<'PY'
+          import json,re,hashlib
+          from pathlib import Path
+          from PIL import Image
+          from xml.etree import ElementTree as ET
+          import pandas as pd
+          import numpy as np
+          root=Path('out');e=root/'numerical_evidence'
+          r=json.load(open('roster/roster.json'));rc=json.load(open('members/member_receipt.json'))
+          assert r['status']=='ROSTER_AND_SUPPORT_READY' and len(r['accepted'])==27 and rc['total_members']==49
+          assert rc['support']['tiles']==1362 and rc['support']['recorded']==108
+          # Full accepted exact source/version inventory (not a substitute for collection DOI citation completion).
+          cat=json.load(open('catalog/metadata_receipt.json'));mem=json.load(open('member_catalog/receipt.json'))
+          accepted={(x['model'],x['member']) for x in r['accepted']}
+          extra={(x['model'],x['member']) for x in rc['extra_success']}
+          src=[]
+          for key,rows,allowed in [('primary',cat['stores'],accepted),('extra',mem['stores'],extra)]:
+              for row in rows:
+                  if (row['source_id'],row['member_id']) in allowed:
+                      assert row['status']=='verified_metadata'
+                      src.append(dict(role=key,**row))
+          assert len(src)==441 and len({(x['source_id'],x['member_id'],x['variable_id'],x['experiment_id']) for x in src})==441
+          pd.DataFrame(src).to_csv(e/'accepted_441_source_stores.csv',index=False)
+          # Match manuscript claims to the numerical artifacts (not just previous prose).
+          p=pd.read_csv('primary/paired_period_summary.csv')
+          q=p.query("roster=='expanded_common' and mode=='held_block' and q==.95 and agreement==.8 and weighting=='model_equal' and scope=='complete' and cohort=='all_coast' and period=='2081-2100'")
+          assert len(q)==1 and np.allclose(q[['moderate_area_pct','high_area_pct','net_area_pp']],[32.652,49.432,16.781],atol=.001)
+          v=pd.read_csv('members/member_period_summary.csv')
+          v=v.query("mode=='held_block' and q==.95 and agreement==.8 and weighting=='model_equal' and scope=='complete' and cohort=='all_coast' and period=='2081-2100'").set_index('variant')
+          assert np.allclose(v.loc['nested_all',['moderate_area_pct','high_area_pct','net_area_pp']],[34.309,49.392,15.083],atol=.001)
+          assert np.allclose(v.loc['nested_initial_only',['moderate_area_pct','high_area_pct','net_area_pp']],[34.353,49.318,14.966],atol=.001)
+          t=pd.read_csv('members/member_onset_summary.csv').query("mode=='held_block' and q==.95 and agreement==.8 and weighting=='model_equal' and scope=='complete' and cohort=='all_coast' and year==2096 and onset_type=='confirmed'").set_index('variant')
+          assert t.loc['nested_all',['moderate_n','high_n']].tolist()==[419,667]
+          d=pd.read_csv('members/member_delay_summary.csv').query("mode=='held_block' and q==.95 and agreement==.8 and weighting=='model_equal' and scope=='complete' and cohort=='all_coast'").set_index('variant')
+          assert d.loc['nested_all','earlier_n']==9 and d.loc['nested_all','delay5_n']==0
+          j=pd.read_csv('figures/expanded_joint_marginal_sic.csv').query("experiment=='ssp585' and period=='2081-2100'")
+          assert len(j)==27 and np.isclose(j.joint_not_sic_pct.median(),27.2394,atol=.0001)
+          checks={}
+          for journal,folder,main,si,letter in [('GCB','GCB_v02','GCB_MAIN_TEXT_v02.md','GCB_SUPPORTING_INFORMATION_v02.md','GCB_COVER_LETTER_v02.md'),('DDI','DDI_v10','DDI_MAIN_TEXT_v10.md','DDI_SUPPORTING_INFORMATION_v10.md','DDI_COVER_LETTER_v10.md')]:
+              x=root/folder;m=(x/main).read_text();s=(x/si).read_text();l=(x/letter).read_text()
+              abs0=m.split('## Abstract',1)[1].split('Keywords:',1)[0].strip()
+              body=m.split('## Introduction',1)[1].split('## References',1)[0]
+              assert len(abs0.split())<=300 and len(body.split())<=8000
+              assert [int(i) for i in re.findall(r'^\*\*Figure (\d)\.\*\*',m,re.M)]==[1,2,3,4,5]
+              assert [int(i) for i in re.findall(r'^\*\*Table S3\.(\d)\.\*\*',s,re.M)]==list(range(1,8))
+              for token in ['32.652','49.432','16.781','34.309','49.392','15.083','14.966','27.24','419 versus 667','22 metadata-eligible','16/1,362','five or ten years','−0.833','399','14 recorded']:
+                  assert token in m, (journal,token)
+              for stale in ['Additional member sensitivity, if completed','224/1,401','139 and 79','50.2%','29.0%','21.3 percentage points']:
+                  assert stale not in m, (journal,stale)
+              assert 'not a balanced' in s and 'formal' in m.lower()
+              assert 'No public data DOI' in m
+              if journal=='GCB':
+                  kw=m.split('Keywords:',1)[1].splitlines()[0].strip().split(', ')
+                  run=re.search(r'^Running title: (.*)$',m,re.M).group(1)
+                  answers=re.split(r'^## [1-7]\. [^\n]+\n',l,flags=re.M)[1:7]
+                  assert 6<=len(kw)<=10 and len(run)<45 and len(answers)==6 and max(len(a.split()) for a in answers)<=50
+                  assert 'AI-assisted work disclosure' in m
+              figs=sorted(x.glob('Fig*.png'))
+              assert len(figs)==7 and len(list(x.glob('Fig*.svg')))==7
+              for f in figs:
+                  with Image.open(f) as im:im.verify()
+                  ET.parse(f.with_suffix('.svg'))
+              checks[journal]={'abstract_words':len(abs0.split()),'main_body_words':len(body.split()),'main_figures':5,'supplementary_figures':2}
+          receipt={'status':'AUTHOR_REVIEW_QA_PASS','journal_versions':checks,'primary_models':27,'nested_members':49,'accepted_exact_stores':441,'old_versions_unchanged':True,'visual_inspection':'not performed; structural image verification only','data_release':'HOLD','submission':False,'new_biological_effect':False,'formal_expanded_collection_citations':'PENDING','independent_reproductive_gate':'NOT_MET'}
+          (root/'QA.json').write_text(json.dumps(receipt,indent=2))
+          print('FINAL_QA_PASS',json.dumps(receipt))
+          PY
+          (cd out; find . -type f -not -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-v02-ddi-v10-author-review
+          path: out/
+          retention-days: 30
