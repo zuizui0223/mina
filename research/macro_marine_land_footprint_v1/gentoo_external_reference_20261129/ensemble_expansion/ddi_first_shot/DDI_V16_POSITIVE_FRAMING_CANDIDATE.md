@@ -1,0 +1,12 @@
+# DDI positive-framing alternative v0.16 — 2026-12-01
+User objected that the v0.15 framing was too negative. Keep v0.15 as the preserved Word candidate; create an alternative editorial Markdown draft rather than restart analysis or claim a new submission-ready revision.
+
+Proposed title: Higher emissions expand projected marine climate novelty across Antarctic penguin breeding landscapes.
+
+Affirmative scientific core:
+1. Scenario-dependent coastal environmental exposure expands: common mapped-rock agreement 20.375/24.246% mid-century and 32.652/49.432% late-century (SSP245/585); net +16.781 pp late, positive in every 27 primary model and nested 49-member +15.083 pp.
+2. Exposure overlaps different recorded breeding geographies: Adélie 5/31 to 13/31, chinstrap 44/62 to 49/62, gentoo 20/37 to 37/37; unique 56 to 77 of 108. These are conditional projected classifications of the recorded ranges, not species-specific susceptibility or an actual projected demographic response. All 21 recorded high-only tiles have SIC clipping in at least one field; 17 gentoo, 5 chinstrap, 8 Adélie labels overlap (existing Table 1).
+3. Cumulative agreed onset expands at continental scale. Keep lack of strong paired local timing as a scope boundary, not the central discovery. 
+4. Historical mapped polynya variation and the bounded winter optical-proxy association provide complementary observed marine context. Keep independent biological confirmation, future polynya projection, and prey/demographic pathways explicitly unestablished. No causal link to projected novelty claimed.
+
+Revised title, structured abstract, introduction, results headings, discussion and cover-letter draft. Numerical methods and references/tables/legends/access section byte-identical to v15 main Markdown; no new fitted effect. Original seven figure files and numerical CSVs retained; supplement analyses preserved except companion title. All 40 source ZIP member hashes verified before revision; 21 output files plus checksum manifest verified. Local alternative DDI_v16_positive_framing.zip SHA256 cbe84a1e40b280b40d54994f8f6e5763662eaaeb7b56d2d52ef025b7061ff75e, 2,493,161 bytes. Abstract 262 words; body 4,808 words. No new Word rendering; do not treat this conceptual draft as submitted or approved. v15 Word candidate preserved. Data rights and all-author approval remain on hold.
