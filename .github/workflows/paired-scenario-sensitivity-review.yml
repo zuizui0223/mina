@@ -1,0 +1,54 @@
+name: Audit frozen paired scenario sensitivities
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths: ['.github/workflows/paired-scenario-sensitivity-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15438439268/zip" > stage1.zip
+          echo '42ac1bc59c62a9dd7df9776f4afcad5db869842547bd5e8e97c17e9900f08377  stage1.zip' | sha256sum -c -
+          unzip -q stage1.zip -d stage1
+          (cd stage1; sha256sum -c SHA256SUMS || (cd ..; sha256sum -c stage1/SHA256SUMS)) || true
+          mkdir review
+          python - <<'PY'
+          import pandas as pd
+          import numpy as np
+          d=pd.read_csv('stage1/summary.csv')
+          keys=['mode','q','period','scope','cohort','n','blocks','area_km2']
+          b=d.query("kind=='scenario'").pivot(index=keys,columns='category',values=['area_pct','tile_pct','corrected_area_pct','block_equal_pct','n_flag'])
+          c=d.query("kind=='strict' and category=='unanimous_high_only'").set_index(keys)
+          k=d.query("kind=='binary'").pivot(index=keys,columns='category',values=['area_pct','tile_pct','n_flag'])
+          out=b.index.to_frame(index=False)
+          for v in ['area_pct','tile_pct','corrected_area_pct','block_equal_pct','n_flag']:
+              out[v+'_245']=b[v]['ssp245_all'].to_numpy()
+              out[v+'_585']=b[v]['ssp585_all'].to_numpy()
+              out[v+'_delta']=out[v+'_585']-out[v+'_245']
+          for v in ['area_pct','tile_pct','n_flag']:
+              out[v+'_strict_0_to_3']=c.reindex(b.index)[v].to_numpy()
+              for cat in ['high_only_all','moderate_only_all','shared_all','neither_all']:
+                  out[v+'_'+cat]=k.reindex(b.index)[v][cat].to_numpy()
+              assert np.allclose(out[v+'_delta'],out[v+'_high_only_all']-out[v+'_moderate_only_all'],atol=1e-8,equal_nan=True)
+          out.to_csv('review/sensitivity_summary.csv',index=False)
+          cols=['mode','q','period','scope','cohort','n','area_pct_delta','tile_pct_delta','n_flag_strict_0_to_3','area_pct_strict_0_to_3']
+          print('ALL_DESIGNS\n'+out.query("cohort in ['all_coast','recorded_any','recorded_GEPE']")[cols].round(3).to_string(index=False))
+          print('RANGES\n'+out.groupby(['cohort','period','scope'])[['area_pct_delta','tile_pct_delta','n_flag_strict_0_to_3']].agg(['min','max']).round(3).to_string())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-scenario-sensitivity-review
+          path: review/
