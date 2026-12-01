@@ -1,0 +1,51 @@
+name: GCB v04 author review technical package
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-v04-author-review.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/submission_gate/build_author_review_v04.py','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/submission_gate/render_geographic_figures.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib pyproj pillow
+      - name: Verify all source receipts, retain frozen numerical evidence and render polished maps
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          S="$D/ensemble_expansion/submission_gate"
+          git diff --exit-code 558bc75e5ac6bffb3632937e1727444d49f95717 HEAD -- "$D/manuscript_v01/gcb_first_shot_v03" "$D/manuscript_v01/DDI_MAIN_TEXT_v10.md" "$D/manuscript_v01/DDI_SUPPORTING_INFORMATION_v10.md"
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > archive.zip
+            echo "$2  archive.zip" | sha256sum -c -
+            unzip -q archive.zip -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch_zip 15465362942 e567d9945ae10686f94a8ae6ab7a25149ac2573988d987a8312e78c37c0b78ba v03
+          fetch_zip 15463913938 1c9f9cfac4c0407e0eb8888e706b1ab9a6f7e7bcd469de0b62edf77dc7c204bc v02
+          fetch_zip 15468415536 d0d767f29443cf79c0d63c76d240753b10c9b6c075d76554c9c2b8f249d747c3 citations
+          fetch_zip 15467986803 19f3fede42c8fe59e45cf26174da4c9e9f0b0b6410c433c4366c7016e3c8c6b1 rights
+          fetch_zip 15468261665 70a19dbe2ae99c96f2a9489949cfc14ea51a8f4006052387543f973b36fb7f22 replay
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15169338322/zip" > frame.zip
+          echo '13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060  frame.zip' | sha256sum -c -
+          python "$S/render_geographic_figures.py" v02/numerical_evidence frame.zip figures
+          python "$S/build_author_review_v04.py" v03 v02/numerical_evidence citations rights replay figures "$S/TECHNICAL_GATE.md" out
+          cp "$S/render_geographic_figures.py" "$S/build_author_review_v04.py" "$S/cmip6_collection_citations.py" out/
+          (cd out; find . -type f -not -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-v04-author-review-technical
+          path: out/
+          retention-days: 30
