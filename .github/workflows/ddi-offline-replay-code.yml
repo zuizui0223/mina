@@ -1,0 +1,33 @@
+name: DDI offline replay code inventory
+on:
+  push:
+    branches: [submission/ddi-first-shot-20261201]
+    paths: ['.github/workflows/ddi-offline-replay-code.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a79d0281346d13ac441aa2e52aa02b08a39498de
+      - name: Stage existing exact code only
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p out/code
+          cd "$D"
+          for f in diagnostics/thermal_gap.py diagnostics/joint_novelty.py scenario_exposure/emergence.py scenario_exposure/paired_scenario.py ensemble_expansion/native_model_gate.py ensemble_expansion/freeze_roster.py ensemble_expansion/expanded_projection.py ensemble_expansion/nested_member_sensitivity.py ensemble_expansion/review_v03/subset_diagnostic.py manuscript_v01/recovery_v38/recover_v38.py; do
+            mkdir -p "$GITHUB_WORKSPACE/out/code/$(dirname "$f")"
+            cp "$f" "$GITHUB_WORKSPACE/out/code/$f"
+          done
+          cd "$GITHUB_WORKSPACE/out"
+          find code -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          echo "CODE_ONLY_PASS $(wc -l < SHA256SUMS)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-offline-replay-code
+          path: out/
+          retention-days: 30
