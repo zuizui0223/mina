@@ -1,0 +1,87 @@
+name: GCB expanded CMIP6 native and observation gate
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-cmip6-native.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/native_model_gate.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  roster:
+    runs-on: ubuntu-latest
+    outputs:
+      models: ${{ steps.roster.outputs.models }}
+    steps:
+      - id: roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46581627170" --jq .conclusion)" = success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > catalog.zip
+          echo 'eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47  catalog.zip' | sha256sum -c -
+          unzip -q catalog.zip -d catalog
+          (cd catalog; sha256sum -c SHA256SUMS)
+          jq -e '.selected_models==28 and .metadata_verified_models==28 and .metadata_verified_stores==252 and (.failures|length)==0' catalog/metadata_receipt.json
+          echo "models=$(jq -c '.complete_models' catalog/metadata_receipt.json)" >> "$GITHUB_OUTPUT"
+  native:
+    needs: roster
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        model: ${{ fromJSON(needs.roster.outputs.models) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4'
+      - name: Verify inputs and compute historical diagnostics and annual source values
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL: ${{ matrix.model }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p inputs old result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > catalog.zip
+          echo 'eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47  catalog.zip' | sha256sum -c -
+          unzip -q catalog.zip -d catalog
+          (cd catalog; sha256sum -c SHA256SUMS)
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"
+            cp "$F" "inputs/$S.zip"
+          done
+          case "$MODEL" in
+            ACCESS-CM2) AID=15448489826; PIN=1b9c15329a84f61965b5ede8dc56a5aafdb3dc13842e5d5fb949a3432af40a11;;
+            BCC-CSM2-MR) AID=15448988978; PIN=0d53c62649e1cdb9ced0bc5a47296e2e1046e91c11631f991286645ac6381428;;
+            CESM2) AID=15448609484; PIN=b322ddf5b23e0dcbd705998b55d9d5267a311408ca9396025122a20137935fe2;;
+            *) AID=;;
+          esac
+          if [ -n "$AID" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" > old.zip
+            echo "$PIN  old.zip" | sha256sum -c -
+            unzip -q old.zip -d "old/annual-native-$MODEL"
+            (cd "old/annual-native-$MODEL"; sed 's#  annual/#  #' SHA256SUMS | sha256sum -c -)
+          fi
+          python "$D/ensemble_expansion/native_model_gate.py" inputs catalog/metadata_receipt.json result "$MODEL"
+      - name: Checksum any result or failure record
+        if: always()
+        run: |
+          mkdir -p result
+          if find result -type f | grep -q .; then
+            (cd result; sha256sum * > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expanded-native-${{ matrix.model }}
+          path: result/
+          retention-days: 30
+          if-no-files-found: warn
