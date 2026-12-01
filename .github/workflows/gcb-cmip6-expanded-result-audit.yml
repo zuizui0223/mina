@@ -1,0 +1,63 @@
+name: GCB expanded projection result audit
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-cmip6-expanded-result-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46583945938" --jq .conclusion)" = success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15457205010/zip" > projection.zip
+          echo '1fad20adeb6ea970a92011c31c78edd865dedec2be9878b404851bd9e7dcdfe5  projection.zip' | sha256sum -c -
+          unzip -q projection.zip -d projection
+          (cd projection; sha256sum -c SHA256SUMS)
+          mkdir audit
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+          import numpy as np
+          p=Path('projection')
+          P=pd.read_csv(p/'paired_period_summary.csv')
+          T=pd.read_csv(p/'onset_summary.csv')
+          D=pd.read_csv(p/'paired_delay_summary.csv')
+          M=pd.read_csv(p/'per_model_period.csv')
+          q="roster=='expanded_common' and mode=='held_block' and q==.95"
+          base=q+" and agreement==.8 and weighting=='model_equal'"
+          cols=['period','scope','cohort','n','area_km2','moderate_area_pct','high_area_pct','net_area_pp','high_only_area_pct','moderate_only_area_pct','strict_0_to_all_n_flag','low_to_high_80_n_flag']
+          a=P.query(base)[cols]
+          print('PRIMARY_PAIRS\n'+a.to_string(index=False,float_format=lambda x:f'{x:.3f}'))
+          cols2=['scope','cohort','n','year','onset_type','moderate_n','high_n','net_n']
+          t=T.query(base+" and cohort in ['all_coast','recorded_any']")[cols2]
+          print('PRIMARY_TIME\n'+t.to_string(index=False))
+          cols3=['scope','cohort','n','high_earlier_n_flag','moderate_earlier_n_flag','delay_at_least_5_n_flag','delay_at_least_10_n_flag']
+          d=D.query(base)[cols3]
+          print('PRIMARY_DELAYS\n'+d.to_string(index=False))
+          s=P.query(q+" and scope=='complete' and cohort=='all_coast' and period=='2081-2100'")[['agreement','weighting','moderate_area_pct','high_area_pct','net_area_pp']]
+          print('AGREEMENT_WEIGHTING\n'+s.round(3).to_string(index=False))
+          m=M.query("roster=='expanded_common' and period=='2081-2100'")
+          per=m.pivot(index='model',columns='experiment',values='area_pct')
+          per['net']=per.ssp585-per.ssp245
+          print('MODEL_PERIOD_SPREAD\n'+per.agg(['min','median','max']).round(3).to_string())
+          print('MODEL_POSITIVE_NET',int((per.net>0).sum()),len(per))
+          assert len(per)==27 and np.allclose(a.query("period=='2081-2100' and scope=='complete' and cohort=='all_coast'").net_area_pp,16.781,atol=.001)
+          for name,x in [('primary_pairs',a),('primary_time',t),('primary_delays',d),('agreement_weighting',s),('model_period_spread',per.reset_index())]:x.to_csv(Path('audit')/(name+'.csv'),index=False)
+          PY
+          (cd audit; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-result-audit
+          path: audit/
+          retention-days: 30
