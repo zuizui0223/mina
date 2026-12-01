@@ -9,7 +9,7 @@ import pandas as pd
 
 WINDOW=set(range(2004,2011))|set(range(2013,2019))
 SOURCES={
- "noaa":["https://doi.org/10.7289/V5Z036F7","https://www.ncei.noaa.gov/archive/accession/0171619","https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0171619","https://www.ncei.noaa.gov/data/oceans/ncei/archive/data/0171619/"],
+ "noaa":["https://www.ncei.noaa.gov/archive/accession/download/171619","https://www.ncei.noaa.gov/archive/accession/oas/171619","https://www.ncei.noaa.gov/data/oceans/archive/arc0118/0171619/","https://doi.org/10.7289/V5Z036F7"],
  "signy_adelie":["https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=daf2c4fd-c1e3-4e65-851f-d11f02c5b69d&output=zip.tree"],
  "signy_chinstrap":["https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=d0633a9b-8c56-4ae5-88bf-6ec6ba9017b9&output=zip.tree"],
  "dryad":["https://datadryad.org/downloads/file_stream/342675","https://datadryad.org/api/v2/datasets/doi%3A10.5068%2FD1MX0Z","https://datadryad.org/dataset/doi:10.5068/D1MX0Z"]
@@ -55,13 +55,25 @@ def discover(b,url,source):
     soup=BeautifulSoup(s,"html.parser")
     links=[urljoin(url,a.get("href")) for a in soup.find_all("a",href=True)]
     links+=re.findall(r"https?://[^\s<>\"]+",s)
+    if source=="dryad":
+        # HAL JSON links are often relative. Follow only public API metadata links.
+        try:
+            obj=json.loads(s)
+            def walk(x):
+                if isinstance(x,dict):
+                    if isinstance(x.get("href"),str):links.append(urljoin(url,x["href"]))
+                    for v in x.values():walk(v)
+                elif isinstance(x,list):
+                    for v in x:walk(v)
+            walk(obj)
+        except (ValueError,TypeError):pass
     # Limit to provider download/metadata links, no arbitrary external traversal.
     out=[]
     for l in links:
         l=l.replace("&amp;","&").rstrip("',);")
         h=urlparse(l).hostname or ""
         if source=="noaa" and h.endswith("noaa.gov") and (re.search(r"0171619|171619",l) and re.search(r"archive|data/|download|\.tar|\.zip|\.xlsx",l,re.I)):
-            out.append(l)
+            if not any(x in l for x in ["?C=","?sort=","?order="]):out.append(l)
         elif source=="dryad" and h.endswith("datadryad.org") and re.search(r"/api/v2/(?:versions|files)/|downloads/file_stream/342675",l):
             out.append(l)
     return list(dict.fromkeys(out))
@@ -81,10 +93,11 @@ def acquire(source):
                     if source=="noaa":files.append((Path(urlparse(u).path).name,b))
                 else:
                     files.extend(members)
-                if any(n.lower().endswith((".xlsx",".csv",".rds",".rdata")) for n,_ in files):break
+                if source!="noaa" and any(n.lower().endswith((".xlsx",".csv",".rds",".rdata")) for n,_ in files):break
+                if source=="noaa" and any("repro" in n.lower() and n.lower().endswith(".xlsx") for n,_ in files) and any("validation" in n.lower() and n.lower().endswith(".xlsx") for n,_ in files):break
             else:
                 for l in discover(b,rec["final_url"],source):
-                    if l not in seen and l not in todo:todo.append(l)
+                    if l not in seen and l not in todo:todo.insert(0,l)
         except Exception as exc:receipts.append({"url":u,"error":str(exc)[:400]})
     return receipts,files
 def inspect_table(name,rows):
