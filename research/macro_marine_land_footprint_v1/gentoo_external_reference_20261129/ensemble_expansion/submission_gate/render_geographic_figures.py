@@ -32,7 +32,7 @@ def map_points(ax,tile,values,title,rings):
     ax.scatter(x[rings],y[rings],s=20,facecolors="none",edgecolors="#222222",linewidths=.55,zorder=3)
     ax.set(xlim=(-3700,3700),ylim=(-3700,3700),aspect="equal");ax.axis("off")
     ax.set_title(title,loc="left",fontweight="bold",fontsize=10)
-    ax.text(.5,.015,"Equal-area display (EPSG:6932)",transform=ax.transAxes,ha="center",fontsize=8,color="#555b64")
+    # Projection is specified in the caption; avoid collision with 180° label.
     return sc
 def one(p,**keys):
     for k,v in keys.items():p=p.loc[p[k]==v]
