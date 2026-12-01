@@ -1,0 +1,48 @@
+name: Annual native CMIP6 source gate
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths: ['.github/workflows/annual-native-emergence.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/scenario_exposure/annual_native.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: ACCESS-CM2
+            artifact: 15249954003
+          - model: BCC-CSM2-MR
+            artifact: 15250117023
+          - model: CESM2
+            artifact: 15249859620
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4'
+      - name: Re-read original sources on same native cells
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL: ${{ matrix.model }}
+          AID: ${{ matrix.artifact }}
+        run: |
+          set -euo pipefail
+          mkdir inputs
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" > "inputs/$MODEL.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15249889620/zip" > inputs/future.zip
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/scenario_exposure/annual_native.py" inputs annual "$MODEL"
+          sha256sum annual/* > annual/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: annual-native-${{ matrix.model }}
+          path: annual/
+          if-no-files-found: error
+          retention-days: 30
