@@ -64,30 +64,43 @@ def main():
             if rank(r["member_id"])[0]<10**9:by[r["source_id"],r["member_id"]].append(r)
     roster=[];selected=[]
     for source in sorted(all_sources|set(OLD)):
-        native=[];other=[];availability=[]
+        native=[];other=[];availability=[];institution_candidates=[];split_institution=[]
         for (s,m),rows in by.items():
             if s!=source:continue
-            gridsets={v:sorted({r["grid_label"] for r in rows if r["variable_id"]==v and {x["experiment_id"] for x in rows if x["variable_id"]==v and x["grid_label"]==r["grid_label"]}==set(EXPS)}) for v in VARS}
+            def grids(rr):
+                return {v:sorted({r["grid_label"] for r in rr if r["variable_id"]==v and {x["experiment_id"] for x in rr if x["variable_id"]==v and x["grid_label"]==r["grid_label"]}==set(EXPS)}) for v in VARS}
+            gridsets=grids(rows)
             if all(gridsets[v] for v in VARS):
                 other.append(m);availability.append({"member":m,"common_grids_by_variable":gridsets})
-                if all("gn" in gridsets[v] for v in VARS):native.append(m)
+            if all("gn" in gridsets[v] for v in VARS):
+                native.append(m)
+                institutions=sorted({r["institution_id"] for r in rows})
+                eligible_inst=[i for i in institutions if all("gn" in g for g in grids([r for r in rows if r["institution_id"]==i]).values())]
+                if not eligible_inst:split_institution.append({"member":m,"institutions":institutions})
+                institution_candidates.extend((m,i) for i in eligible_inst)
         native=sorted(native,key=rank);other=sorted(other,key=rank)
-        chosen=OLD.get(source,native[0] if native else None)
+        institution_candidates=sorted(institution_candidates,key=lambda x:(rank(x[0]),x[1]))
+        chosen=OLD.get(source,institution_candidates[0][0] if institution_candidates else None)
         if source in OLD:
             choice=[r for r in old if r["source_id"]==source]
+            insts=sorted({r["institution_id"] for r in choice})
+            inst=insts[0] if len(insts)==1 else None
         elif chosen:
-            rows=by[source,chosen]
+            inst=institution_candidates[0][1]
+            rows=[r for r in by[source,chosen] if r["institution_id"]==inst]
             choice=[max((r for r in rows if r["variable_id"]==v and r["experiment_id"]==e and r["grid_label"]=="gn"),key=lambda r:(r["version"],r["zstore"])) for v in VARS for e in EXPS]
-        else:choice=[]
+        else:choice=[];inst=None
         if choice:
-            assert len(choice)==9 and {(r["variable_id"],r["experiment_id"]) for r in choice}==KEYS and len({r["institution_id"] for r in choice})==1
+            assert len(choice)==9 and {(r["variable_id"],r["experiment_id"]) for r in choice}==KEYS,(source,choice)
+            assert len({r["institution_id"] for r in choice})==1,(source,choice)
             selected.extend(choice)
-        roster.append(dict(source_id=source,selected_member=chosen,native_complete_members=native,any_grid_complete_members=other,additional_native_members=[x for x in native if x!=chosen][:2],grid_availability=availability,status="selected" if choice else "no_native_complete_member"))
+        eligible_members=sorted({m for m,i in institution_candidates},key=rank)
+        roster.append(dict(source_id=source,selected_member=chosen,selected_institution=inst,native_complete_members=native,any_grid_complete_members=other,same_institution_native_members=eligible_members,split_institution_native=split_institution,additional_native_members=[x for x in eligible_members if x!=chosen][:2],grid_availability=availability,status="selected" if choice else ("split_institution_hold" if native else "no_native_complete_member")))
     with (out/"catalog_roster.json").open("w") as f:json.dump(roster,f,indent=2)
     with (out/"selected_stores.csv").open("w",newline="") as f:
         fields=["source_id","institution_id","activity_id","experiment_id","member_id","table_id","variable_id","grid_label","version","zstore","original","original_metadata_sha256"]
         w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(selected)
-    print("CATALOG_ROSTER",json.dumps([dict(source_id=r["source_id"],member=r["selected_member"],native_members=len(r["native_complete_members"]),any_grid_members=len(r["any_grid_complete_members"])) for r in roster]),flush=True)
+    print("CATALOG_ROSTER",json.dumps([dict(source_id=r["source_id"],member=r["selected_member"],native_members=len(r["native_complete_members"]),same_institution_members=len(r["same_institution_native_members"]),any_grid_members=len(r["any_grid_complete_members"]),institution=r["selected_institution"],status=r["status"]) for r in roster]),flush=True)
     with ThreadPoolExecutor(max_workers=12) as pool:metadata=list(pool.map(inspect,selected))
     good=[r for r in roster if r["selected_member"] and sum(q["source_id"]==r["source_id"] and q["status"]=="verified_metadata" for q in metadata)==9]
     bad=[r for r in metadata if r["status"]!="verified_metadata"]
