@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy pandas scipy pyproj
+      - run: pip install numpy pandas scipy pyproj xarray fsspec
       - name: Verify exact source-run completion and every archived receipt
         run: |
           set -euo pipefail
