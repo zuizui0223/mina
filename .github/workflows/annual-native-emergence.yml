@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           mkdir inputs
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" > "inputs/$MODEL.zip"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15249889620/zip" > inputs/future.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15249889624/zip" > inputs/future.zip
           D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
           python "$D/scenario_exposure/annual_native.py" inputs annual "$MODEL"
           sha256sum annual/* > annual/SHA256SUMS
