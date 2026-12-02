@@ -1,0 +1,50 @@
+name: Antarctic filtered tracking focal source
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-filtered-tracking-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read public filtered archive and retain only Adélie CSV and deployment metadata
+        run: |
+          mkdir out
+          python - <<'PY'
+          import urllib.request,hashlib,zipfile,io,json,re,shutil
+          from pathlib import Path
+          p=Path('out');u='https://zenodo.org/records/3722948/files/SCAR_EGBAMM_RAATD-filtered-noTMB.zip?download=1'
+          q=urllib.request.Request(u,headers={'User-Agent':'Antarctic-research-reproducibility/1.0'})
+          path=Path('filtered.zip');h=hashlib.md5();s=hashlib.sha256()
+          with urllib.request.urlopen(q,timeout=120) as f,path.open('wb') as g:
+              while True:
+                  a=f.read(1024*1024)
+                  if not a:break
+                  g.write(a);h.update(a);s.update(a)
+          assert h.hexdigest()=='168e5b9b5c4ed20bb84dd00145acb0a5',h.hexdigest()
+          with zipfile.ZipFile(path) as z:
+              names=z.namelist();print('MEMBERS',json.dumps(names))
+              selected=[n for n in names if n.lower().endswith('.csv') and re.search(r'adpe|adelie|adeliae|metadata',n,re.I)]
+              print('SELECTED',selected)
+              assert len(selected)>=2
+              files=[]
+              for n in selected:
+                  dest=p/Path(n).name
+                  assert not dest.exists()
+                  with z.open(n) as f,dest.open('wb') as g:shutil.copyfileobj(f,g)
+                  with dest.open() as f:
+                      header=f.readline().strip()
+                  files.append(dict(member=n,local=dest.name,sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),bytes=dest.stat().st_size,header=header))
+          rec=dict(doi='10.4225/15/5afcadad6c130',license='CC BY 4.0',url=u,original_md5=h.hexdigest(),original_sha256=s.hexdigest(),bytes=path.stat().st_size,selected=files)
+          (p/'receipt.json').write_text(json.dumps(rec,indent=2)+'\n'); print('FILTERED_RECEIPT',json.dumps(rec))
+          PY
+          (cd out; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-filtered-tracking-focal
+          path: out/
+          retention-days: 7
