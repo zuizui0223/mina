@@ -1,0 +1,68 @@
+name: BAS legacy metadata recovery audit
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-bas-stage-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Discover documented public legacy metadata download entries
+        run: |
+          mkdir out raw
+          python - <<'PY'
+          import urllib.request,urllib.parse,json,hashlib,re,concurrent.futures
+          from html.parser import HTMLParser
+          from pathlib import Path
+          base='https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=0675a6fd-0c0e-43a0-a003-48e7954ca95b'
+          class P(HTMLParser):
+              def __init__(self):super().__init__();self.links=[];self.current=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='a' and 'href' in a:self.current=[a['href'],'',a.get('title','')];self.links.append(self.current)
+              def handle_endtag(self,tag):
+                  if tag=='a':self.current=None
+              def handle_data(self,d):
+                  if self.current is not None:self.current[1]+=d
+          def get(u,limit):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Antarctic-research-reproducibility/1.0'}),timeout=30) as f:
+                  b=f.read(limit+1); assert len(b)<=limit
+                  return b,f.geturl(),f.headers.get('Content-Type','')
+          receipts=[]
+          seen=set();queue=[base]
+          while queue and len(seen)<8:
+              url=queue.pop(0)
+              if url in seen:continue
+              seen.add(url)
+              try:
+                  b,actual,ct=get(url,4000000)
+                  p=P();p.feed(b.decode('utf-8','replace'))
+                  links=[dict(url=urllib.parse.urljoin(actual,l[0]),label=l[1].strip(),title=l[2]) for l in p.links]
+                  rec=dict(url=url,actual=actual,content_type=ct,links=links);receipts.append(rec)
+                  for l in links:
+                      tag=' '.join(l.values()).lower()
+                      if ('bird' in tag or 'instrument' in tag) and 'metadata' in tag and 'ramadda.data.bas.ac.uk' in l['url']:
+                          if ('entry/get' in l['url'] or 'output=download' in l['url'] or l['url'].lower().split('?')[0].endswith('.csv')):
+                              try:
+                                  data,u,typ=get(l['url'],2000000)
+                                  assert 'html' not in typ.lower()
+                                  name='bird_metadata.csv' if 'bird' in tag else 'instrument_metadata.csv'
+                                  (Path('raw')/name).write_bytes(data)
+                                  print('LEGACY_META',json.dumps(dict(name=name,url=u,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),header=data.decode('utf-8-sig','replace').splitlines()[:2])))
+                              except Exception as e:print('META_LINK_HOLD',l,repr(e))
+                          elif 'entry/show' in l['url'] and l['url'] not in seen:queue.append(l['url'])
+              except Exception as e:receipts.append(dict(url=url,error=repr(e)))
+          Path('out/discovery.json').write_text(json.dumps(receipts,indent=2))
+          print('LEGACY_DISCOVERY',json.dumps([dict(url=r['url'],links=[l for l in r.get('links',[]) if any(k in ' '.join(l.values()).lower() for k in ('metadata','csv','download','zip'))],error=r.get('error')) for r in receipts]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-bas-legacy-metadata
+          path: |
+            out/
+            raw/
+          retention-days: 14
