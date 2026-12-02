@@ -64,16 +64,18 @@ jobs:
                       k=r['Dep_ID'].strip().upper()
                       if k in byid:dup.append(k)
                       byid[k]=r
-                  assert not dup,dup
-                  stages=Counter();counts=Counter();trackids=set()
+                  stages=Counter();counts=Counter()
+                  track_counts=Counter(Path(n).name.split('_')[0].upper() for n in files if n not in md)
+                  duplicated_tracks=sorted(k for k,v in track_counts.items() if k.startswith(prefix) and v>1)
+                  duplicate_metadata=sorted(set(dup))
                   for n in files:
                       if n in md:continue
                       dep=Path(n).name.split('_')[0].upper()
                       counts['all_track_files']+=1
                       if not dep.startswith(prefix):continue
                       counts['signy_track_files']+=1
-                      assert dep not in trackids,dep
-                      trackids.add(dep)
+                      if dep in duplicated_tracks:counts['duplicate_track_files_excluded']+=1;continue
+                      if dep in duplicate_metadata:counts['duplicate_metadata_track_excluded']+=1;continue
                       r=byid.get(dep)
                       if r is None:counts['unmatched_metadata']+=1;continue
                       stagekey=[k for k in r if k.lower().startswith('stage')];assert len(stagekey)==1,stagekey
@@ -114,7 +116,7 @@ jobs:
                                   far_hours=len(far),far_within_100_km=(sum(d<=100 for d in far)/len(far) if far else None),
                                   all_fixes_within_100_km=sum(dist(-60.725,-45.58833,a,b)<=100 for t,a,b in pts)/len(pts))
                       records.append(record);counts['usable_deployments']+=1
-                  audits[sp]=dict(counts=counts,provider_stage_counts=stages,metadata_rows=len(meta))
+                  audits[sp]=dict(counts=counts,provider_stage_counts=stages,metadata_rows=len(meta),duplicate_track_ids=duplicated_tracks,duplicate_metadata_ids=duplicate_metadata)
           groups=defaultdict(list)
           for r in records:
               groups[(r['season'],r['stage'],r['species'])].append(r)
