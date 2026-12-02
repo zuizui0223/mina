@@ -29,7 +29,7 @@ def hasharr(a):return hashlib.sha256(np.ascontiguousarray(a,dtype="<f8").tobytes
 def load_en4(months):
     store=icechunk.s3_storage(bucket=BUCKET,prefix=PREFIX,region="us-east-1",endpoint_url=ENDPOINT,anonymous=True,force_path_style=True)
     repo=icechunk.Repository.open(store)
-    sess=repo.readonly_session(branch="main")
+    sess=repo.readonly_session(snapshot_id="H814RNXYPFAQAESQAH00")
     ds=xr.open_zarr(sess.store,consolidated=False,chunks=None)
     assert all(k in ds for k in KEYS),list(ds)
     depth=float(ds.depth.values[0]);assert 0<=depth<=10,depth
@@ -131,6 +131,9 @@ def main():
                 q[k]=float(dd[k].mean()) if dd[k].notna().any() else None
             summaries.append(q)
     result=dict(status="EXECUTED",source_support=dict(BAS=aa,RAATD=bb),n_months=len(months),n_tracks=len(records),groups=summaries,rejections=[dict(group=list(k),n=v) for k,v in sorted(rejected.items())],limits="Near-surface 5m potential T and practical salinity from 1deg EN4 objective fields; monthly 25km ice; no instantaneous foraging or tolerances. Distance-matched availability within 300km, not all accessible environments. Low observation weights indicate background influence; threshold sensitivity is descriptive. No fitted SDM or future projection.")
-    (out/"summary.json").write_text(json.dumps(result,indent=2,allow_nan=False))
-    print("THREE_AXIS_RESULT",json.dumps(result,allow_nan=False),flush=True)
+    def convert(x):
+        if isinstance(x,np.generic):return x.item()
+        raise TypeError(type(x))
+    (out/"summary.json").write_text(json.dumps(result,indent=2,allow_nan=False,default=convert))
+    print("THREE_AXIS_RESULT",json.dumps(result,allow_nan=False,default=convert),flush=True)
 if __name__=="__main__":main()
