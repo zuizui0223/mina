@@ -1,0 +1,17 @@
+# Three-axis summer marine-use feasibility — executed 2026-12-02
+Separate exploratory branch; frozen manuscript and submission unchanged. Protocol/code b442a4afec61a9cff72f81209daff97a7a45393e. First run 46884198443 completed the numerical comparison but failed JSON serialization (NumPy int64); no aggregate readback before repair. Repair da463334eec8fa054c975c1c92cc6d3d600c8821 pins the already-read EN4 snapshot H814RNXYPFAQAESQAH00 and converts NumPy scalars, no estimand change. Successful run 46884547350, job 143472109466, artifact 15606445007 (12771 bytes, SHA256 4ed9192f5c620b6863cb6a1358ec19120920f7fbf5782390851799f08a386cbc).
+Exact prior BAS GPS and RAATD SSM sources, 196 pre-environment deployments. 12 OSI v3.1 months and EN4.2.2 g10 monthly 5.0216m potential temperature (K converted to degC), practical salinity, uncertainty and observation weights. EN4 1-degree grid; native OSI 25km cell centres nearest GPS <=25km, nearest EN4 centre <=80km, no wet rescue. Same month and 50km radial ring within 300km; >=3 valid cells, >=5 fixes and >=80% supported per deployment-month. 177 unique deployments matched (24 ADPE,45 CHPE,3 GEPE Signy;5 Hukuro Cove,100 Pointe Geologie); 195 matched deployment-months. Primary all and observation-weight>=0.1 support produced identical reported group means/counts. No statistical significance or selection causality.
+| Group | matched/total | used SIC % | used potential T degC | used salinity | used minus available SIC pp | T degC | salinity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Signy ADPE creche |7/7|10.084|-.724|34.286|+1.717|-.1315|+.0578|
+| Signy ADPE guard |12/12|14.670|-.671|34.195|+2.711|-.0392|+.0245|
+| Signy ADPE incubation |5/5|25.268|-.803|34.382|+4.741|-.0234|+.0417|
+| Signy CHPE creche |3/3|0|-.082|33.940|0|-.1736|-.0136|
+| Signy CHPE guard |17/17|0|-.272|33.937|0|-.0485|+.0092|
+| Signy CHPE incubation |25/26|9.581|-.526|34.131|+2.242|-.0503|+.0680|
+| Signy GEPE guard |1/3|19.153|-.798|34.377|+.745|-.0850|+.0537|
+| Signy GEPE incubation |2/4|15.502|-.768|34.385|-2.065|-.0533|+.0632|
+| RAATD Hukuro adult, unknown stage |5/13|96.400|-1.840|33.753|+.304|+.0178|+.0014|
+| RAATD Pointe Geologie adult, unknown stage |100/106|45.399|-1.145|34.067|-.560|+.0021|-.0160|
+Pointe Geologie salinity differences by season 2010/11 -.0170, 2011/12 -.0204, 2012/13 -.0120; temperature and SIC vary in sign. Signy CHPE incubation positive SIC/salinity and negative temperature in both eligible seasons 2013/14 and 2015/16, but stage and site support limited. Signy CHPE guard SIC zero in all available/use contrasts, thus no information on ice selection there. Signy and East Antarctica cannot be interpreted as a controlled comparison (source, stage, year and geography confounded). Used temperature uncertainty ~.18-.27K in Signy, .25K Pointe Geologie and .76K Hukuro; mean salinity uncertainty ~.02-.05, .143 and .167 respectively. Differences often small; uncertainty spatially correlated and not an individual-fix sampling interval. GEPE and Hukuro severe support attrition. Nearest 1-degree grid, monthly analysis; cannot infer instantaneous foraging, physiological niche, or future tolerance. 5m potential temperature differs from future SST; DJF differs from current Aug-Nov novelty. Do not claim environmental niche selection from group averages.
+Next frozen transfer pilot uses held sites/years and conditional distance-ring likelihood against uniform availability; no model tuning or submission changes.
