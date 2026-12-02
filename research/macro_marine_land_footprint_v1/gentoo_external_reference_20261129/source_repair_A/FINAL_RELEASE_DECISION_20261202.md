@@ -1,5 +1,7 @@
 # DDI final release evidence check — 2026-12-02
 
+**Later verification, 2 December 2026.** The GLORYS licence annex has now been retrieved and read. The [aggregate audit](V18_EXPOSURE_AND_GLORYS_CHECK.md) records the applicable credits, traceability conditions and verified manuscript denominators. The earlier access failure below describes the first check. Applying the conditions to the review deposit, checking anonymous access and obtaining author approval are still pending.
+
 Freeze v0.18 manuscript and v0.19 integrated data candidate. No new model fit, file replacement, licence grant, external message, deposit, DOI, review link or submission.
 
 New primary evidence: Oceanites official release API https://www.penguinmap.com/api/v1/release/ returns HTTP200, version 5.0, release date 2026-10-21, matching citation and explicit CC BY 4.0. The current download page https://www.penguinmap.com/mapppd/ independently confirms the release (729 sites, 5,487 counts), citation and data licence. Retain edition-specific attribution and distinguish the older 2021 site terms (https://www.penguinmap.com/terms_of_use/) with commercial-use wording. This is affirmative data-specific licence evidence, not a legal ruling eliminating every term conflict. Candidate includes derived flags/summaries, not full raw counts.
