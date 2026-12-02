@@ -42,13 +42,16 @@ jobs:
               print('POWELL_META_FIELDS',list(meta[0]))
               ids=Counter(r['Dep_ID'].strip().upper() for r in meta)
               by={r['Dep_ID'].strip().upper():r for r in meta if ids[r['Dep_ID'].strip().upper()]==1}
+              print('POWELL_META_ID_DIAGNOSTIC',json.dumps([dict(id=r['Dep_ID'],location=r['Location'],gps=r.get('GPS'),tdr=r.get('TDR')) for r in meta if r['Dep_ID'].strip().upper().startswith('PIC')][:10]))
               tracks=[n for n in files if re.fullmatch(r'PI\d+_.+_GPS\.csv',Path(n).name,re.I)]
               tids=Counter(Path(n).name.split('_')[0].upper() for n in tracks)
               c=Counter();stage=Counter();example=[]
               for n in tracks:
                   f=Path(n).stem.split('_');dep=f[0].upper();candidate='PIC'+dep[2:];c['powell_files']+=1
                   r=by.get(candidate)
-                  if tids[dep]!=1 or r is None or 'powell' not in r['Location'].lower():c['id_or_site_fail']+=1;continue
+                  if tids[dep]!=1:c['duplicate_filename_id']+=1;continue
+                  if r is None:c['metadata_id_absent']+=1;continue
+                  if 'powell' not in r['Location'].lower():c['metadata_location_not_powell']+=1;continue
                   c['unique_id_site']+=1
                   if len(f)!=4:c['filename_schema_fail']+=1;continue
                   gps,tdr=norm(r.get('GPS')),norm(r.get('TDR'))
