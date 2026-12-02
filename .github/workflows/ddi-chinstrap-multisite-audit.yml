@@ -1,0 +1,93 @@
+name: Chinstrap multisite breeding support
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-chinstrap-multisite-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read pinned BAS GPS archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 46841386935 -R "$GITHUB_REPOSITORY" -n ddi-signy-three-gps-sources -D raw
+      - name: Audit all four islands before opening new environmental outcomes
+        run: |
+          mkdir out
+          python - <<'PY'
+          import csv,datetime as dt,hashlib,io,json,math,re,zipfile
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          p=Path('raw/CHPE.zip')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='2359cc78cc8f5abffa6d0ad0218259ce68ac52e8c4b5825d372bebd0cce5555e'
+          def read(z,n):return list(csv.DictReader(io.StringIO(z.read(n).decode('utf-8-sig'))))
+          def dist(a,b,c,d):
+              x,y=math.radians(a),math.radians(c)
+              h=math.sin((y-x)/2)**2+math.cos(x)*math.cos(y)*math.sin(math.radians(d-b)/2)**2
+              return 6371.0088*2*math.asin(min(1,math.sqrt(h)))
+          def parse(s):return dt.datetime.fromisoformat(s.strip().replace('Z','+00:00')).replace(tzinfo=None)
+          def season(t):return t.year-(t.month<7)
+          with zipfile.ZipFile(p) as z:
+              names=[n for n in z.namelist() if n.lower().endswith('.csv')]
+              md=[n for n in names if 'metadata' in n.lower()];assert len(md)==1
+              m=read(z,md[0]);ids=Counter(r['Dep_ID'].strip().upper() for r in m)
+              byid={r['Dep_ID'].strip().upper():r for r in m if ids[r['Dep_ID'].strip().upper()]==1}
+              tracks=[n for n in names if n not in md]
+              tid=Counter(Path(n).name.split('_')[0].upper() for n in tracks)
+              count=Counter();counts=defaultdict(Counter);groups=Counter();prefix_loc=Counter()
+              for n in tracks:
+                  dep=Path(n).name.split('_')[0].upper();count['files']+=1
+                  if tid[dep]!=1 or ids[dep]!=1:count['duplicate_or_unmatched_id']+=1;continue
+                  r=byid[dep];loc=r['Location'].strip()
+                  prefix_loc[(re.sub(r'\d.*','',dep),loc)]+=1
+                  counts[loc]['matched_files']+=1
+                  sk=[k for k in r if k.lower().startswith('stage')];assert len(sk)==1
+                  stage=(r[sk[0]] or '').strip().lower()
+                  stage={'chick guard':'guard','brood guard':'guard','incubating':'incubation'}.get(stage,stage)
+                  if stage not in ('guard','incubation','creche'):counts[loc]['unknown_stage']+=1;continue
+                  ek=[k for k in r if k.lower().startswith(('date_retrieved','date_retreived'))];assert len(ek)==1
+                  try:start=dt.datetime.strptime(r['Date_deployed'],'%d/%m/%Y');end=dt.datetime.strptime(r[ek[0]],'%d/%m/%Y')
+                  except (ValueError,TypeError):counts[loc]['bad_dates']+=1;continue
+                  pts=[]
+                  for q in read(z,n):
+                      try:
+                          t=parse(q['DateTime']);a=float(q['Latitude_degrees_north']);b=float(q['Longitude_degrees_east'])
+                          if -90<=a<-50 and -180<=b<=180 and start<=t<end+dt.timedelta(days=1):pts.append((t,a,b))
+                      except (ValueError,TypeError,KeyError):pass
+                  pts=sorted(set(pts))
+                  if len(pts)<2 or any(season(t)!=season(start) for t,a,b in pts):counts[loc]['date_or_empty']+=1;continue
+                  f,l=pts[0],pts[-1]
+                  # First-fix proximity alone is not sufficient for a colony anchor.
+                  # Only reported nest coords passing endpoint gate are eligible here.
+                  nk=[k for k in r if k.lower().startswith(('nest_latitude','nest_lat '))]
+                  mk=[k for k in r if k.lower().startswith(('nest_longitude','nest_lon '))]
+                  anchor=None
+                  if len(nk)==len(mk)==1:
+                      try:
+                          a,b=float(r[nk[0]]),float(r[mk[0]])
+                          if -90<=a<-50 and -180<=b<=180 and max(dist(a,b,f[1],f[2]),dist(a,b,l[1],l[2]))<=10:anchor=(a,b)
+                      except (ValueError,TypeError):pass
+                  if anchor is not None:counts[loc]['reported_nest_return']+=1
+                  elif dist(f[1],f[2],l[1],l[2])<=5:
+                      counts[loc]['returning_needs_independent_anchor']+=1
+                  else:counts[loc]['return_fail']+=1;continue
+                  bins={}
+                  for t,a,b in pts:
+                      if t.month in (12,1,2):bins.setdefault(t.replace(minute=0,second=0,microsecond=0),(a,b))
+                  if len(bins)<12:counts[loc]['too_few_hours']+=1;continue
+                  if anchor is not None and sum(dist(*anchor,a,b)>2 for a,b in bins.values())<4:counts[loc]['too_few_away']+=1;continue
+                  groups[(loc,season(start),stage,'reported_nest' if anchor is not None else 'needs_anchor')]+=1
+              result=dict(total=count,locations=counts,prefix_location=[[*k,v] for k,v in sorted(prefix_loc.items())],stage_season_support=[[*k,v] for k,v in sorted(groups.items())],limits='Support-only audit; no climate extraction, no inferred nest anchor from first fix; reported-nest return + hourly support is preliminary, not full QA. Other sites require independently verified geographic anchors.')
+          (Path('out')/'support.json').write_text(json.dumps(result,indent=2))
+          print('CHPE_MULTISITE_SUPPORT',json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-chinstrap-multisite-support
+          path: out/
+          retention-days: 14
