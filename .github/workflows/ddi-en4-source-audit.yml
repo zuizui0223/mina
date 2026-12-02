@@ -1,0 +1,45 @@
+name: EN4 marine niche source audit
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-en4-source-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Audit public documented EN4 endpoint and official archive headers
+        run: |
+          mkdir out
+          python - <<'PY'
+          import concurrent.futures,urllib.request,json
+          from pathlib import Path
+          base='https://noc-msm-o.s3-ext.jc.rl.ac.uk/ocean-obs/EN4/EN4.2.2_global_monthly/'
+          urls=[base+s for s in ('.zmetadata','zarr.json','.zgroup','.zattrs')]
+          urls+=['https://www.metoffice.gov.uk/hadobs/en4/EN.4.2.2.analyses.g10.download-list.txt','https://hadobs.metoffice.gov.uk/en4/EN.4.2.2.analyses.g10.download-list.txt','https://noc-msm-o.s3-ext.jc.rl.ac.uk/en4.2.2?list-type=2&prefix=en4.2.2_analysis_g10_monthly/&max-keys=10']
+          def get(u):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'research-source-audit/1.0'}),timeout=20) as f:
+                      b=f.read(4000001);return dict(url=u,status=f.status,bytes=len(b),text=b.decode('utf-8','replace')[:100000])
+              except Exception as e:return dict(url=u,error=repr(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:r=list(ex.map(get,urls))
+          Path('out/audit.json').write_text(json.dumps(r,indent=2))
+          for q in r:
+              t=q.get('text',''); short={k:v for k,v in q.items() if k!='text'}
+              if q['url'].endswith('.zmetadata'):
+                  try:
+                      m=json.loads(t)['metadata']; short['variables']={k:v for k,v in m.items() if k.endswith('.zarray') or k.endswith('.zattrs') and '/' in k}
+                  except Exception:short['excerpt']=t[:500]
+              elif 'download-list' in q['url']:
+                  short['archive_links']=[x for x in t.splitlines() if any(str(y) in x for y in range(2010,2017))]
+              else:short['excerpt']=t[:3000]
+              print('EN4_AUDIT',json.dumps(short))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: en4-source-audit
+          path: out/
+          retention-days: 14
