@@ -1,0 +1,87 @@
+name: Powell GPS identifier concordance
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-chpe-powell-id-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact GPS archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 46841386935 -R "$GITHUB_REPOSITORY" -n ddi-signy-three-gps-sources -D raw
+      - name: Check provider prefix, both instruments and deployment dates
+        run: |
+          mkdir out
+          python - <<'PY'
+          import csv,datetime as dt,hashlib,io,json,math,re,zipfile
+          from collections import Counter
+          from pathlib import Path
+          p=Path('raw/CHPE.zip')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='2359cc78cc8f5abffa6d0ad0218259ce68ac52e8c4b5825d372bebd0cce5555e'
+          def read(z,n):return list(csv.DictReader(io.StringIO(z.read(n).decode('utf-8-sig'))))
+          def norm(s):
+              s=str(s).strip().upper()
+              if re.fullmatch(r'\d+(?:\.0+)?',s):return str(int(float(s)))
+              return s
+          def dist(a,b,c,d):
+              x,y=math.radians(a),math.radians(c)
+              h=math.sin((y-x)/2)**2+math.cos(x)*math.cos(y)*math.sin(math.radians(d-b)/2)**2
+              return 6371.0088*2*math.asin(min(1,math.sqrt(h)))
+          def date(s):return dt.datetime.strptime(s,'%d/%m/%Y')
+          with zipfile.ZipFile(p) as z:
+              files=[n for n in z.namelist() if n.lower().endswith('.csv')]
+              md=[n for n in files if 'metadata' in n.lower()];assert len(md)==1
+              meta=read(z,md[0])
+              print('POWELL_META_FIELDS',list(meta[0]))
+              ids=Counter(r['Dep_ID'].strip().upper() for r in meta)
+              by={r['Dep_ID'].strip().upper():r for r in meta if ids[r['Dep_ID'].strip().upper()]==1}
+              tracks=[n for n in files if re.fullmatch(r'PI\d+_.+_GPS\.csv',Path(n).name,re.I)]
+              tids=Counter(Path(n).name.split('_')[0].upper() for n in tracks)
+              c=Counter();stage=Counter();example=[]
+              for n in tracks:
+                  f=Path(n).stem.split('_');dep=f[0].upper();candidate='PIC'+dep[2:];c['powell_files']+=1
+                  r=by.get(candidate)
+                  if tids[dep]!=1 or r is None or 'powell' not in r['Location'].lower():c['id_or_site_fail']+=1;continue
+                  c['unique_id_site']+=1
+                  if len(f)!=4:c['filename_schema_fail']+=1;continue
+                  gps,tdr=norm(r.get('GPS')),norm(r.get('TDR'))
+                  if gps in ('','NAN','NONE','NA') or tdr in ('','NAN','NONE','NA'):c['missing_instrument']+=1;continue
+                  if gps!=norm(f[1]) or tdr!=norm(f[2]):
+                      c['instrument_mismatch']+=1
+                      if len(example)<5:example.append(dict(file=Path(n).name,metadata_id=candidate,gps=gps,tdr=tdr))
+                      continue
+                  c['both_instruments_match']+=1
+                  ek=[k for k in r if k.lower().startswith(('date_retrieved','date_retreived'))];assert len(ek)==1
+                  try:start=date(r['Date_deployed']);end=date(r[ek[0]])
+                  except (ValueError,TypeError):c['date_parse_fail']+=1;continue
+                  points=[]
+                  for q in read(z,n):
+                      try:
+                          t=dt.datetime.fromisoformat(q['DateTime'].replace('Z','+00:00')).replace(tzinfo=None)
+                          a,b=float(q['Latitude_degrees_north']),float(q['Longitude_degrees_east'])
+                          if -90<=a<-50 and -180<=b<=180:points.append((t,a,b))
+                      except (ValueError,TypeError,KeyError):pass
+                  if not points:c['no_positions']+=1;continue
+                  points.sort()
+                  if points[0][0]<start or points[-1][0]>=end+dt.timedelta(days=1):c['date_interval_fail']+=1;continue
+                  c['date_interval_match']+=1
+                  if max(dist(-60.72775,-45.02309,*points[0][1:]),dist(-60.72775,-45.02309,*points[-1][1:]))>10:c['return_gate_fail']+=1;continue
+                  c['published_colony_return']+=1
+                  sk=[k for k in r if k.lower().startswith('stage')];assert len(sk)==1
+                  stage[norm(r[sk[0]])]+=1
+              result=dict(counts=dict(c),stage_counts=dict(stage),mismatch_examples=example,limits='Support only; PI digits to PIC same digits requires exact GPS/TDR, source date interval and published colony return; no stage imputation, no environment outcomes.')
+          (Path('out')/'powell_id_audit.json').write_text(json.dumps(result,indent=2))
+          print('POWELL_ID_AUDIT',json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-chpe-powell-id-audit
+          path: out/
+          retention-days: 14
