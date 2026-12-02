@@ -1,0 +1,45 @@
+name: Signy three species GPS source archives
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-signy-gps-acquire.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download public GPS-only datasets under OGL v3
+        run: |
+          mkdir out
+          python - <<'PY'
+          import urllib.request,hashlib,zipfile,io,json,concurrent.futures
+          from pathlib import Path
+          ids={'ADPE':'55b4d36f-c5e1-4d64-bb14-0b832dcd4b88','CHPE':'8f8ccba5-01af-4b00-8a3b-c3c85b24bf92','GEPE':'9cb04ca6-f88f-4368-b715-45ff73ff81eb'}
+          def fetch(item):
+              sp,id=item
+              u='https://ramadda.data.bas.ac.uk/repository/entry/show?entryid='+id+'&output=zip.tree'
+              try:
+                  with urllib.request.urlopen(u,timeout=70) as f:b=f.read(100000001)
+                  assert len(b)<=100000000
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      n=[a for a in z.namelist() if a.lower().endswith('.csv')];assert n
+                      md=[a for a in n if 'metadata' in a.lower()]
+                      ex=[a for a in n if 'metadata' not in a.lower()][:1]
+                      headers={a:z.read(a).decode('utf-8-sig','replace').splitlines()[:2] for a in md+ex}
+                  (Path('out')/(sp+'.zip')).write_bytes(b)
+                  return dict(species=sp,status='VERIFIED',doi='10.5285/'+id,url=u,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),csv_files=len(n),headers=headers)
+              except Exception as e:return dict(species=sp,status='FAILED',url=u,error=repr(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:r=list(ex.map(fetch,ids.items()))
+          Path('out/receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+          print('SIGNY_GPS_RECEIPT',json.dumps(r))
+          PY
+          (cd out; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-signy-three-gps-sources
+          path: out/
+          retention-days: 7
