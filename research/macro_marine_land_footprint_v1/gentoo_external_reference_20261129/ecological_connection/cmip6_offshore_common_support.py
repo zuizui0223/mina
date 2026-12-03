@@ -22,7 +22,7 @@ def categorize(a,z,q,c,r,f):
         counts+=np.array([(d<=100).mean(),((d>100)&(d<=150)).mean(),((d>150)&(d<=300)).mean(),np.isinf(d).mean()])/3
     assert abs(counts.sum()-1)<1e-9
     return counts
-def main(root,roster,models,out):
+def main(root,roster,models,out,cutoff=100.):
     out.mkdir(parents=True,exist_ok=True)
     f,b=native.frame(root)
     b=b.drop(columns=["lat","lon"],errors="ignore").merge(f[["tile","lat","lon"]],on="tile",validate="one_to_one")
@@ -44,10 +44,10 @@ def main(root,roster,models,out):
         for k in ("past","early","late","ssp245_2041-2060","ssp245_2081-2100","ssp585_2041-2060","ssp585_2081-2100"):
             assert a[k].shape==(3,len(a["valid"]),3)
             assert np.isfinite(a[k][:,a["valid"]]).all()
-        data[m]=a;inst[m]=rec["institution"];valid.append(a["valid"])
+        data[m]=a;inst[m]=rec["institution"];valid.append(a["valid"]&np.isfinite(a["mapping_km"])&(a["mapping_km"]<=cutoff))
     assert data,"No complete model artifacts"
     common=np.logical_and.reduce(valid);la,lo=base["lat"],base["lon"];tree=cKDTree(native.xyz(la,lo))
-    print("COMMON_CENTERS",json.dumps(dict(models=list(data),total=len(common),common=int(common.sum()))),flush=True)
+    print("COMMON_CENTERS",json.dumps(dict(models=list(data),total=len(common),common=int(common.sum()),mapping_cutoff_km=cutoff)),flush=True)
     rows=[];support=[]
     for t in b.itertuples():
         k=np.asarray(tree.query_ball_point(native.xyz([t.lat],[t.lon])[0],2*np.sin(320/6371.0088/2)),int)
@@ -69,7 +69,9 @@ def main(root,roster,models,out):
                     rows.append(dict(tile=int(t.tile),model=model,institution=inst[model],scenario=e,period=p,multiplier=scale,local=cat[0],extension_100_150=cat[1],extension_150_300=cat[2],none300=cat[3]))
     s=pd.DataFrame(support);s.to_csv(out/"common_tile_support.csv",index=False)
     d=pd.DataFrame(rows);d.to_csv(out/"common_tile_accessibility.csv",index=False)
-    if not len(d):raise RuntimeError("No common eligible tile")
+    if not len(d):
+        rec=dict(status="SUPPORT_HOLD",models=list(data),mapping_cutoff_km=cutoff,common_centers=int(common.sum()),total_centers=len(common),tiles=0,recorded_tiles=0)
+        (out/"summary.json").write_text(json.dumps(rec,indent=2));print("COMMON_OFFSHORE_RESULT",json.dumps(rec),flush=True);return
     d=d.merge(s,on="tile",validate="many_to_one")
     metrics=["local","extension_100_150","extension_150_300","none300"]
     outrows=[]
@@ -89,7 +91,7 @@ def main(root,roster,models,out):
         assert set(lo.index)==set(hi.index)
         delta=hi[metrics]-lo[metrics]
         contrasts.append(dict(group=keys[0],period=keys[1],multiplier=float(keys[2]),models=len(delta),mean_delta=delta.mean().to_dict(),none300_high_gt_moderate=int((delta.none300>0).sum()),local_high_lt_moderate=int((delta.local<0).sum())))
-    rec=dict(status="EXECUTED",models=list(data),expected_models=len(frozen["sets"]["expanded"]),common_centers=int(common.sum()),total_centers=len(common),tiles=int(s.eligible.sum()),recorded_tiles=int(s.loc[s.eligible,"recorded_any"].sum()),summary=summaries,contrasts=contrasts,limits="Model-internal DJF climatology; identical fixed marine sampling centers across included models, separate model climate references. Incomplete ensemble if fewer than 27 models. Not observed calibration, habitat, movement, or abundance prediction.")
+    rec=dict(status="EXECUTED",models=list(data),expected_models=len(frozen["sets"]["expanded"]),mapping_cutoff_km=cutoff,common_centers=int(common.sum()),total_centers=len(common),tiles=int(s.eligible.sum()),recorded_tiles=int(s.loc[s.eligible,"recorded_any"].sum()),summary=summaries,contrasts=contrasts,limits="Model-internal DJF climatology; identical fixed marine sampling centers across included models, separate model climate references. Incomplete ensemble if fewer than 27 models. Not observed calibration, habitat, movement, or abundance prediction.")
     (out/"summary.json").write_text(json.dumps(rec,indent=2,allow_nan=False))
     print("COMMON_OFFSHORE_RESULT",json.dumps({**rec,"summary":[x for x in summaries if x["group"] in ("all","recorded") and x["multiplier"]==1],"contrasts":[x for x in contrasts if x["group"] in ("all","recorded") and x["multiplier"]==1]},allow_nan=False),flush=True)
-if __name__=="__main__":main(*map(Path,sys.argv[1:5]))
+if __name__=="__main__":main(*map(Path,sys.argv[1:5]),float(sys.argv[5]) if len(sys.argv)>5 else 100.)
