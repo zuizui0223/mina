@@ -1,0 +1,32 @@
+name: Petrel sea ice continuation audit
+on:
+  push:
+    branches: [analysis/observed-distance-response-20261203]
+    paths: ['.github/workflows/petrel-osi-continuation.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/petrel_osi_continuation.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit failed run acquisition receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47139066510 -R "$GITHUB_REPOSITORY" -n petrel-longterm-response-aggregate -D prior
+          python -c 'import json; d=json.load(open("prior/osi_receipts.json")); print("PRIOR_ICE_FAILURES",json.dumps([r for r in d if r["status"]!="VERIFIED"]))'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/petrel_osi_continuation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: petrel-osi-continuation
+          path: out_osi/
+          retention-days: 14
