@@ -1,0 +1,105 @@
+name: DJF breeding landscape geography contrast
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-recorded-geography.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - name: Verify completed nested-domain and geography artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p shards out
+          for spec in \
+            '0 15691346695 6e48a337b3de4e916ea52ce321e8e8d4199d841d712ffa8623ab5c6ff93644ca' \
+            '1 15691661354 6fe5d35660bde63abb472e0bb61f148d820d2455fd73ef264ff64a26b5d5f638' \
+            '2 15691312353 602c95a9cbfca2dfbd943d6d9452d12d2db49309e62f0d382d81fc5c8527b12b'; do
+            read -r k id sha <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > shard.zip
+            echo "$sha  shard.zip" | sha256sum -c -
+            unzip -q shard.zip -d "shards/$k"
+            (cd "shards/$k"; sha256sum -c SHA256SUMS)
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15688662111/zip" > geo.zip
+          echo '4c95382746d543e3d7a9a2e743fc6fdb59ffbc790e1a1f6a76cd6da670880de3  geo.zip' | sha256sum -c -
+          unzip -q geo.zip -d geo
+          (cd geo; sha256sum -c SHA256SUMS)
+      - name: Compare recorded and other coastal tiles within the same spatial blocks
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import numpy as np
+          import pandas as pd
+          # Descriptive comparison, frozen before outcomes. Other = no recorded
+          # breeding label in the existing source, not verified absence.
+          # Same mixed spatial blocks and same model/period/scenario support.
+          # Equal weight to both groups within each block, then blocks.
+          # Retain all four thresholds, two directions and periods.
+          labels=pd.read_csv('geo/joint_tiles.csv')
+          labels=labels[(labels.mapping_cutoff_km==100)&(labels.weighting=='model_equal')&(labels.multiplier==1)][['tile','block','recorded_any']].drop_duplicates()
+          assert len(labels)==1334 and labels.tile.is_unique
+          assert labels.recorded_any.notna().all() and labels.recorded_any.isin([0,1,False,True]).all()
+          labels.recorded_any=labels.recorded_any.astype(bool)
+          assert labels.recorded_any.sum()==108
+          bc=labels.groupby(['block','recorded_any']).size().unstack(fill_value=0)
+          mixed=bc.index[(bc[True]>0)&(bc[False]>0)]
+          strict=bc.index[(bc[True]>=3)&(bc[False]>=3)]
+          files=list(Path('shards').glob('*/tile_nested_domain.csv'))
+          assert len(files)==3
+          frames=[];models=[]
+          for p in files:
+              r=json.loads((p.parent/'receipt.json').read_text())
+              assert r['status']=='EXECUTED' and r['replay_error']<1e-9 and len(r['models'])==9
+              models+=r['models']
+              d=pd.read_csv(p,dtype={'threshold':str})
+              assert len(d)==r['n_rows'] and set(d.model)==set(r['models'])
+              frames.append(d[d.period.isin(['2041-2060','2081-2100'])])
+          assert len(models)==len(set(models))==27
+          d=pd.concat(frames,ignore_index=True).merge(labels,on='tile',validate='many_to_one')
+          keys=['tile','model','institution','period','direction','threshold']
+          assert not d.duplicated(keys+['scenario']).any()
+          cols=['none300','relocated_in_union','none_union','beyond1000_in_union']
+          assert np.allclose(d.none300,d.relocated_in_union+d.none_union,atol=1e-10)
+          wide=d.pivot(index=keys+['block','recorded_any'],columns='scenario',values=cols)
+          delta=pd.DataFrame({v:wide[v]['ssp585']-wide[v]['ssp245'] for v in cols}).reset_index()
+          rows=[];permodel=[]
+          for scope,blocks in [('all_mixed',mixed),('at_least3_each',strict)]:
+              a=delta[delta.block.isin(blocks)]
+              for k,g in a.groupby(['period','direction','threshold']):
+                  # matched contrast is a difference in scenario differences
+                  # (recorded minus other), not an intervention effect.
+                  z=g.groupby(['model','institution','block','recorded_any'])[cols].mean().unstack()
+                  assert not z.isna().any().any()
+                  both={name:z.xs(state,level='recorded_any',axis=1).groupby(['model','institution']).mean() for name,state in [('recorded',True),('other',False)]}
+                  contrast=both['recorded']-both['other']
+                  assert len(contrast)==27 and contrast.index.get_level_values('institution').nunique()==16
+                  assert np.allclose(contrast.none300,contrast.relocated_in_union+contrast.none_union,atol=1e-10)
+                  inst=contrast.groupby('institution').mean()
+                  row=dict(scope=scope,period=k[0],direction=k[1],threshold=k[2],blocks=len(blocks),recorded_tiles=int(bc.loc[blocks,True].sum()),other_tiles=int(bc.loc[blocks,False].sum()),recorded=both['recorded'].mean().to_dict(),other=both['other'].mean().to_dict(),difference=contrast.mean().to_dict(),institution_equal=inst.mean().to_dict(),positive_models={v:int((contrast[v]>1e-12).sum()) for v in cols},loo={v:[float(min(inst[v].drop(i).mean() for i in inst.index)),float(max(inst[v].drop(i).mean() for i in inst.index))] for v in cols})
+                  rows.append(row)
+                  for (m,i),r in contrast.iterrows():permodel.append(dict(scope=scope,period=k[0],direction=k[1],threshold=k[2],model=m,institution=i,**r.to_dict()))
+          bc.to_csv('out/block_counts.csv')
+          pd.DataFrame(permodel).to_csv('out/model_matched_contrasts.csv',index=False)
+          Path('out/summary.json').write_text(json.dumps(dict(status='EXECUTED',n_blocks=len(bc),results=rows,limits='No recorded label is not confirmed absence. Within-block geographical comparison not causal, environmental equivalence or species response.'),indent=2,allow_nan=False))
+          print('RECORDED_GEOGRAPHY_RESULT',json.dumps([x for x in rows if x['period']=='2081-2100' and x['direction']=='reverse'],allow_nan=False))
+          PY
+          (cd out; sha256sum *.csv summary.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: djf-recorded-geography
+          path: out/
+          retention-days: 30
