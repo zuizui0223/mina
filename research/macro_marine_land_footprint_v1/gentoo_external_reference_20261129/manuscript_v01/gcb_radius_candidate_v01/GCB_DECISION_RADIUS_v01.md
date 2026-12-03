@@ -1,0 +1,10 @@
+# GCB radius candidate v0.1 — decision (2026-12-03)
+Primary recorded-landscape evidence consolidation succeeded: run 47056183737, artifact 15695490447, SHA256 5dfea746da2dca05534352205f39431e65e65d3882e67aec835206a399735c55. Matched exact 108 tiles, 13 blocks, 27 models, 16 institutions and 324 model/period/tolerance/weighting rows at the two caps. Preserve earlier failure, GPS nontransfer, original GCB v0.3 and DDI v0.17. No submission.
+
+**Adopt:** physical wider-domain availability reduction (−20.64 pp late high vs moderate, 26/27 negative); paired conditional analogue radius +187.27 km (26/27 positive); conditional recovery and displacement as complementary secondary metrics. This keeps one climate-change paper anchored in breeding geography.
+
+**Downgrade:** absolute gain at 100→1000 km: late contrast −11.50 pp, 18/27 negative, block-equal double-scale −0.58 pp, leave-one-institution range crosses zero at double scale. Mid-century mean sign differs. No general mobility-buffering or monotonic adaptation claim. No claim that historical niche is required, or that radii measure energetic or demographic consequences.
+
+**Keep as archived/contextual, not a causal results chain:** winter polynya/optical isotope associations, previous Aug–Nov novelty, timing, historical transport and demographic null results. They use different seasons, reference populations and estimands. Do not discard them, but do not force them into the primary DJF radius narrative.
+
+**Open:** full all-coast 1000-km radius integration primary100 and sensitivity75 jobs in 47050885312; strict50 completed, only four recorded tiles in one block. Full-coast 300-km evidence is available, but the manuscript is intentionally scoped to recorded tiles until all-coast readback. GCB editorial suitability and comprehensive novelty check are unresolved. No demographic validation or stage/site-generalized movement budget. Source rights/full anonymous replay and author approval remain holds. This is an author-review candidate, not a submission-ready replacement.
