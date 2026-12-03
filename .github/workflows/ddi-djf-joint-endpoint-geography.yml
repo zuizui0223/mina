@@ -1,0 +1,71 @@
+name: Compare DJF accessibility and Aug-Nov coastal novelty
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-joint-endpoint-geography.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  joint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Gate on exact successful 27-model aggregation
+        run: |
+          set -euo pipefail
+          RUN=47030027395
+          for i in $(seq 1 60); do
+            rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+            test "$(jq -r .head_sha <<<"$rec")" = ecac0fd74f91cc14ad151aa19c5d45ef41cd5650
+            status=$(jq -r .status <<<"$rec")
+            [ "$status" = completed ] && break
+            sleep 10
+          done
+          test "$status" = completed
+          test "$(jq -r .conclusion <<<"$rec")" = success
+          art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" | jq -c '.artifacts|map(select(.name=="djf-offshore-common-27-model" and .expired==false))|if length==1 then .[0] else error("aggregate artifact mismatch") end')
+          id=$(jq -r .id <<<"$art"); digest=$(jq -r .digest <<<"$art")
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > offshore.zip
+          echo "${digest#sha256:}  offshore.zip" | sha256sum -c -
+          unzip -q offshore.zip -d offshore
+          (cd offshore; sha256sum -c SHA256SUMS)
+          jq -e '.status=="EXECUTED" and (.models|length)==27' offshore/mapping-100/summary.json
+          echo "OFFSHORE_ARTIFACT=$id $digest"
+      - name: Verify prior novelty projection and coast
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15457205010/zip" > projection.zip
+          echo '1fad20adeb6ea970a92011c31c78edd865dedec2be9878b404851bd9e7dcdfe5  projection.zip' | sha256sum -c -
+          unzip -q projection.zip -d projection
+          (cd projection; sha256sum -c SHA256SUMS)
+          mkdir -p inputs result
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+      - name: Execute same-tile descriptive cross-endpoint audit
+        run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/ecological_connection/cmip6_joint_endpoint_geography.py" inputs projection offshore result
+          python -m pip freeze > result/software.txt
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: djf-aug-nov-joint-endpoint
+          path: result/
+          retention-days: 30
