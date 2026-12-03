@@ -1,0 +1,89 @@
+name: DJF GPS ring control specificity audit
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-gps-ring-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - name: Verify empirical-radius ensemble
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15693387345/zip" > gps.zip
+          echo '34614b71c3bfa5dfa05b28333cbad975022d09c57aa5053d288ff74011174635  gps.zip' | sha256sum -c -
+          unzip -q gps.zip -d gps
+          (cd gps; sha256sum -c SHA256SUMS)
+      - name: Audit baseline and future components of ring contrasts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import numpy as np
+          import pandas as pd
+          # Post-readback diagnostic of known radius sensitivity.
+          # No new threshold selection, biological validation or p-values.
+          r=json.loads(Path('gps/summary.json').read_text())
+          assert r['status']=='EXECUTED' and r['models']==27
+          G=['source','species','site','stage']
+          keys=G+['model','institution','scenario','period','threshold']
+          radii=['q90','q90_plus25','q90_plus50','max','100','300','union']
+          met=[a+'_'+b for a in ['baseline','later','loss'] for b in radii]
+          sup=pd.DataFrame(r['groups'])
+          sup=sup[sup.support_screen & (sup.ring_control_months==sup.matched_months)]
+          assert len(sup)==4
+          d=pd.read_csv('gps/all_model_gps_accessibility.csv',dtype={'threshold':str}).merge(sup[G],on=G,validate='many_to_one')
+          assert not d.duplicated(keys+['reference']).any()
+          assert d.groupby(G+['reference','scenario','period','threshold']).model.nunique().eq(27).all()
+          a=d[d.reference=='tracked'].set_index(keys).sort_index()
+          b=d[d.reference=='ring_available'].set_index(keys).sort_index()
+          assert a.index.equals(b.index)
+          x=a[met]-b[met]
+          for k in radii:assert np.allclose(x['loss_'+k],x['baseline_'+k]-x['later_'+k],atol=1e-10)
+          x=x.reset_index()
+          metrics=[]
+          for k,g in x.groupby(G+['scenario','period','threshold']):
+              assert len(g)==27
+              for rad in radii:
+                  z=g[['model','institution','baseline_'+rad,'later_'+rad,'loss_'+rad]].copy()
+                  z.columns=['model','institution','baseline','later','loss']
+                  mm=z[['baseline','later','loss']].mean()
+                  im=z.groupby('institution')[['baseline','later','loss']].mean()
+                  metrics.append(dict(zip(G+['scenario','period','threshold'],k))|dict(radius=rad,baseline_gap=float(mm.baseline),future_gap=float(mm.later),loss_gap=float(mm.loss),institution_loss_gap=float(im.loss.mean()),positive_loss_models=int((z.loss>1e-12).sum()),positive_baseline_models=int((z.baseline>1e-12).sum()),negative_future_models=int((z.later< -1e-12).sum())))
+          delta=[]
+          for k,g in x[x.scenario.isin(['ssp245','ssp585'])].groupby(G+['period','threshold']):
+              lo=g[g.scenario=='ssp245'].set_index(['model','institution']).sort_index()
+              hi=g[g.scenario=='ssp585'].set_index(['model','institution']).sort_index()
+              assert lo.index.equals(hi.index) and len(lo)==27
+              dif=hi[met]-lo[met]
+              for rad in radii:
+                  # For identical historical reference, baseline cancels.
+                  assert np.max(np.abs(dif['baseline_'+rad]))<1e-10
+                  y=dif['loss_'+rad]
+                  inst=y.groupby('institution').mean()
+                  delta.append(dict(zip(G+['period','threshold'],k))|dict(radius=rad,tracked_minus_ring_emissions_contrast=float(y.mean()),positive_models=int((y>1e-12).sum()),negative_models=int((y< -1e-12).sum()),institution_equal=float(inst.mean()),loo=[float(min(inst.drop(i).mean() for i in inst.index)),float(max(inst.drop(i).mean() for i in inst.index))]))
+          pd.DataFrame(metrics).to_csv('out/ring_components.csv',index=False)
+          pd.DataFrame(delta).to_csv('out/ring_emission_contrasts.csv',index=False)
+          rec=dict(status='EXECUTED',groups=4,models=27,components=metrics,emission_contrasts=delta,limits='Post-readback decomposition, not a new independent test. Ring controls matched monthly geometry only. Baseline gap and later gap distinguish geometry from future-specific availability; no niche or physiological claim.')
+          Path('out/summary.json').write_text(json.dumps(rec,indent=2,allow_nan=False))
+          print('GPS_RING_AUDIT',json.dumps(dict(components=[v for v in metrics if v['period']=='2081-2100' and v['scenario']=='ssp585' and v['threshold'] in ['1.0','historical_Q95'] and v['radius'] in ['q90','q90_plus50']],emission_contrasts=[v for v in delta if v['period']=='2081-2100' and v['threshold'] in ['1.0','historical_Q95'] and v['radius'] in ['q90','q90_plus50']]),allow_nan=False))
+          PY
+          (cd out; sha256sum *.csv summary.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: djf-gps-ring-audit
+          path: out/
+          retention-days: 30
