@@ -1,0 +1,45 @@
+name: GCB radius v0.6 portable author review
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-v06-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01/
+          mkdir -p verified review
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir -p "verified/$name"
+            unzip -q tmp.zip -d "verified/$name"
+            (cd "verified/$name"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          prior 15734642530 e08939a3e08bc691fa7a2e9e53ddfa38ed0ef942fab41d10ebd51254fe1809bc
+          refs 15739007233 b885429c508e5152e246e898cfdf96f25c86da6d57b9909e98955635ecce520f
+          full 15697027445 ea75a743b3cc32409033911fc8ad2944a9415f2d30974d43e6087c14ca75ba42
+          strict 15733976925 0ecd4e72fa926806c041812677c44bb43b6d08dff8caa2535343a16632c768f9
+          readback 15732269023 48a353d3c52e82ad490063c29e53a895824bdaa2dd48bf126fd14a5a86bf4ba1
+          audit 15740221687 5b9a3c6caec5eea386c1c1d7d2af025f06ad96d87d43f647e7807a0090add723
+          EOF
+          python "$D/build_radius_review_v06.py" "$D" verified/prior verified/refs verified/full verified/strict verified/readback verified/audit review
+          (cd review; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/review-sha; cp /tmp/review-sha SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-radius-v06-internal-author-review
+          path: review/
+          retention-days: 30
