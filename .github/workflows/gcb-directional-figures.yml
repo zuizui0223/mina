@@ -1,0 +1,44 @@
+name: GCB directional author-review figures
+on:
+  push:
+    branches: [analysis/directional-climate-exposure-20261204]
+    paths: ['.github/workflows/gcb-directional-figures.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/render_directional_figures.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 pandas==2.2.3 matplotlib==3.10.3
+      - name: Verify exact aggregate inputs
+        run: |
+          set -euo pipefail
+          mkdir -p joint strict result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15774941224/zip" > joint.zip
+          echo '0da0b08a450b660f5e0857cef6213c681e57da4b5e25188c9022db1366f18c3f  joint.zip' | sha256sum -c -
+          unzip -q joint.zip -d joint
+          (cd joint; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15775979298/zip" > strict.zip
+          echo 'b12d269ab31248df5759899cc4122c3a7474ab715f7ec7fdeae3a7ecfd853672  strict.zip' | sha256sum -c -
+          unzip -q strict.zip -d strict
+          (cd strict; sha256sum -c SHA256SUMS)
+      - name: Render evidence-linked vector and raster figures
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/render_directional_figures.py" joint strict result
+          python -m pip freeze > result/software.txt
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-directional-author-review-figures
+          path: result/
+          retention-days: 30
