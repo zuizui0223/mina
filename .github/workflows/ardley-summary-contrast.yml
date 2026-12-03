@@ -1,0 +1,33 @@
+name: Ardley independent regional summary contrast
+on:
+  push:
+    branches: [analysis/observed-distance-response-20261203]
+    paths: ['.github/workflows/ardley-summary-contrast.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/ardley_published_summary_contrast.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contrast:
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [osi, nsidc]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1 netCDF4 xarray==2026.9.0 icechunk==2.4.1 zarr==3.4.2
+      - name: Run climate extraction with fixed support and independent published outcomes
+        run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection
+          python "$D/ardley_published_summary_contrast.py" ${{ matrix.product }}
+          python -m pip freeze > out_response/software.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ardley-summary-contrast-${{ matrix.product }}
+          path: out_response/
+          retention-days: 14
