@@ -1,0 +1,73 @@
+name: DJF integrated author review figures
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-author-review-figures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 matplotlib==3.10.7 pyproj==3.7.2 pillow
+      - name: Verify exact completed source artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p inputs out
+          cat > out/source_artifacts.tsv <<'EOF'
+          common 15683382670 eb22da2d78e647643da4df4c21a451ccfe5061a4a347587f98e36aca9731c44a
+          nested 15691916014 4bd61ff46d954ad2f89eae105a8a734e3c5e9f508b81e878a17ec45465a5eff5
+          bidirectional 15688432315 8d91d8a2ea5166d13c62bf2161342309f7284b9f993f91dfa6846b92ac115b3b
+          axis 15690602052 c167270ae592cebe44b9192cd75df19344d8443c555725d339b9087adc2508f3
+          gps 15693387345 34614b71c3bfa5dfa05b28333cbad975022d09c57aa5053d288ff74011174635
+          ring 15693382728 20b0c4bd22c06b2ca4b611508130ef0bd4226a74a16e371f3dbdef0056843202
+          humble 15694802856 e853d3cc8c4fdaf3d23581727d2bd2e8bb8a6880d06e54cb411ebc8af5afb89c
+          geography 15691457897 af5ba76beec85a995fb31b215362615db0dbd60b196a3e19fceaae7e9f748d86
+          robust 15690155075 ae8f570465ab2c6ef52916ecf930cf02ba5de25a9ec38c941e0d045a80c2ab06
+          shards/0 15691346695 6e48a337b3de4e916ea52ce321e8e8d4199d841d712ffa8623ab5c6ff93644ca
+          shards/1 15691661354 6fe5d35660bde63abb472e0bb61f148d820d2455fd73ef264ff64a26b5d5f638
+          shards/2 15691312353 602c95a9cbfca2dfbd943d6d9452d12d2db49309e62f0d382d81fc5c8527b12b
+          EOF
+          while read -r target id digest; do
+            mkdir -p "inputs/$target"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > source.zip
+            echo "$digest  source.zip" | sha256sum -c -
+            unzip -q source.zip -d "inputs/$target"
+            (cd "inputs/$target"; sha256sum -c SHA256SUMS)
+          done < out/source_artifacts.tsv
+      - name: Render all figures and verify exact endpoint accounting
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/author_review_candidate
+          python "$D/make_author_review_figures.py" inputs out
+          python -m pip freeze > out/software.txt
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json
+          out=Path('out')
+          files=sorted(out.glob('Figure_*.png'))
+          assert len(files)==5 and len(list(out.glob('Figure_*.svg')))==5
+          meta=[]
+          for p in files:
+              im=Image.open(p);im.verify()
+              with Image.open(p) as im:meta.append(dict(name=p.name,size=list(im.size),mode=im.mode))
+          (out/'render_receipt.json').write_text(json.dumps(meta,indent=2))
+          print('FIGURE_RENDER_RECEIPT',json.dumps(meta))
+          PY
+          (cd out; sha256sum * > /tmp/author_review_sums; cp /tmp/author_review_sums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-djf-author-review-figures
+          path: out/
+          retention-days: 30
