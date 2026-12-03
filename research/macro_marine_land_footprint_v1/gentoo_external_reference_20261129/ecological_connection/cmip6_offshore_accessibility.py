@@ -55,6 +55,7 @@ def geo_radius(lat,lon,la,lo):
     return native.GEOD.inv(np.full(len(la),lon),np.full(len(la),lat),lo,la)[2]/1000
 def sample_frame(root,roster,out):
     f,b=native.frame(root)
+    b=b.drop(columns=["lat","lon"],errors="ignore").merge(f[["tile","lat","lon"]],on="tile",validate="one_to_one")
     c=pd.read_csv(roster/"common_support.csv")
     assert len(c)==1401 and int(c.expanded.sum())==1362
     b=b.merge(c[["tile","expanded"]],on="tile",validate="one_to_one").query("expanded").sort_values("tile").reset_index(drop=True)
