@@ -35,6 +35,10 @@ def main(root,projection,offshore,out):
     z=z[z.common].copy()
     assert len(z)==2724 and z.tile.nunique()==1362
     z=z.merge(b[["tile","block","recorded_any","recorded_ADPE","recorded_CHPE","recorded_GEPE"]],on="tile",validate="many_to_one")
+    for k in ("recorded_any","recorded_ADPE","recorded_CHPE","recorded_GEPE"):
+        assert z[k].notna().all() and z[k].isin([0,1,False,True]).all(),k
+        z[k]=z[k].astype(bool)
+    assert z.groupby("period").recorded_any.sum().eq(108).all()
     results=[];tables=[]
     for cutoff in (100,75,50):
         p=offshore/f"mapping-{cutoff}"
@@ -56,7 +60,7 @@ def main(root,projection,offshore,out):
             tables.append(q)
             for k,g in q.groupby(["scenario","period","multiplier"]):
                 for label,sel in [("all",np.ones(len(g),bool)),("recorded",g.recorded_any),("ADPE",g.recorded_ADPE),("CHPE",g.recorded_CHPE),("GEPE",g.recorded_GEPE)]:
-                    x=g[sel]
+                    x=g.loc[np.asarray(sel,dtype=bool)]
                     if len(x):results.append(dict(mapping_cutoff_km=cutoff,weighting=weighting,scenario=k[0],period=k[1],multiplier=float(k[2]),group=label,**metrics(x)))
     pd.DataFrame(results).to_csv(out/"joint_summary.csv",index=False)
     if tables:pd.concat(tables,ignore_index=True).to_csv(out/"joint_tiles.csv",index=False)
