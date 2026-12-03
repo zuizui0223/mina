@@ -1,0 +1,28 @@
+name: Direct reproductive event source audit
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-direct-reproductive-event-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 xlrd==2.0.1 openpyxl==3.1.5
+      - name: Inspect direct reproductive event semantics and public workbook schemas
+        run: |
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/direct_reproduction_event_source_audit.py
+          (cd out; sha256sum *.csv *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ddi-direct-reproductive-event-audit
+          path: out/
+          retention-days: 30
