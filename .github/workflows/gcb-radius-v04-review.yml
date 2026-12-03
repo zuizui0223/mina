@@ -1,0 +1,63 @@
+name: GCB radius v0.4 author review package
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-v04-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01/
+          mkdir -p review/figures verified
+          for F in GCB_MAIN_TEXT_RADIUS_v04.md GCB_FIGURE_LEGENDS_RADIUS_v04.md GCB_DECISION_RADIUS_v04.md GCB_EVIDENCE_LEDGER_RADIUS_v04.md GCB_AUTHOR_REVIEW_ACCESS_GATE_v04.md; do
+            cp "$D/$F" review/
+          done
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir -p "verified/$name"
+            unzip -q tmp.zip -d "verified/$name"
+            (cd "verified/$name"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          main 15694169727 11af65c01bc2499ec26d0b5a4f4c77255739007a225e342a44ef63302d05fe41
+          blocks 15695567877 b5cfc6ec569db45494e1346ff10c95f9368c491f729f3f637fe118e613bc8d34
+          full 15732269023 48a353d3c52e82ad490063c29e53a895824bdaa2dd48bf126fd14a5a86bf4ba1
+          EOF
+          for F in Figure_1_recorded Figure_S1_matching_sensitivity; do
+            cp verified/main/"$F".{png,svg} review/figures/
+          done
+          cp verified/blocks/Figure_2_recorded_blocks.{png,svg} review/figures/
+          cp verified/full/Figure_S2_full_coast.{png,svg} review/figures/
+          test "$(find review/figures -type f | wc -l)" = 8
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("verified/full/final_readback.json").read_text())
+          assert r["tiles"]==1346 and r["recorded"]==108 and r["blocks"]==55
+          assert r["availability_negative_blocks"]==55 and r["conditional_positive_blocks"]==55
+          assert r["marginal_replay_max_error"]==0
+          p=Path("review/GCB_MAIN_TEXT_RADIUS_v04.md").read_text()
+          for x in ["55 eligible coastal blocks","−22.66 and −22.83","−28.19 and −27.82","163.95","187.27"]:
+              assert x in p,x
+          for f in Path("review/figures").glob("*.png"):
+              assert f.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n",f
+          for f in Path("review/figures").glob("*.svg"):
+              assert "<svg" in f.read_text(),f
+          print("AUTHOR_REVIEW_QA",json.dumps({"tiles":1346,"recorded":108,"blocks":55,"figure_pairs":4,"marginal_replay_max_error":0,"status":"AUTHOR_REVIEW_HOLD","visual_review":"PENDING","rights":"HOLD","submission":False}),flush=True)
+          PY
+          (cd review; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/review-sha; cp /tmp/review-sha SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-radius-v04-author-review
+          path: review/
+          retention-days: 30
