@@ -1,0 +1,60 @@
+name: DJF empirical radius ensemble
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-gps-radius-aggregate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - name: Verify successful exact shard run and artifact checksums
+        run: |
+          set -euo pipefail
+          RUN=47050842872
+          for i in $(seq 1 90); do
+            rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+            test "$(jq -r .head_sha <<<"$rec")" = 21d17f6551a5d766319f52017fb2f0417ea2394f
+            status=$(jq -r .status <<<"$rec")
+            [ "$status" = completed ] && break
+            sleep 10
+          done
+          test "$status" = completed
+          test "$(jq -r .conclusion <<<"$rec")" = success
+          mkdir -p shards result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15456910411/zip" > roster.zip
+          echo 'f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197  roster.zip' | sha256sum -c -
+          unzip -q roster.zip -d roster
+          (cd roster; sha256sum -c SHA256SUMS)
+          for S in 0 1 2; do
+            a=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" | jq -c --arg n "djf-gps-empirical-radius-$S" '.artifacts|map(select(.name==$n and .expired==false))|if length==1 then .[0] else error("shard mismatch") end')
+            id=$(jq -r .id <<<"$a");digest=$(jq -r .digest <<<"$a")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > shard.zip
+            echo "${digest#sha256:}  shard.zip" | sha256sum -c -
+            unzip -q shard.zip -d "shards/$S"
+            (cd "shards/$S"; sha256sum -c SHA256SUMS)
+            echo "GPS_RADIUS_ARTIFACT=$S $id $digest"
+          done
+      - name: Aggregate support-gated empirical-radius diagnostics
+        run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/ecological_connection/cmip6_gps_radius_aggregate.py" shards roster result
+          python -m pip freeze > result/software.txt
+          (cd result; sha256sum * > /tmp/axis_sums; cp /tmp/axis_sums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: djf-gps-radius-ensemble
+          path: result/
+          retention-days: 30
