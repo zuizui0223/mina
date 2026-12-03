@@ -112,8 +112,13 @@ def run(out):
                 result["panels"][k][stage]=dict(years=ys,behavior=b,primary_name=primary_name,
                      effects={q:r.effect(x,[z["log_q90"] for z in b]) for q,x in pred.items()},
                      sensitivity={q:r.effect(pred[primary_name],[z[q] for z in b]) for q in ("log_fixed12","log_q50","hourly_count")})
-    (out/"petrel_secondary_response.json").write_text(json.dumps(result,indent=2,allow_nan=False))
-    print("PETREL_SECONDARY_RESPONSE",json.dumps(dict(product=result["product"],status=result["status"],panels=result["panels"],annual_environment=result["annual_environment"]),allow_nan=False),flush=True)
+    # Serialization-only repair: effect() counts NumPy booleans using sum,
+    # yielding np.int64. Preserve numeric values and reject non-finite results.
+    def json_scalar(value):
+        if isinstance(value,np.generic):return value.item()
+        raise TypeError(type(value).__name__)
+    (out/"petrel_secondary_response.json").write_text(json.dumps(result,indent=2,allow_nan=False,default=json_scalar))
+    print("PETREL_SECONDARY_RESPONSE",json.dumps(dict(product=result["product"],status=result["status"],panels=result["panels"],annual_environment=result["annual_environment"]),allow_nan=False,default=json_scalar),flush=True)
 if __name__=="__main__":
     assert len(sys.argv)==2 and sys.argv[1] in ("osi","nsidc")
     # Both source adapters validate original bytes before dispatch to this function.
