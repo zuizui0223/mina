@@ -16,7 +16,12 @@ from pathlib import Path
 import numpy as np,pandas as pd
 from pyproj import Geod
 import hinke_public_telemetry_audit as source
-ANCHORS={"CS":(-61.4624,-60.7916),"COPA":(-62.2137,-58.4206)}
+# Supplement README has CS 61.4624 S, contradicting original paper Methods
+# (62.46 S, 60.79 W) and independent colony coordinates (62.46 S, 60.789 W,
+# DOI 10.1111/2041-210X.13015). Freeze the published paper coordinates;
+# this is an externally verified metadata correction before response readout.
+# COPA remains exactly as supplied in the supplement.
+ANCHORS={"CS":(-62.46,-60.79),"COPA":(-62.2137,-58.4206)}
 SHA="84d83d6782c3e7763e26daad2adc9c92c226efbe82c2b3eb2ac53d92a9628547"
 TRACK_SHA="40e7621522ee32eb061a760047b32f20d7405a743bdfa655063368966e9947e9"
 G=Geod(ellps="WGS84")
@@ -92,7 +97,7 @@ def summarize(d,classes):
 def main():
     out=Path("out_hinke_support");out.mkdir(exist_ok=True)
     d,raw,receipt=ingest()
-    result=dict(receipt=receipt,raw_support=raw,primary=summarize(d,["1","2","3"]),class0_sensitivity=summarize(d,["0","1","2","3"]),
+    result=dict(receipt=receipt,anchors=ANCHORS,coordinate_correction="CS original article Methods DOI 10.1371/journal.pone.0170132; README latitude typo; original support run 47199403742 invalid for CS",raw_support=raw,primary=summarize(d,["1","2","3"]),class0_sensitivity=summarize(d,["0","1","2","3"]),
         limits="Returning summer Argos records, stage unknown; no radial outcomes. No equivalence with GPS or breeding-phase labels. Counts are deployments, not verified unique individuals. Source observations Jan/Feb; krill survey only 2009-2011; no prey mediation.")
     (out/"hinke_deployment_support.json").write_text(json.dumps(result,indent=2,default=int))
     print("HINKE_DEPLOYMENT_SUPPORT",json.dumps(result,default=int),flush=True)
