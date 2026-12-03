@@ -1,0 +1,39 @@
+name: GCB radius budget temporal and geographic robustness 300km
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-budget-300-geography.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p inputs result
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name frame.zip -print -quit)
+          test -n "$F"; cp "$F" inputs/frame.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15692557206/zip" > previous.zip
+          echo '6336c884ea86de8154fe41886e76250d57d59d4e20492502f981b103f96db7b8  previous.zip' | sha256sum -c -
+          unzip -q previous.zip -d previous
+          (cd previous; sha256sum -c SHA256SUMS)
+          python "$D/ecological_connection/radius_budget_geography.py" inputs previous result
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-radius-budget-300-geography
+          path: result/
+          retention-days: 30
