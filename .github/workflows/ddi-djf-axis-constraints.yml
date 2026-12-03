@@ -1,0 +1,102 @@
+name: DJF all-subset climate analogue constraints
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-axis-constraints.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Verify completed exact model artifacts and frozen coast
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p inputs models result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15456910411/zip" > roster.zip
+          echo 'f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197  roster.zip' | sha256sum -c -
+          unzip -q roster.zip -d roster
+          (cd roster; sha256sum -c SHA256SUMS)
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > model.zip
+            echo "$pin  model.zip" | sha256sum -c -
+            mkdir "models/$name"; unzip -q model.zip -d "models/$name"
+            (cd "models/$name"; sha256sum -c SHA256SUMS)
+            jq -e '.status=="EXECUTED" and .model=="'"$name"'"' "models/$name/receipt.json"
+          done <<'EOF'
+          BCC-CSM2-MR 15681976876 82083b40b2796b34c4810265cf51cf88ce9b458ab3b8f71006d916b7df638df6
+          ACCESS-CM2 15681892420 454ecd0e01ea88593e1a80890df4ab1a1b443b9671b43097d5b016200966b899
+          CESM2 15682931509 6bd23f727a8611ad550552b743e48631d026d26bae81d6098d4867bc9f3d0bea
+          CanESM5 15683225308 c88d3eac8fdb1376b79b72d0181cc89d3a86391518681a8b146171ae470bf553
+          CanESM5-CanOE 15682942288 df5d597ab646d239030d96a9bfb0c0aeb2e553d29b36d227d184edc20edaabc8
+          CESM2-WACCM 15683190197 fd67dcc3f69a42807c92a0c7df42d314b5ec25c54f72995688d974ee25bcdf84
+          CIESM 15682478950 da75b34b0e2ff4539ab535524c523ff13b1d874fc5a1afd10adc81a7edd9a266
+          CMCC-CM2-SR5 15681294459 56fc1981ace23da8c33a02593c6b9e339e5c60b8f48c1c26a807479f2d4ec0ec
+          CNRM-CM6-1 15683096455 56ef851b734d8244a90a987929c8dfeb43d29de266e6fb0228b591e785f05661
+          CNRM-CM6-1-HR 15682967143 1d4475a5815ce8bb39aeb4d521be090fb1f4cb44a9b03d21bea57cf55f2119d8
+          CNRM-ESM2-1 15681279788 eb7c5d5b7304ff7eeb2a02dac5e148e0559246ea4aad2796d6f8ccf1f635eb2a
+          EC-Earth3 15683026906 cd4643a3066763461df485b89464fa31c3663f2ff1af96126af31640dd5761d5
+          EC-Earth3-Veg 15682957258 41dafa8d323f363aa77dcfdd6fc4f61d5fa214bb9cd4d73fa484aa2566ad7592
+          EC-Earth3-Veg-LR 15682891219 067910bac6dc8c51fcb6a97ca17a6daa445a8335da3ec93d8948dea60aff166d
+          FGOALS-f3-L 15682811539 99ee12530a9eb80c5e41aecc6f59d84046456401b1834f9d1af0f24b24134774
+          FGOALS-g3 15683400181 d35b792058a84400c16dacd00a795262bb03e4f18383e9b2331a635d43277f54
+          GFDL-CM4 15682204727 257cefda23be026b3d8233e7780b363c404dd46ceaed21a5afef12aaadc91ea5
+          GFDL-ESM4 15683062295 80119258919f93a4ddd554ff3a293ed49b943fbf0e573d7e80cbe1e3a3107576
+          HadGEM3-GC31-LL 15682002896 0f129dfaed24cfd59ebfc1717c071beff380aa4ba1c00f23eaf5d91a94d86b15
+          IPSL-CM6A-LR 15681942953 cab2b34052d732aa2c8ac68c9bdd5dc9e79ff4f4342e2d1725dcac1feb228542
+          MIROC-ES2L 15682237494 a965c866693afd781f1e2306c0a7448c966ece4e8e233647369bba4681b43549
+          MIROC6 15681908316 6899e570ace320ee7a426650c0e302d069b079456d7b6159570ca93e91ca23a4
+          MPI-ESM1-2-LR 15683500148 e9253468f445fcc251648a80e87b8377a54a889f2852230246b26b4fd252f925
+          MRI-ESM2-0 15683785104 9ed5413b2bd6784a3eea3a60df0c715ddccf432caf4eed45ef0c71201072cb75
+          NorESM2-LM 15681848619 da9c626b3ccbaa4ae57a53364a7131c677503042ca36e74d80df44077442e7ca
+          NorESM2-MM 15683275701 bd712f9e002d5d4e574fa18fb56c6ea2dd03c0b59dfbe47aba939368f7717ab8
+          UKESM1-0-LL 15683445331 ab5ac22b70057a3152055180ce5c3ece0ecd32a3a9ab450c0408f0d491c3700c
+          EOF
+          diff <(jq -r '.sets.expanded[]' roster/roster.json | sort) <(ls models | sort)
+          test "$(ls models | wc -l)" = 27
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15683382670/zip" > previous.zip
+          echo 'eb22da2d78e647643da4df4c21a451ccfe5061a4a347587f98e36aca9731c44a  previous.zip' | sha256sum -c -
+          unzip -q previous.zip -d previous
+          (cd previous; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15688432315/zip" > paired.zip
+          echo '8d91d8a2ea5166d13c62bf2161342309f7284b9f993f91dfa6846b92ac115b3b  paired.zip' | sha256sum -c -
+          unzip -q paired.zip -d paired
+          (cd paired; sha256sum -c SHA256SUMS)
+      - name: Decompose all seven axis subsets and replay full endpoint
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/ecological_connection/cmip6_djf_axis_constraints.py" inputs roster models previous/mapping-100 paired result "$SHARD"
+          python -m pip freeze > result/software.txt
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/SHA256SUMS; cp /tmp/SHA256SUMS .)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: djf-axis-constraints-${{ matrix.shard }}
+          path: result/
+          retention-days: 30
