@@ -1,0 +1,21 @@
+# Ardley external contrast — decision, 2026-12-04
+Frozen published-summary analysis 0efca42dbaa67365e9f0dd9b72775a580f81a281, workflow 4345b52dfabe634a8313c44c3683546fe861cd7a, run [47195723729](https://github.com/zuizui0223/mina/actions/runs/47195723729). OSI job 144573146355 succeeded, NSIDC job 144573145559 failed at NOAA ERDDAP retrieval (HTTP 403) before environmental or response computation. No result claimed for NSIDC, no access workaround. OSI fixed observation-supported two-axis grid: 49 local / 416 wide cells, coverage 100% for reference and all five target years. Source: Machado-Gaye et al. (2025) Antarctic Science, DOI 10.1017/S0954102025100291 Table II, annual means rechecked against publisher; adults rearing chicks, 839 complete trips across 189 deployments, five breeding seasons 2019/20–2023/24. Published summaries are not raw GPS. December ocean fields proxy unknown precise sampling dates; response log1p annual mean maximum radial trip distance differs from Petrel median log1p deployment Q90. Both species share five annual environmental values. No independent individual-level or prospective prediction claim.
+
+| endpoint | species | slope | Spearman rho | LOYO slope range |
+|---|---|---:|---:|---|
+| signed temperature | ADPE | -0.8663 | -0.700 | -1.0436 to -0.1774 |
+| signed temperature | GEPE | -0.4087 | -0.700 | -0.4720 to -0.1786 |
+| local SIC-temperature mismatch | ADPE | -0.2504 | -0.200 | -0.9564 to +0.3406 |
+| local SIC-temperature mismatch | GEPE | -0.1873 | -0.200 | -0.3014 to +0.0305 |
+| restricted radius shift | ADPE | -0.004485 | -0.0513 | -0.01377 to +0.03732 |
+| restricted radius shift | GEPE | -0.002806 | -0.1539 | -0.004297 to +0.010829 |
+| signed SIC | ADPE | -0.8061 | -0.200 | -1.5407 to +0.2183 |
+| signed SIC | GEPE | -0.1523 | -0.200 | -0.3081 to -0.0714 |
+
+Secondary response (total trip path length): signed T slopes -0.9314 ADPE / -0.3585 GEPE, LOYO all negative; duration slopes -0.5689 / -0.06494, LOYO all negative only ADPE. No robust positive mismatch or restricted shift for maximum distance or total path. All endpoints/effects in workflow artifact; no statistical significance or mechanistic claim.
+
+## Post-outcome explanatory diagnostic, not a new hypothesis test
+Same five season-start years 2019–2023, same OSI sea ice and EN4 upper-layer potential temperature, same local mismatch definition. Petrel CR panel from run 47193945561, Ardley from the present run. Signed local T change vs unsigned local climate mismatch (Pearson r): Petrel -0.636825; Ardley +0.833488. Absolute T change vs mismatch: Petrel +0.687176; Ardley +0.845276. Signed T vs Petrel CR log1p annual deployment Q90 r=-0.784982. These descriptive five-year correlations suggest one possible explanation of cross-site mismatch failure: a nondirectional climate distance can increase on either side of a reference and cannot encode the sign of a directional response to temperature. They do not establish causal mediation, physiological temperature effects, or a universal rule. At both sites EN4 is observation-supported objective analysis, not direct cell measurements or skin SST. Other drivers, prey availability, sea ice, season timing, device differences and population state remain competing explanations. Do not use these results to infer that warming increases or reduces fitness or guarantees a shorter foraging trip.
+
+## Decision
+Signed-temperature/foraging-distance association is directionally consistent in the available regional summaries; positive unsigned climate-distance association is not. No independent raw-GPS replication, no evidence that birds track historical climate analogues, no validated climate-novelty-to-fitness bridge. Close this bounded contrast; do not seek a more favorable threshold or season after the outcome. Existing GCB v0.4 remains an exposure analysis; retain failed bridge results and describe Petrel and Ardley only as exploratory historical checks if included. A different regional raw GPS source is needed for any stronger claim. Palmer USAP-DC 602035 remains the documented CC BY candidate, but requires ordinary provider-mediated file acquisition; no bytes obtained. No correspondence sent, no original manuscript edits.
