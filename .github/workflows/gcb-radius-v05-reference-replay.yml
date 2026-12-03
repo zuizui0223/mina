@@ -1,0 +1,60 @@
+name: GCB radius v0.5 reference and aggregate replay audit
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-v05-reference-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01/
+          python "$D/audit_radius_references.py" result
+          (cd result; sha256sum *.md *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radius-reference-registry-audit
+          path: result/
+          retention-days: 30
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01/
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir -p "$name"
+            unzip -q tmp.zip -d "$name"
+            (cd "$name"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          full 15697027445 ea75a743b3cc32409033911fc8ad2944a9415f2d30974d43e6087c14ca75ba42
+          strict 15733976925 0ecd4e72fa926806c041812677c44bb43b6d08dff8caa2535343a16632c768f9
+          readback 15732269023 48a353d3c52e82ad490063c29e53a895824bdaa2dd48bf126fd14a5a86bf4ba1
+          EOF
+          python "$D/replay_radius_headlines.py" full strict readback result
+          cp "$D/replay_radius_headlines.py" "$D/GCB_REVIEW_REPLAY_README_v05.md" result/
+          (cd result; sha256sum *.json *.py *.md > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radius-aggregate-replay-audit
+          path: result/
+          retention-days: 30
