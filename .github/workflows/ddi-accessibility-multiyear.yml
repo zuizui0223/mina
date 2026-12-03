@@ -1,0 +1,37 @@
+name: Multi-year marine climate reference
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-accessibility-multiyear.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/gps_accessibility_multiyear.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  multiyear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire exact GPS and RAATD source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46841386935 -R "$GITHUB_REPOSITORY" -n ddi-signy-three-gps-sources -D raw/bas
+          gh run download 46841186741 -R "$GITHUB_REPOSITORY" -n ddi-filtered-tracking-focal -D raw/raatd
+      - name: Install analysis dependencies
+        run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1 'xarray>=2025.6,<2027' 'icechunk>=1.1,<3' 'zarr>=3.1,<4'
+      - name: Execute forward multiple-year reference test
+        run: |
+          python -m pip freeze > software.txt
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/gps_accessibility_multiyear.py raw out
+          cp software.txt out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ddi-multiyear-climate-reference
+          path: out/
+          retention-days: 14
