@@ -1,0 +1,21 @@
+# Three-model DJF offshore climate accessibility — executed 2026-12-03
+Separate exploratory branch, original manuscript/submission unchanged. Initial BCC source 15681976876. OSI mask retrieval failed in original ACCESS/CESM jobs, before climate extraction; fixed geometry-only reuse (364341998b5381cf2a1db607be06cfc009050ef2, workflow 46dfec783dd5dc63b54e07deb0aa8e32c2eda845). Both repaired jobs succeeded, run 47028120895: ACCESS artifact 15681892420 SHA256 454ecd0e01ea88593e1a80890df4ab1a1b443b9671b43097d5b016200966b899; CESM2 artifact 15682931509 SHA256 6bd23f727a8611ad550552b743e48631d026d26bae81d6098d4867bc9f3d0bea. Each has 8256 exact same OSI sample centers; ACCESS complete 8245 (2604 distinct native), CESM2 8249 (1927), BCC 8233 (1322). Individual model supports differ. Common-center code 797711ab135d68ebacaaba26186e4c06103c5d4c, mapping sensitivity 522ad05c9d91685de929a51acb27416b2b0ce9a8, workflow daba2016bab85d6b86d060374427f787b51db969, run 47028491418/job 143987241279 successful; artifact 15682756405 SHA256 4fc72b40a63e96075838b4c8a6ef76bbb6791e9c6ef9bfc73bc5d4f8be52a43c. Recomputed all categories on identical valid marine sample centers for all three models; equal models and institutions identical for this subset.
+## Primary 100km native mapping cutoff, 8225 common centers, 1352 coastal/108 recorded tiles
+Percent means of reference center/month environment vectors per tile, NOT fractions of tiles or birds. Reference model-specific 1995–2014 DJF calendar-month climatology within100km; search2–300km. Fixed climate thresholds 10 SIC pp, .25C SST, .1 SSS. 
+| Scenario/period | All local | All 100–150 | All 150–300 | All none300 | Recorded local | Recorded 100–150 | Recorded 150–300 | Recorded none300 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historical split |60.63|9.99|8.87|20.52|69.63|9.75|6.35|14.27|
+| SSP245 mid |16.72|7.37|21.02|54.89|16.53|8.67|33.26|41.55|
+| SSP585 mid |10.33|5.71|15.82|68.14|13.93|7.15|26.40|52.52|
+| SSP245 late |4.57|3.08|10.62|81.73|3.05|2.66|18.83|75.46|
+| SSP585 late |0.92|0.92|4.99|93.17|0.59|0.37|7.71|91.34|
+Historical split compares two 10-year climatologies (1995–2004 vs 2005–2014), unlike 20-year future comparisons; descriptive internal-variability benchmark, not formal control. At both future periods, high vs moderate none300 positive in 3/3 models for all and recorded tiles. Late difference +11.44pp all, +15.88pp recorded. Model range late high none300 82.86–100% all,76.31–100% recorded. Do not claim 93% novel habitat; reverse reference-to-target endpoint with finite domain and diagnostic scales.
+## Native mapping distance sensitivity (standard climate threshold)
+| Cutoff | Common centers | Coastal/recorded tiles | Late none300 moderate/high all | Late none300 moderate/high recorded | Late none300 high > moderate models |
+|---|---:|---:|---:|---:|---:|
+|100km|8225|1352/108|81.73/93.17|75.46/91.34|3/3 both|
+|75km|8177|1142/77|80.75/92.93|72.97/90.87|3/3 both|
+|50km|6922|375/44|75.66/90.28|71.19/88.53|3/3 both|
+Selected spatial subsets differ; do not treat these as same-population changes. At mid-century on stricter recorded subsets, none300 contrast positive only 2/3; full-frame late direction robust to these mapping choices in the three-model pilot. Large model spread and tolerance dependence remain. Coastal points are geometric anchors; native-cell mapping may displace climate from the sample centre, not a true swimming route. No observational calibration. 
+## Expansion
+Remaining 24 of exactly frozen 27 models, no outcome-based selection, workflow 6614f5217b047296ead22a40d7bb753a18a8d21f, run 47028597215; roster job successful and 24-model matrix launched, completion/results not yet verified. Require all artifact receipts, common-center support and model/institution-weighted reanalysis before any 27-model conclusion. Compare to earlier August–November coastal novelty as complementary directions (future climate outside historical envelope vs earlier local climate no longer reachable within fixed radius); not equivalent thresholds, seasons, denominators, or biological prediction. GPS results motivate finite search distances, not biologically validated tolerance. Preserve prior negative transfer and multi-year tests.
