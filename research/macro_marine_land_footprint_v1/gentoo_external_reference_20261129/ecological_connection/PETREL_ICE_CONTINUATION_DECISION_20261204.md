@@ -1,0 +1,10 @@
+# Petrel December sea-ice acquisition repair — 2026-12-04
+Original response run 47139066510/job 144369240564: synthetic checks and exact 321-track roster passed; failed before environmental fit, three CDR URLs (202112, 202212, 202312) returned HTTP 404. Receipt readback run 47142548712; nominal ICDR THREDDS discovery failed (also repeated in 47142716346). No biological response outcome from any of these runs.
+Distribution diagnosis [47142906549](https://github.com/zuizui0223/mina/actions/runs/47142906549), job 144382976502: official anonymous FTP osisaf.met.no, /reprocessed/ice/conc-cont-reproc/v3p0/monthly/YYYY/ice_conc_sh_ease2-250_icdr-v3p0_YYYY12.nc; actual retrieved nominal OSI-430-a files, not fast-track.
+| Month | bytes | SHA256 |
+|---|---:|---|
+| 202112 | 921774 | 3c25d0312d7b3c87385e9392b881d1992393be414d3a9fda58cdbb0a6fc1c9b5 |
+| 202212 | 921609 | e355714f44ae69cd687da32aa3ac2dd2ec2587067211503543f76bebc8f3f0ac |
+| 202312 | 922481 | 5a5a2c7bc92e3d58803d5cd62b90a1f506a94794ea57d0b98e42edf2581b7e7e |
+Last CDR OSI-450-a1 v3.1 202012 SHA256 7844570ad9b516c193e978bc6bfa6a20095f94ca7f30dd31113433f60871138e. All four grids fingerprint 90d35b4f6e8be0d302cdfdb5b26b0d63ab50b70511d18d1feea2e2f36dd686f3; grid shape 432x432, SIC percent scale 0.01, fill -32767, status flag fill -32768 and identical masks/meanings, time units/calendar identical. This is schema compatibility, not calibration equivalence. ICDR v3.0 vs CDR v3.1 remains a product transition; year and product are confounded. Do not claim biological validity from grid checks. A wholly separate uniform-product NSIDC sensitivity is a possible follow-up, not splice NSIDC into three years or choose products by biological effect. Preserve all years, predeclared common support and analytical outcomes.
+Acquisition adapter commit 9180844fa68d0c168e5eaae48f8d57e54dd06e40; replay [47143314419](https://github.com/zuizui0223/mina/actions/runs/47143314419). Frozen response code 04c7ac37012d1516441fcbe8671a1621e3fbbba1 unchanged. At this decision point replay not completed; no claim of ecological result, no manuscript change.
