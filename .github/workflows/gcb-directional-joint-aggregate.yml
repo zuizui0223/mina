@@ -1,0 +1,71 @@
+name: GCB joint climate geographic aggregate
+on:
+  push:
+    branches: [analysis/directional-climate-exposure-20261204]
+    paths: ['.github/workflows/gcb-directional-joint-aggregate.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/directional_joint_aggregate.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Require exact successful joint source run and verify artifact bytes
+        run: |
+          set -euo pipefail
+          RUN=47205694171
+          rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+          test "$(jq -r .head_sha <<<"$rec")" = 93627b309b62a6f2446595fac4d8946e2e8e6a9a
+          test "$(jq -r .head_branch <<<"$rec")" = analysis/directional-climate-exposure-20261204
+          if [ "$(jq -r .status <<<"$rec")" != completed ]; then
+            timeout 1200 gh run watch "$RUN" -R "$GITHUB_REPOSITORY" --exit-status --interval 20
+          fi
+          rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+          test "$(jq -r .status <<<"$rec")" = completed
+          test "$(jq -r .conclusion <<<"$rec")" = success
+          mkdir -p shards prior result
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" > result/source_artifacts.json
+          for shard in 0 1 2; do
+            row=$(jq -c --arg name "gcb-directional-joint-$shard" '[.artifacts[] | select(.name==$name and .expired==false)] | if length==1 then .[0] else error("source artifact mismatch") end' result/source_artifacts.json)
+            id=$(jq -r .id <<<"$row")
+            digest=$(jq -r .digest <<<"$row")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            if [ "$shard" = 1 ]; then
+              test "$id" = 15775705534
+              test "$digest" = sha256:afb24744c854a376ea2c1233d41f20a11c48a59750841f122240f733b1b048dd
+            elif [ "$shard" = 2 ]; then
+              test "$id" = 15776031073
+              test "$digest" = sha256:2917d1883ef8ac7fd8ea0cdc19354279f026a3c09872f8a4702e128798be8ab0
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > shard.zip
+            echo "${digest#sha256:}  shard.zip" | sha256sum -c -
+            mkdir "shards/$shard"
+            unzip -q shard.zip -d "shards/$shard"
+            (cd "shards/$shard"; sha256sum -c SHA256SUMS)
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15772754798/zip" > prior.zip
+          echo '25f606f125646bfc7d1eb096830b89bd4ce5d6a8c6ca2d7f6e5b239bd8b722c6  prior.zip' | sha256sum -c -
+          unzip -q prior.zip -d prior
+          (cd prior; sha256sum -c SHA256SUMS)
+      - name: Aggregate joint physical patterns and strict geographic recovery
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/ecological_connection/directional_joint_aggregate.py" shards prior result
+          python -m pip freeze > result/software.txt
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gcb-directional-joint-aggregate
+          path: result/
+          retention-days: 30
