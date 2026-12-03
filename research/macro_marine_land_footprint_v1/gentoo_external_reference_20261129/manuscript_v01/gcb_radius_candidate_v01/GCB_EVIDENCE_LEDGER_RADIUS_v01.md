@@ -12,3 +12,5 @@ All numbers in the candidate derive from completed workflows, not unverified 100
 | Pending | run 47050885312 jobs 144062223696 and 144062223246 | full coast mapping100/75 not accepted yet |
 
 Source code and contracts: ecological_connection/FROZEN_GCB_RADIUS_BUDGET_20261203.md; cmip6_radius_budget.py; radius_budget_paired_query.py; radius_budget_recorded_evidence.py; GCB_RADIUS_PAIRED_QUERY_RESULT_20261203.md. Reproduce from hash-pinned artifacts, not copied prose.
+
+| Geographic consistency of the two primary contrasts | run 47059582677 job 144091411891; artifact 15695567877 | 108 tiles, 13 blocks; 27 models for availability, 11–25 defined conditional distance estimates per block; block-specific ratios |
