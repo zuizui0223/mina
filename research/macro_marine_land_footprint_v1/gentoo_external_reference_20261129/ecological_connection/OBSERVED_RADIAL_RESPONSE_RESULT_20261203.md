@@ -1,0 +1,14 @@
+# Observed radial response — completed 2026-12-03
+Frozen code 3883eb407b0499b42d9765cb1c571b19242fa635; workflow 183f16463de061d89043de12b38c7ca0dca9b4de. Run [47129648888](https://github.com/zuizui0223/mina/actions/runs/47129648888), job 144335526641: completed success, pinned GPS and RAATD acquisition, selftest and real-data pilot, aggregate upload all passed. Read exact OBSERVED_RADIAL_RESPONSE JSON from job log. No raw individual rows copied.
+| source/species/site/stage | month | breeding season start (earlier→later) | n deployments earlier/later | fraction local climate absent at standard scale | median deployment radial Q90 change km | fixed 12-point change km |
+|---|---:|---|---|---:|---:|---:|
+| BAS CHPE Signy guard | Jan | 2013→2015 | 6/7 | 1 | +40.730 | +37.314 |
+| BAS CHPE Signy incubation | Jan | 2013→2015 | 7/9 | 1 | -3.054 | +2.522 |
+| BAS CHPE Signy incubation | Dec | 2013→2015 | 8/5 | 1 | +2.643 | +2.176 |
+| RAATD SSM ADPE Pointe Geologie unknown | Jan | 2010→2011 | 15/16 | 1 | +27.111 | +26.734 |
+| RAATD SSM ADPE Pointe Geologie unknown | Jan | 2011→2012 | 16/10 | .2 | -32.152 | -30.641 |
+| RAATD SSM ADPE Pointe Geologie unknown | Dec | 2010→2011 | 19/14 | 1 | +23.727 | +24.527 |
+| RAATD SSM ADPE Pointe Geologie unknown | Dec | 2011→2012 | 14/35 | 1 | -59.577 | -65.552 |
+
+All seven preeligible consecutive pairs executed, common climate grid support fraction 1 in each; 48 local/451 domain cells at Signy and 25/220 at Pointe Geologie. 4/7 primary positive (2/3 known-stage; 2/4 unknown), 5/7 fixed-effort (3/3; 2/4). Six of seven primary exposures equal exactly 1, including two distinct stage responses to the SAME Signy January physical exposure (not independent). Only six unique site/month/year contrasts, two locations, adjacent pairs share seasons. RAATD SSM positions are not raw GPS or verified breeding stages. Median sampled radial Q90 is not maximum trip distance, feeding success or route length. Large effort differences; fixed-12 sensitivity addresses point count only, not tag duration/trip composition. At Signy Jan guard vs incubation change difference +43.785 km (fixed12 +34.793 km) is an exploratory single site/date contrast, not stage-by-climate inference. Absolute direction inconsistent; no dose-response, no statistical or causal evidence of tracking historical climates.
+Decision: no additional threshold search on these same seven comparisons. Keep all results, do not upgrade original GCB manuscript. Need longer series and geographically independent sites. Continuous climate-space distance independent of animal response is a candidate diagnostic for NEW data, not a replacement selected to rescue this pilot. Separate radial distance and trip duration endpoints. Compare against signed physical change (SIC/T/S) and local observation quality. New source DOI/catalogue and schema check must precede outcomes.
