@@ -1,0 +1,62 @@
+name: DJF internal author review package
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-author-review-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and assemble internal author review bundle
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection
+          R="$D/author_review_candidate"
+          mkdir -p review/figures review/evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15695273544/zip" > figures.zip
+          echo '49fabdfad656100828a8419a9f5cdde19576d76ffdf7d4b93a165e57f8c9cba2  figures.zip' | sha256sum -c -
+          unzip -q figures.zip -d review/figures
+          (cd review/figures; sha256sum -c SHA256SUMS)
+          cp "$R/MAIN_TEXT_REVIEW_v02_20261203.md" review/Manuscript_review.md
+          cp "$R/SOURCE_AND_REFERENCE_REGISTER_20261203.md" review/Source_register.md
+          cp "$D/AUTHOR_REVIEW_INTEGRATION_DECISION_20261203.md" review/Scientific_decision.md
+          for f in CMIP6_DJF_OFFSHORE_27_MODEL_COMMON_RESULT_20261203.md CMIP6_DJF_ENSEMBLE_ROBUSTNESS_RESULT_20261203.md CMIP6_DJF_BIDIRECTIONAL_RESULT_20261203.md CMIP6_DJF_AXIS_CONSTRAINT_RESULT_20261203.md CMIP6_DJF_NESTED_DOMAIN_RESULT_20261203.md CMIP6_DJF_RECORDED_GEOGRAPHY_RESULT_20261203.md CMIP6_GPS_EMPIRICAL_RADIUS_RESULT_20261203.md CMIP6_GPS_RING_SPECIFICITY_AUDIT_RESULT_20261203.md HUMBLE_OBSERVED_RETENTION_REPRODUCTION_RESULT_20261203.md GPS_NICHE_TRANSFER_RESULT_20261202.md; do cp "$D/$f" review/evidence/; done
+          cat > review/README.txt <<'EOF'
+          Internal non-commercial author review only; not a release or submission.
+          Manuscript_review.md: English draft; Source_register.md: sources and open issues.
+          Scientific_decision.md and evidence/: scope, limits and original result receipts.
+          figures/: original verified figures and their figure input values.
+          No raw climate grids, GPS tracks or nest histories included.
+          Original v0.18 manuscript and v0.19 data candidate unchanged.
+          Complete citation and source permissions, author approval and deposit verification outstanding.
+          EOF
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import re
+          p=Path('review')
+          s=(p/'Manuscript_review.md').read_text()
+          for h in ('## Abstract','## Introduction','## Methods','## Results','## Discussion','## Figure captions','## Selected verified references','## Source and release note'):
+              assert h in s,h
+          for v in ('1,334','8,148','108','71.4%','88.8%','62.4%','22.3%','+17.44','+19.02','+11.83','+7.19','35.2%','0.225','0.250'):
+              assert v in s,v
+          assert len(list((p/'figures').glob('Figure_*.png')))==5
+          assert len(list((p/'figures').glob('Figure_*.svg')))==5
+          qa=json.loads((p/'figures/figure_QA.json').read_text())
+          assert qa['models']==27 and qa['primary_tiles']==1334 and qa['axis_nested_replay_max_abs_error']<1e-9
+          print("REVIEW_PACKAGE",json.dumps(dict(status="INTERNAL_REVIEW",files=sum(x.is_file() for x in p.rglob('*')),figures=5,models=27,manual_figure_review="passed",release="not authorized")))
+          PY
+          (cd review; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/review_sums; cp /tmp/review_sums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-djf-internal-author-review
+          path: review/
+          retention-days: 30
