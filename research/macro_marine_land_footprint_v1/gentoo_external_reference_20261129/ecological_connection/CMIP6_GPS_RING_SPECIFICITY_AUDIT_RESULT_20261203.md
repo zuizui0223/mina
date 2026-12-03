@@ -1,0 +1,11 @@
+# GPS ring-control specificity audit — executed 2026-12-03
+Post-readback diagnostic, not independent biological validation. Workflow 3a813ffee4d17fb8874efe426b2c140b83f7c544, successful run 47052097704/job144066304579; artifact 15693382728, sha256:20b0c4bd22c06b2ca4b611508130ef0bd4226a74a16e371f3dbdef0056843202. Exact ensemble artifact15693387345 verified. Four support-screen groups, identical monthly support, all27 models/16 institutions, no new tolerance or radius selection. Decompose tracked-minus-ring loss = baseline availability gap minus future availability gap.
+| Group | Late SSP585 R90 baseline gap pp | Future gap pp | Loss gap pp | R90+50 loss gap pp | Tracked-minus-ring emissions contrast R90 pp | Models positive / negative (remaining ties) |
+|---|---:|---:|---:|---:|---:|---:|
+| Signy ADPE guard |6.970|-.795|7.765|1.611|1.688|5/13|
+| Signy CHPE guard |11.316|.931|10.384|1.255|1.097|8/9|
+| Signy CHPE incubation |6.679|.108|6.571|1.094|-.490|5/17|
+| Pointe ADPE unknown |3.039|1.336|1.703|-1.458|.175|18/9|
+Standard thresholds. Positive apparent additional tracked loss at R90 mostly reflects higher starting accessibility, expected because empirical R90 is defined from tracked locations rather than independently from ring samples. At +50km baseline gaps near zero (max .031pp). Historical-Q95 R90 tracked-minus-ring emissions contrasts +1.131/+3.955/+1.291/+1.238pp, positive model counts11/14/10/16; no uniform direction across model/scale/radius. At standard threshold institution leave-out for R90 scenario difference Signy ADPE +.701 to+2.525pp, CHPE guard+.025 to+2.922pp, CHPE incubation -1.230 to+.276pp, Pointe -.117 to+1.183pp. 
+## Decision
+No evidence of a robust, substantial extra emissions effect specific to tracked-use environments versus radial availability controls. The apparent larger decline cannot be called ecological selectivity; largely baseline geometry. Preserve model-relative tracked-location exposure as limited-support sensitivity, not central biological result. No fixed niche transfer, no fitness/abundance forecast, no species/stage sensitivity ranking. Continental 27-model geographic retention and distant-vs-absent decomposition remain physical primary candidate. Manuscript/submission unchanged. Further biological claims require independent response data; avoid repeated diagnostics of same weak GPS panel.
