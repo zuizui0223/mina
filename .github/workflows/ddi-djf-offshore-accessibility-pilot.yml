@@ -1,4 +1,4 @@
-name: DJF offshore climate accessibility pilot
+name: DJF offshore climate accessibility pilot repair
 on:
   push:
     branches: [analysis/ddi-ecological-connection-20261202]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        model: [ACCESS-CM2,BCC-CSM2-MR,CESM2]
+        model: [ACCESS-CM2,CESM2]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -47,13 +47,19 @@ jobs:
             F=$(find /tmp/replication -name "$S.zip" -print -quit)
             test -n "$F"; cp "$F" "inputs/$S.zip"
           done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15681976876/zip" > verified-mask.zip
+          echo '82083b40b2796b34c4810265cf51cf88ce9b458ab3b8f71006d916b7df638df6  verified-mask.zip' | sha256sum -c -
+          unzip -q verified-mask.zip -d verified-mask
+          (cd verified-mask; sha256sum -c SHA256SUMS)
+          cp verified-mask/offshore_fields.npz inputs/frozen_mask.npz
+          cp verified-mask/mask_receipt.json inputs/frozen_mask_receipt.json
       - name: Extract offshore DJF fields and compute model-internal accessibility
         env:
           MODEL: ${{ matrix.model }}
         run: |
           D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
           python -m pip freeze > result/software.txt
-          python "$D/ecological_connection/cmip6_offshore_accessibility.py" inputs catalog/metadata_receipt.json roster result "$MODEL"
+          python "$D/ecological_connection/cmip6_offshore_accessibility_frozen.py" inputs catalog/metadata_receipt.json roster result "$MODEL"
       - name: Hash outputs
         if: always()
         run: |
