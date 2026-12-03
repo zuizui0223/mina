@@ -1,0 +1,25 @@
+name: Petrel sea ice distribution diagnosis
+on:
+  push:
+    branches: [analysis/observed-distance-response-20261203]
+    paths: ['.github/workflows/petrel-osi-distribution-diagnostic.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/petrel_osi_distribution_diagnostic.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnosis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/petrel_osi_distribution_diagnostic.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: petrel-osi-distribution-diagnostic
+          path: out_distribution/
+          retention-days: 14
