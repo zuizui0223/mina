@@ -8,8 +8,11 @@ from cmip6_offshore_accessibility import native,geo_radius,SCALE,MULT
 RADII=(25.,25.825,50.,63.928,99.287,100.,150.,300.,500.,1000.)
 SCENARIOS=(("historical_split","2005-2014","early","late"),("ssp245","2041-2060","past","ssp245_2041-2060"),("ssp585","2041-2060","past","ssp585_2041-2060"),("ssp245","2081-2100","past","ssp245_2081-2100"),("ssp585","2081-2100","past","ssp585_2081-2100"))
 def minrad(q,z,r,f):
-    hits=cKDTree(z/SCALE).query_ball_point(q/SCALE,r=f+1e-10,p=np.inf)
-    return np.array([r[h].min() if len(h) else np.inf for h in hits])
+    u,inv=np.unique(z,axis=0,return_inverse=True)
+    nearest=np.full(len(u),np.inf)
+    np.minimum.at(nearest,inv,r)
+    hits=cKDTree(u/SCALE).query_ball_point(q/SCALE,r=f+1e-10,p=np.inf)
+    return np.array([nearest[h].min() if len(h) else np.inf for h in hits])
 def partition(d0,d1,R,C):
     assert len(d0)==len(d1) and R<=C
     base=d0<=R; local=d1<=R
@@ -77,12 +80,18 @@ def main(root,roster,models,out,cap,cutoff=100.,expected=27,previous=None):
     if previous is not None:
         old=pd.read_csv(previous)
         keys=["tile","model","scenario","period","multiplier"];metrics=["local","extension_100_150","extension_150_300","none300"]
+        j=r.merge(old[keys+metrics],on=keys,validate="one_to_one",suffixes=("","_old"))
+        matched=set(j.tile)
+        assert matched and len(j)==len(matched)*len(data)*len(SCENARIOS)*len(MULT)
         if cap==300:
-            j=r.merge(old[keys+metrics],on=keys,validate="one_to_one",suffixes=("","_old"))
             assert len(j)==len(r)==len(old),(len(j),len(r),len(old))
-            err=max(float(np.max(np.abs(j[v]-j[v+"_old"]))) for v in metrics)
-            assert err<1e-8,err
-            print("LEGACY_REPLAY_MAX_ERROR",err,flush=True)
+        err=max(float(np.max(np.abs(j[v]-j[v+"_old"]))) for v in metrics)
+        assert err<1e-8,err
+        audit=dict(max_abs_error=err,matched_tiles=len(matched),old_tiles=int(old.tile.nunique()),new_tiles=int(r.tile.nunique()),matched_rows=len(j),old_only_tiles=int(old.tile.nunique())-len(matched),new_only_tiles=int(r.tile.nunique())-len(matched))
+        (out/"matched_300_replay.json").write_text(json.dumps(audit,indent=2))
+        print("LEGACY_REPLAY",json.dumps(audit),flush=True)
+        s["legacy_matched"]=s.tile.isin(matched)
+        s.to_csv(out/"support.csv",index=False)
     r.to_csv(out/"distance_summary.csv.gz",index=False,compression="gzip")
     d=pd.DataFrame(rows).merge(s,on="tile",validate="many_to_one");d.to_csv(out/"tile_radius.csv.gz",index=False,compression="gzip")
     metrics=["access","baseline","loss","recoverable","none_cap"]
