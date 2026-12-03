@@ -169,17 +169,19 @@ def main():
     (out/"environment_support.json").write_text(json.dumps(s,indent=2))
     print("REGIONAL_ENV_SUPPORT",json.dumps(s),flush=True)
     o,rc=outcome()
+    result=analyze(e,o)
+    e.to_csv(out/"annual_environment.csv",index=False)
+    rec=dict(status="EXECUTED",anchor=ANCHOR,source=rc,results=result,limits="One region, selected explicitly two-egg clutches, objective analysis not direct observations, sparse annual forward tests. Historical snapshots not comparable to CMIP6 20-year climatologies. No causal/population or circumpolar biological validation.")
+    (out/"summary.json").write_text(json.dumps(rec,indent=2,allow_nan=False))
+    print("REGIONAL_BIO_RESULT",json.dumps(rec,allow_nan=False),flush=True)
+def analyze(e,o):
     result=[]
     for mode in ("objective_analysis","observed_weight_ge0.1"):
         for f in MULT:
-            a=e[(e.mode==mode)&(e.multiplier==f)] if len(e) else pd.DataFrame(columns=["year","loss","sic","thetao","salinity"])
+            a=e.loc[(e["mode"]==mode)&(e["multiplier"]==f)] if len(e) else pd.DataFrame(columns=["year","loss","sic","thetao","salinity"])
             d=a.merge(o,on="year",validate="one_to_one");d=d[d.resolved_n>=10]
             if len(d)<10:result.append(dict(mode=mode,multiplier=f,status="SUPPORT_HOLD",n=len(d),years=d.year.tolist()));continue
             for target in ("outcome","lower","upper"):
                 result.append(dict(mode=mode,multiplier=f,status="REGIONAL_EXPLORATORY",target=target,**stats(d,target)))
-    e.to_csv(out/"annual_environment.csv",index=False)
-    # Only aggregate support and fitted descriptive statistics; no nest data.
-    rec=dict(status="EXECUTED",anchor=ANCHOR,source=rc,results=result,limits="One region, selected explicitly two-egg clutches, objective analysis not direct observations, sparse annual forward tests. Historical snapshots not comparable to CMIP6 20-year climatologies. No causal/population or circumpolar biological validation.")
-    (out/"summary.json").write_text(json.dumps(rec,indent=2,allow_nan=False))
-    print("REGIONAL_BIO_RESULT",json.dumps(rec,allow_nan=False),flush=True)
+    return result
 if __name__=="__main__":main()
