@@ -48,6 +48,8 @@ def main(root,roster,models,legacy,out,cap):
     c=pd.read_csv(roster/"common_support.csv")
     b=b.merge(c[["tile","expanded"]],on="tile",validate="one_to_one").query("expanded").sort_values("tile").reset_index(drop=True)
     assert len(b)==1362 and b.recorded_any.sum()==108
+    assert b.block.notna().all() and b.block.astype(str).str.fullmatch(r"-?\d+:-?\d+").all(), "Expected original spatial block IDs"
+    assert b.block.astype(str).nunique()==b.block.nunique()
     frozen=json.loads((roster/"roster.json").read_text())
     data={};inst={};geo=None;valid=[]
     for p in sorted(models.iterdir()):
@@ -71,7 +73,7 @@ def main(root,roster,models,legacy,out,cap):
         near=dist<=100;ok=common[k]
         n100=int((near&ok).sum());ncap=int(ok.sum())
         keep=n100>=5 and ncap>=20 and n100/max(near.sum(),1)>=.8 and ncap/max(len(k),1)>=.8
-        support.append(dict(tile=int(t.tile),block=int(t.block),recorded=bool(t.recorded_any),eligible=bool(keep),n100=n100,ncap=ncap))
+        support.append(dict(tile=int(t.tile),block=str(t.block),recorded=bool(t.recorded_any),eligible=bool(keep),n100=n100,ncap=ncap))
         if not keep:continue
         q=k[ok&near];cc=k[ok];r=dist[ok]
         for m,a in data.items():
