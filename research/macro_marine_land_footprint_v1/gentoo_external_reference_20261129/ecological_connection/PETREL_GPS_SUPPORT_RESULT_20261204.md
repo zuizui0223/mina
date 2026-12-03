@@ -1,0 +1,8 @@
+# Petrel GPS full support result
+Source DOI 10.48579/PRO/SKYU5N, CC BY 4.0. Frozen parser 09926dd8782fa11c8d3165cd6a262edbfac1a5a4, workflow e15017c407d1f7fc8c2d389a6e5fc4673faee748, [run 47137857587](https://github.com/zuizui0223/mina/actions/runs/47137857587), job 144364809246 completed success. All 307 provider files checksum-verified, 457 candidate expanded members. Remove 20 wrong-folder copies and 6 ambiguous exact-byte copies, leaving 431; 82 endpoint failures, 23 ambiguous/mismatched calendar, 3 unknown format, 2 insufficient fixes, 0 additional canonical duplicates. 321 endpoint-qualified unique tracks. Track identity is not verified independent individual identity.
+| Panel | Dec eligible season-start years | n seasons |
+|---|---|---:|
+| F1 | 2015, 2017, 2019, 2020, 2021, 2023 | 6 |
+| M1 | 2015, 2017, 2018, 2019, 2021, 2022, 2023 | 7 |
+| CR | 2019, 2020, 2021, 2022, 2023 | 5 |
+CR January only four eligible seasons; no prospective eight-season held-year gate passed. All three December panels retained; no stage pooling, no p-value or predictive claim. Frozen response code 04c7ac37012d1516441fcbe8671a1621e3fbbba1 and workflow 69b4bd5da38219de3eb22d1142a3228b1b68e932 require exact roster replay, common observation-supported OSI/EN4 domain for all 9 target years and antecedent 1995–2014 December climatology. Continuous local climate mismatch primary; physical minimum-radius and signed SIC/T/S diagnostics secondary. No retrospective optimization of thresholds on seven prior contrasts. This is temporal support at one geographic site, not independent regional replication. No manuscript modification.
