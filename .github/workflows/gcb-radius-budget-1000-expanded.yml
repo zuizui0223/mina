@@ -1,0 +1,163 @@
+name: GCB radius 1000km remaining 25-model extraction
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-budget-1000-expanded.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - model: ACCESS-CM2
+            old_id: '15681892420'
+            old_pin: 454ecd0e01ea88593e1a80890df4ab1a1b443b9671b43097d5b016200966b899
+          - model: CanESM5
+            old_id: '15683225308'
+            old_pin: c88d3eac8fdb1376b79b72d0181cc89d3a86391518681a8b146171ae470bf553
+          - model: CanESM5-CanOE
+            old_id: '15682942288'
+            old_pin: df5d597ab646d239030d96a9bfb0c0aeb2e553d29b36d227d184edc20edaabc8
+          - model: CESM2-WACCM
+            old_id: '15683190197'
+            old_pin: fd67dcc3f69a42807c92a0c7df42d314b5ec25c54f72995688d974ee25bcdf84
+          - model: CIESM
+            old_id: '15682478950'
+            old_pin: da75b34b0e2ff4539ab535524c523ff13b1d874fc5a1afd10adc81a7edd9a266
+          - model: CMCC-CM2-SR5
+            old_id: '15681294459'
+            old_pin: 56fc1981ace23da8c33a02593c6b9e339e5c60b8f48c1c26a807479f2d4ec0ec
+          - model: CNRM-CM6-1
+            old_id: '15683096455'
+            old_pin: 56ef851b734d8244a90a987929c8dfeb43d29de266e6fb0228b591e785f05661
+          - model: CNRM-CM6-1-HR
+            old_id: '15682967143'
+            old_pin: 1d4475a5815ce8bb39aeb4d521be090fb1f4cb44a9b03d21bea57cf55f2119d8
+          - model: CNRM-ESM2-1
+            old_id: '15681279788'
+            old_pin: eb7c5d5b7304ff7eeb2a02dac5e148e0559246ea4aad2796d6f8ccf1f635eb2a
+          - model: EC-Earth3
+            old_id: '15683026906'
+            old_pin: cd4643a3066763461df485b89464fa31c3663f2ff1af96126af31640dd5761d5
+          - model: EC-Earth3-Veg
+            old_id: '15682957258'
+            old_pin: 41dafa8d323f363aa77dcfdd6fc4f61d5fa214bb9cd4d73fa484aa2566ad7592
+          - model: EC-Earth3-Veg-LR
+            old_id: '15682891219'
+            old_pin: 067910bac6dc8c51fcb6a97ca17a6daa445a8335da3ec93d8948dea60aff166d
+          - model: FGOALS-f3-L
+            old_id: '15682811539'
+            old_pin: 99ee12530a9eb80c5e41aecc6f59d84046456401b1834f9d1af0f24b24134774
+          - model: FGOALS-g3
+            old_id: '15683400181'
+            old_pin: d35b792058a84400c16dacd00a795262bb03e4f18383e9b2331a635d43277f54
+          - model: GFDL-CM4
+            old_id: '15682204727'
+            old_pin: 257cefda23be026b3d8233e7780b363c404dd46ceaed21a5afef12aaadc91ea5
+          - model: GFDL-ESM4
+            old_id: '15683062295'
+            old_pin: 80119258919f93a4ddd554ff3a293ed49b943fbf0e573d7e80cbe1e3a3107576
+          - model: HadGEM3-GC31-LL
+            old_id: '15682002896'
+            old_pin: 0f129dfaed24cfd59ebfc1717c071beff380aa4ba1c00f23eaf5d91a94d86b15
+          - model: IPSL-CM6A-LR
+            old_id: '15681942953'
+            old_pin: cab2b34052d732aa2c8ac68c9bdd5dc9e79ff4f4342e2d1725dcac1feb228542
+          - model: MIROC-ES2L
+            old_id: '15682237494'
+            old_pin: a965c866693afd781f1e2306c0a7448c966ece4e8e233647369bba4681b43549
+          - model: MIROC6
+            old_id: '15681908316'
+            old_pin: 6899e570ace320ee7a426650c0e302d069b079456d7b6159570ca93e91ca23a4
+          - model: MPI-ESM1-2-LR
+            old_id: '15683500148'
+            old_pin: e9253468f445fcc251648a80e87b8377a54a889f2852230246b26b4fd252f925
+          - model: MRI-ESM2-0
+            old_id: '15683785104'
+            old_pin: 9ed5413b2bd6784a3eea3a60df0c715ddccf432caf4eed45ef0c71201072cb75
+          - model: NorESM2-LM
+            old_id: '15681848619'
+            old_pin: da9c626b3ccbaa4ae57a53364a7131c677503042ca36e74d80df44077442e7ca
+          - model: NorESM2-MM
+            old_id: '15683275701'
+            old_pin: bd712f9e002d5d4e574fa18fb56c6ea2dd03c0b59dfbe47aba939368f7717ab8
+          - model: UKESM1-0-LL
+            old_id: '15683445331'
+            old_pin: ab5ac22b70057a3152055180ce5c3ece0ecd32a3a9ab450c0408f0d491c3700c
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install previous native-extraction dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Verify pinned source catalogue and closed coastal roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p inputs result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > catalog.zip
+          echo 'eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47  catalog.zip' | sha256sum -c -
+          unzip -q catalog.zip -d catalog
+          (cd catalog; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15456910411/zip" > roster.zip
+          echo 'f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197  roster.zip' | sha256sum -c -
+          unzip -q roster.zip -d roster
+          (cd roster; sha256sum -c SHA256SUMS)
+          jq -e '.status=="ROSTER_AND_SUPPORT_READY" and .support.expanded.models==27 and .support.expanded.tiles==1362' roster/roster.json
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15681976876/zip" > verified-mask.zip
+          echo '82083b40b2796b34c4810265cf51cf88ce9b458ab3b8f71006d916b7df638df6  verified-mask.zip' | sha256sum -c -
+          unzip -q verified-mask.zip -d verified-mask
+          (cd verified-mask; sha256sum -c SHA256SUMS)
+          cp verified-mask/offshore_fields.npz inputs/frozen_mask.npz
+          cp verified-mask/mask_receipt.json inputs/frozen_mask_receipt.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15691291999/zip" > expanded-mask.zip
+          echo '6d73e54b36089bde27ae795bfe5eee9c7a156911ca753591e68eed807b791f7c  expanded-mask.zip' | sha256sum -c -
+          unzip -q expanded-mask.zip -d expanded-mask
+          (cd expanded-mask; sha256sum -c SHA256SUMS)
+          jq -e '.replayed_centers==8256 and .expanded_centers==34135' expanded-mask/radius_replay.json
+          cp expanded-mask/offshore_fields.npz inputs/expanded_mask.npz
+          cp expanded-mask/mask_receipt.json inputs/expanded_mask_receipt.json
+          ID="${{ matrix.old_id }}"
+          PIN="${{ matrix.old_pin }}"
+          jq -e --arg m "${{ matrix.model }}" '.sets.expanded | index($m)!=null' roster/roster.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > old.zip
+          echo "$PIN  old.zip" | sha256sum -c -
+          unzip -q old.zip -d old
+          (cd old; sha256sum -c SHA256SUMS)
+          jq -e --arg m "${{ matrix.model }}" '.status=="EXECUTED" and .model==$m' old/receipt.json
+      - name: Extract expanded fields and exactly replay old centers
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python -m pip freeze > result/software.txt
+          python "$D/ecological_connection/cmip6_radius_budget_extract.py" inputs catalog/metadata_receipt.json roster result "$MODEL" old/offshore_fields.npz
+      - name: Hash outputs
+        if: always()
+        run: |
+          mkdir -p result
+          if find result -type f | grep -q .; then (cd result; sha256sum * > SHA256SUMS); fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gcb-radius-budget-1000-expanded-${{ matrix.model }}
+          path: result/
+          retention-days: 30
