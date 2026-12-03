@@ -1,0 +1,25 @@
+name: Long-term penguin tracking source audit
+on:
+  push:
+    branches: [analysis/observed-distance-response-20261203]
+    paths: ['.github/workflows/longterm-tracking-source-audit.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/longterm_tracking_source_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read public source metadata and file manifest only
+        run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/longterm_tracking_source_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: longterm-source-manifest
+          path: out_source/
+          retention-days: 14
