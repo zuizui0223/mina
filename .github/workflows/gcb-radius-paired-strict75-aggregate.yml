@@ -1,0 +1,66 @@
+name: GCB conditional distance mapping sensitivity readback
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-paired-strict75-aggregate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - name: Verify all six paired shards
+        run: |
+          set -euo pipefail
+          RUN=47127774467
+          for i in $(seq 1 230); do
+            rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+            test "$(jq -r .head_sha <<<"$rec")" = 39512ba30d7101ea45a3fca27425abe11e008edc
+            status=$(jq -r .status <<<"$rec")
+            [ "$status" = completed ] && break
+            sleep 10
+          done
+          test "$status" = completed
+          test "$(jq -r .conclusion <<<"$rec")" = success
+          mkdir -p primary strict result
+          while read -r dest id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > shard.zip
+            echo "$pin  shard.zip" | sha256sum -c -
+            unzip -q shard.zip -d "$dest"
+            (cd "$dest"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          primary/0 15697457508 b5973a30948250b31b45023f4517404e56a345c34406df49eab12c45f52ed6e6
+          primary/1 15697408048 e1311ee990f49892ddcaca8f7d7a216347dccb2859f6c9556f74fdbaab4628d6
+          primary/2 15696722754 2689de7e554e23596fcedd6ceac275aaeb22addb999393681b6092c7f5663d99
+          EOF
+          for S in 0 1 2; do
+            a=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" | jq -c --arg n "gcb-paired-strict75-$S" '.artifacts|map(select(.name==$n and .expired==false))|if length==1 then .[0] else error("shard mismatch") end')
+            id=$(jq -r .id <<<"$a");digest=$(jq -r .digest <<<"$a")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > shard.zip
+            echo "${digest#sha256:}  shard.zip" | sha256sum -c -
+            unzip -q shard.zip -d "strict/$S"
+            (cd "strict/$S"; sha256sum -c SHA256SUMS)
+            echo "STRICT75_ARTIFACT=$S $id $digest"
+          done
+      - name: Aggregate conditional distance on shared coastal support
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection
+          python "$D/radius_budget_strict75_aggregate.py" primary strict result
+          (cd result; sha256sum * > /tmp/strict75_sums; cp /tmp/strict75_sums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-paired-strict75-ensemble
+          path: result/
+          retention-days: 30
