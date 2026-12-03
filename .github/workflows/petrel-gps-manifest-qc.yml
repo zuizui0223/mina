@@ -1,0 +1,25 @@
+name: Petrel GPS original-format and provenance QC
+on:
+  push:
+    branches: [analysis/observed-distance-response-20261203]
+    paths: ['.github/workflows/petrel-gps-manifest-qc.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/petrel_gps_manifest_qc.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit public source metadata and verified sample formats
+        run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/petrel_gps_manifest_qc.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: petrel-gps-manifest-qc
+          path: out_qc/
+          retention-days: 14
