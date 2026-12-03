@@ -1,0 +1,37 @@
+name: Humble observed climate retention and reproduction
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-humble-observed-retention.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/humble_observed_retention_reproduction.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned source reader dependencies
+        run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1 'xarray>=2025.6,<2027' 'icechunk>=1.1,<3' 'zarr>=3.1,<4'
+      - name: Evaluate observed annual environmental support then regional response
+        run: |
+          mkdir -p out
+          python -m pip freeze > out/software.txt
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/humble_observed_retention_reproduction.py out
+      - name: Hash outputs
+        if: always()
+        run: |
+          if [ -d out ]; then (cd out; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/humble_sums; cp /tmp/humble_sums SHA256SUMS); fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ddi-humble-observed-retention
+          path: out/
+          retention-days: 30
