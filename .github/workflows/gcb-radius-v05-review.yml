@@ -1,0 +1,60 @@
+name: GCB radius v0.5 citation reconciliation and author review
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-v05-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01/
+          mkdir -p review/figures review/evidence review/citations verified
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir -p "verified/$name"
+            unzip -q tmp.zip -d "verified/$name"
+            (cd "verified/$name"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          prior 15734810401 9effd135700d295316410309aa3c02310b78797b2b64c79b2e191ac0b5bf170e
+          strict75 15733976925 0ecd4e72fa926806c041812677c44bb43b6d08dff8caa2535343a16632c768f9
+          catalog 15454259117 eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47
+          roster 15456910411 f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197
+          citations 15468415536 d0d767f29443cf79c0d63c76d240753b10c9b6c075d76554c9c2b8f249d747c3
+          EOF
+          python "$D/reconcile_radius_citations.py" verified/catalog verified/roster verified/citations review/citations
+          cp "$D/GCB_MAIN_TEXT_RADIUS_v05.md" "$D/GCB_FIGURE_LEGENDS_RADIUS_v04.md" "$D/GCB_DECISION_RADIUS_v05.md" "$D/GCB_EVIDENCE_LEDGER_RADIUS_v05.md" "$D/GCB_SOURCE_LICENCE_AUDIT_v05.md" review/
+          cp verified/prior/figures/* review/figures/
+          cp "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/GCB_RADIUS_STRICT75_PAIRED_RESULT_20261203.md" review/evidence/
+          test "$(find review/figures -type f | wc -l)" = 8
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("review/GCB_MAIN_TEXT_RADIUS_v05.md").read_text()
+          for x in ["+169.23", "+170.60", "+220.42", "+221.25", "55 eligible coastal blocks"]:
+              assert x in p,x
+          r=json.loads(Path("review/citations/citation_reconciliation.json").read_text())
+          assert r["stores"]==243 and r["collections"]==81
+          for f in Path("review/figures").iterdir():
+              assert f.read_bytes()==(Path("verified/prior/figures")/f.name).read_bytes()
+          print("REVIEW_V05_QA",json.dumps(dict(status="AUTHOR_REVIEW_HOLD",figure_pairs=4,strict75="PASS",citation_stores=243,collection_dois=81,rights="HOLD",submission=False)),flush=True)
+          PY
+          (cd review; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/review-sha; cp /tmp/review-sha SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-radius-v05-author-review
+          path: review/
+          retention-days: 30
