@@ -1,0 +1,58 @@
+name: Penguin settlement paired-year exploratory response
+on:
+  push:
+    branches: [analysis/settlement-phenology-bridge-20261204]
+    paths: ['.github/workflows/settlement-paired-year-response.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/settlement_paired_year_response.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  response:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1 'xarray>=2025.6,<2027' 'icechunk>=1.1,<3' 'zarr>=3.1,<4'
+      - name: Require exact physical replay
+        run: |
+          set -euo pipefail
+          RUN=47251568310
+          rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+          test "$(jq -r .head_sha <<<"$rec")" = 645f563d0757aee542ee259270deed0c8077a852
+          if [ "$(jq -r .status <<<"$rec")" != completed ]; then
+            timeout 1800 gh run watch "$RUN" -R "$GITHUB_REPOSITORY" --exit-status --interval 20
+          fi
+          rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+          test "$(jq -r .conclusion <<<"$rec")" = success
+          row=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" | jq -c '[.artifacts[] | select(.name=="settlement-twoaxis-exposure-replay" and .expired==false)] | if length==1 then .[0] else error("artifact mismatch") end')
+          id=$(jq -r .id <<<"$row")
+          digest=$(jq -r .digest <<<"$row")
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > physical.zip
+          echo "${digest#sha256:}  physical.zip" | sha256sum -c -
+          mkdir physical result
+          unzip -q physical.zip -d physical
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name frame.zip -print -quit)
+          test -n "$F"; cp "$F" frame.zip
+          echo '13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060  frame.zip' | sha256sum -c -
+          printf '%s\n' "$row" > result/physical_artifact_receipt.json
+      - name: Fit frozen exploratory paired-year comparison
+        run: |
+          set -euo pipefail
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/settlement_paired_year_response.py frame.zip physical result
+          python -m pip freeze > result/software.txt
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settlement-paired-year-response
+          path: result/
+          retention-days: 30
