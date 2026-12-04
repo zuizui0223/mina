@@ -1,0 +1,9 @@
+# Directional v0.5 internal review gate — 2026-12-04
+
+Main text 4bb7a1889c0a570f2292c23da0157a37c8b6eecb; legend f96d4c0c311c3a1ffb3e6b5dfe1bc6053c64af66. One manuscript lineage; v0.4 and main branch unchanged. The new focus is geographic recoverability of historical compound marine climates around fixed coastal breeding origins. The four main figures retain the previous verified evidence; supplementary Figure S5 combines cross-budget, cardinality and exact signed-class analyses. The updated abstract states the geographical result without implying biological compensation. No new fitting in this revision.
+
+## Evidence boundary
+The AP–Ross comparison involves 52/14 recorded anchors in 5/3 blocks. The five classes are all those satisfying the predefined descriptive gate, not selected for favorable effects. Triple class fails primary support. Correlated scale/weight summaries and model sign counts are not independent significance tests. Similar signed mismatch does not imply the same baseline or change magnitude. The arithmetic decomposition is noncausal. Search radii are geometric, not actual foraging distances. Cross-budget differences refer to matched fractions, not identical-query replacement. The earlier Ross–DML test remains unestimable. Biological response transfer remains unestablished; do not reopen closed analyses to seek positive outcomes. No new claim of biological refugia, movement, demographic decline or causal oceanographic driver.
+
+## Remaining gates
+Verify package numerical replay, full reference inheritance and figure layout. The new v0.5 package is internal only; data rights/attribution, persistent reviewer access, author metadata, target-journal and submission approval remain unresolved. GCB is an ambitious first option, not an acceptance prediction. Preserve prior manuscript and evidence. No correspondence, public release or submission.
