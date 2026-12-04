@@ -1,0 +1,102 @@
+name: Krumhardt seven-region climate analogue comparison
+on:
+  push:
+    branches: [analysis/krumhardt-regional-contrast-20261204]
+    paths: ['.github/workflows/krumhardt-region-joint.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/krumhardt_region_joint_comparison.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Verify completed exact model artifacts and frozen coast
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p inputs models result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15456910411/zip" > roster.zip
+          echo 'f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197  roster.zip' | sha256sum -c -
+          unzip -q roster.zip -d roster
+          (cd roster; sha256sum -c SHA256SUMS)
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > model.zip
+            echo "$pin  model.zip" | sha256sum -c -
+            mkdir "models/$name"; unzip -q model.zip -d "models/$name"
+            (cd "models/$name"; sha256sum -c SHA256SUMS)
+            jq -e '.status=="EXECUTED" and .model=="'"$name"'"' "models/$name/receipt.json"
+            jq -e '.replayed_centers==8256 and .expanded_centers==34135' "models/$name/radius_replay.json"
+          done <<'EOF'
+          ACCESS-CM2 15692443115 a4c3c222c16fa4ad8f605c1310d645c38c25a6c444c053b0fedec62c8e5a6bfb
+          BCC-CSM2-MR 15691291999 6d73e54b36089bde27ae795bfe5eee9c7a156911ca753591e68eed807b791f7c
+          CanESM5 15692182039 00a32a1208ad72987644f3c83b11b07cc888b59b0817160268996b0191f2c0cd
+          CanESM5-CanOE 15691124737 9299acfd4cfe20e8aa612a1a425bbbee37763986f8714a7b622ab6da8ef17101
+          CESM2 15691409113 68cfaf01d431e4bb8368cc136c6ead4da87b17a98ddfb7a69da02e79dfb74a8b
+          CESM2-WACCM 15692408591 d294cd88e2a18dc1783953440883cb978f0c2c4dd59963c0ab8949f6f655edda
+          CIESM 15692486957 3cee2b0e7417195e08e7e98fd3aab064cce3a34016935e62af9fc1f81ceca712
+          CMCC-CM2-SR5 15692443110 58617d30a0eb64d1ef048b623d00902558dad66061168174808e223aea6a9bd3
+          CNRM-CM6-1 15692505954 b79494b947221a94d771279c8ad10c6d45feeca6933c4e2ed750e809ecda1d80
+          CNRM-CM6-1-HR 15691608101 55e41a53e8ab8e54bc6af6b5db02e13d67832f19271efd2686c692759c42e238
+          CNRM-ESM2-1 15691737784 e9724fc636fdbf993fbe05b134005f089da56628fbe2d256a08199eade9380dc
+          EC-Earth3 15691852788 3a75015e8cf4891099f8d1e3b60ad24fdb8612d80b46228ef3d3b7280b00f510
+          EC-Earth3-Veg 15692846270 63b2d1a9b61269e7d13500d57eba5c21a9967e80db7e3e9d19cf9c2aa5a63e43
+          EC-Earth3-Veg-LR 15692816236 adc6a27c20f51c4f4207f9198563305b87eb887e714e8356c9c155150b2d1497
+          FGOALS-f3-L 15692032536 e66025d99a889f9954a03b40aa13ff55a182c4bd750a0b0183c3abe936f25db7
+          FGOALS-g3 15691847824 8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc
+          GFDL-CM4 15692975469 387ae4426ed83128ba3277f6c944fac39062f50c7e0a26ce60398e1703136650
+          GFDL-ESM4 15692725939 015f9bb002ee9466b73036552620d66f33cb3b401b2a4a442ecc9afbffa6494e
+          HadGEM3-GC31-LL 15691219955 b20413741ad1e4a5775271dd2e548ca88c44e16be1c516888863e9a4673dfe4c
+          IPSL-CM6A-LR 15691937961 98a7eaa000d3f089fd07b15e3afe2d701d641ee87550cabd8d945539881b7a3b
+          MIROC-ES2L 15692077752 231bd0517bab9833a939d4758b297c42227bd9a40c71e25e703ec987b2d5d168
+          MIROC6 15692466513 2dcfd8527cb5f2a79236e91f2ad33529e6afd7f8cda82d8a3927f39347488ef0
+          MPI-ESM1-2-LR 15692742287 0ee32390db58b54b1047092eee3e63f760410ca8068355fbf3eb6b7c05d72b39
+          MRI-ESM2-0 15693365070 dbd733cad1268b802d66c905ded4aa707192b6cc24f5df1177fa8ecc08f6c325
+          NorESM2-LM 15692566458 e26380b3391bd248c8bbbd7d0fd6f1b980ca14fbe8f5f4619789886f184096b2
+          NorESM2-MM 15692647752 5f579343466f433d2d9516cf9220de5e01288690262fac5e96647300ce157e94
+          UKESM1-0-LL 15691893177 942a0876012a4b05327e51b0068f785db86ad37f09067cfd51cb24a591b6d55d
+          EOF
+          diff <(jq -r '.sets.expanded[]' roster/roster.json | sort) <(ls models | sort)
+          test "$(ls models | wc -l)" = 27
+          case "${{ matrix.shard }}" in
+            0) id=15697457508; pin=b5973a30948250b31b45023f4517404e56a345c34406df49eab12c45f52ed6e6;;
+            1) id=15697408048; pin=e1311ee990f49892ddcaca8f7d7a216347dccb2859f6c9556f74fdbaab4628d6;;
+            2) id=15696722754; pin=2689de7e554e23596fcedd6ceac275aaeb22addb999393681b6092c7f5663d99;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > paired.zip
+          echo "$pin  paired.zip" | sha256sum -c -
+          unzip -q paired.zip -d paired
+          (cd paired; sha256sum -c SHA256SUMS)
+      - name: Compare exact regional strict and subset-climate matches
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/ecological_connection/krumhardt_region_joint_comparison.py" inputs roster models paired result ${{ matrix.shard }}
+          python -m pip freeze > result/software.txt
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/SHA256SUMS; cp /tmp/SHA256SUMS .)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: krumhardt-region-joint-${{ matrix.shard }}
+          path: result/
+          retention-days: 30
