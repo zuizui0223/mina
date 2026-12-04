@@ -1,0 +1,47 @@
+name: GCB directional v0.5 internal review
+on:
+  push:
+    branches: [analysis/krumhardt-regional-contrast-20261204]
+    paths:
+      - '.github/workflows/gcb-directional-review-v05.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v05.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 matplotlib==3.10.8
+      - name: Verify and download pinned evidence archives
+        run: |
+          set -euo pipefail
+          mkdir -p inputs
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/$name.zip"
+            echo "$pin  inputs/$name.zip" | sha256sum -c -
+          done <<'EOF'
+          v04 15816342708 f8a2640a42ed086c905ee1174f98fe63e06daa3a827295651037dc095f6ee471
+          shard0 15812918185 e432a5acf57042ff26f912831b1de4208aed5c7f8cc01227381af5f3a212f07e
+          shard1 15813539058 bd65fa9f8e3b66697fa884d606d93b5560cbc9e5668ee2e9ae7add4b53bff96a
+          shard2 15813656932 53d27d080967c667941e85f996c25b877fa267b9c8f914d6745906703ea58709
+          signed 15828288130 13e23b01a27736dd900b073aee996ab6f3f863593e476b4e5440cbbd81488681
+          EOF
+      - name: Build and check integrated source review
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v05.py" "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/" inputs/v04.zip inputs/shard0.zip inputs/shard1.zip inputs/shard2.zip inputs/signed.zip review
+          (cd review; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-directional-v05-internal-author-review
+          path: review/
+          retention-days: 30
