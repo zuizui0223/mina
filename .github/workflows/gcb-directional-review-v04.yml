@@ -1,0 +1,46 @@
+name: GCB directional v0.4 integrated internal review
+on:
+  push:
+    branches: [analysis/krumhardt-regional-contrast-20261204]
+    paths:
+      - '.github/workflows/gcb-directional-review-v04.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v04.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned input archives
+        run: |
+          set -euo pipefail
+          mkdir -p verified
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir "verified/$name"
+            unzip -q tmp.zip -d "verified/$name"
+            (cd "verified/$name"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          v03 15789762377 1dcc5777ee84f84f30bc57dbe1dc419dc9fce9266767e32e3a7cc835f8474120
+          regional 15813123228 3403a3b594c998898f753d11206b588291eed1a93bd157c63fdc509305d8842f
+          EOF
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cairosvg==2.7.1
+      - name: Build and validate review source package
+        run: |
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v04.py" "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01" verified/v03 verified/regional review
+          (cd review; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-directional-v04-internal-author-review
+          path: review/
+          retention-days: 30
