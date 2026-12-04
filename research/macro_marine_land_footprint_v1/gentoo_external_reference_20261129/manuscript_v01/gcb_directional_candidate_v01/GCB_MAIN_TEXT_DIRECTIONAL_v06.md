@@ -171,4 +171,4 @@ Regional comparison source: Krumhardt, K. M., Landrum, L., Şen, B., DuVivier, A
 
 Additional ecological context for the Discussion (publisher records checked 5 December 2026):
 - Ford, R. G., Ainley, D. G., Lescroël, A., Lyver, P. O'B., Toniolo, V., & Ballard, G. (2015). Testing assumptions of central place foraging theory: a study of Adélie penguins Pygoscelis adeliae in the Ross Sea. Journal of Avian Biology, 46, 193–205. https://doi.org/10.1111/jav.00491
-- Watanabe, Y. Y., Ito, M., & Takahashi, A. (2020). Foraging behavior links sea ice to breeding success in Antarctic penguins. Science Advances, 6, eaba4828. https://doi.org/10.1126/sciadv.aba4828
+- Watanabe, Y. Y., Ito, K., Kokubun, N., & Takahashi, A. (2020). Foraging behavior links sea ice to breeding success in Antarctic penguins. Science Advances, 6, eaba4828. https://doi.org/10.1126/sciadv.aba4828
