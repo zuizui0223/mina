@@ -1,0 +1,44 @@
+name: Penguin settlement compound support diagnosis
+on:
+  push:
+    branches: [analysis/settlement-phenology-bridge-20261204]
+    paths: ['.github/workflows/settlement-compound-support-diagnosis.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/settlement_compound_support_diagnosis.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnosis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1 'xarray>=2025.6,<2027' 'icechunk>=1.1,<3' 'zarr>=3.1,<4'
+      - name: Verify exact paired-year source artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p physical previous result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15802952022/zip" > physical.zip
+          echo '652aedbc52397a3b3ee60605b387febb35d0e42079fce6341956dcdc44f89ddb  physical.zip' | sha256sum -c -
+          unzip -q physical.zip -d physical
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15802312202/zip" > previous.zip
+          echo '294ba73584d26349e0fd8465d6250750fcd939eef70830bae01a39f60f2a827f  previous.zip' | sha256sum -c -
+          unzip -q previous.zip -d previous
+          (cd previous; sha256sum -c SHA256SUMS)
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name frame.zip -print -quit)
+          test -n "$F"; cp "$F" frame.zip
+          echo '13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060  frame.zip' | sha256sum -c -
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/settlement_compound_support_diagnosis.py frame.zip physical previous result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settlement-compound-support-diagnosis
+          path: result/
+          retention-days: 30
