@@ -1,0 +1,47 @@
+name: GCB directional v0.3 full author review
+on:
+  push:
+    branches: [analysis/directional-climate-exposure-20261204]
+    paths: ['.github/workflows/gcb-directional-review-v03.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v03.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 pandas==2.2.3
+      - name: Verify frozen review and new result artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p verified review
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir "verified/$name"
+            unzip -q tmp.zip -d "verified/$name"
+            (cd "verified/$name"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          old 15737584797 36325cd853d72b07cba2b8ebb92f31dc4ac0a494a604e7bb1283f08afaccf2db
+          joint 15774941224 0da0b08a450b660f5e0857cef6213c681e57da4b5e25188c9022db1366f18c3f
+          strict 15775979298 b12d269ab31248df5759899cc4122c3a7474ab715f7ec7fdeae3a7ecfd853672
+          figures 15784803993 f851fa42568b340fa700425460291d058a77e6ac22c473384c453fbf2206b2cd
+          EOF
+      - name: Assemble manuscript figures bibliography and internal evidence
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v03.py" "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01" verified/old verified/joint verified/strict verified/figures review
+          (cd review; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/review-sha; cp /tmp/review-sha SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-directional-v03-internal-author-review
+          path: review/
+          retention-days: 30
