@@ -1,0 +1,33 @@
+name: Penguin settlement antecedent physical support
+on:
+  push:
+    branches: [analysis/settlement-phenology-bridge-20261204]
+    paths: ['.github/workflows/settlement-antecedent-physical-support.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/settlement_antecedent_physical_support.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 h5py==3.13.0 pyproj==3.7.1 'xarray>=2025.6,<2027' 'icechunk>=1.1,<3' 'zarr>=3.1,<4'
+      - name: Verify coastal frame
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name frame.zip -print -quit)
+          test -n "$F"; cp "$F" frame.zip
+          echo '13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060  frame.zip' | sha256sum -c -
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/settlement_antecedent_physical_support.py frame.zip result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settlement-antecedent-physical-support
+          path: result/
+          retention-days: 14
