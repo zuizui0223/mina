@@ -1,0 +1,24 @@
+# Stage 4 full-calendar physical support and Ross diagnosis — executed 2026-12-05
+
+Protocol 8b0568835a292aa4ed2f856b4c80b5fa53b137c1, code f377a1fa34ff3ec5cb61608404e0dd2b621c0d44, workflow 1b93254841a274310fd906f813acea171ac6ade3. [Run 47531798402](https://github.com/zuizui0223/mina/actions/runs/47531798402) completed successfully 14:41:19 UTC, job 145710427936. Artifact 15937048411, listed SHA256 99596d948068086c246308a4c9a7f0e5e6069f66b3351bc00c37a79f0f84da8b, expires 2027-01-04. Readback from actual execution log and artifact listing; new archive bytes not independently downloaded here. Workflow verified prior stage-3 ZIP digest, CRC and manifest, identical seven proxy coordinates, prior four OSI file hashes and native grid fingerprint, and exact replay of all 14 prior radius/support counts and pass decisions.
+
+## Physical support over the complete December calendar
+All 24 December fields 1995–2018 were acquired from OSI-450-a1 release 3.1 and the pinned GLORYS12V1 202311 Zarr store, surface elevation -0.49402499198913574 m. The fixed September 2011 GLORYS wet mask retained 1,101,879 cells south of -50°. Each of the 24 months retained 17,180 valid jointly mapped centres over the proxy-domain union. The full-period common-centre and denominator counts equal the prior four-month results at all seven proxies and both radii. Counts are geometric support, not observations of penguins, annual reproductive coverage or direct in situ salinity.
+
+| Proxy | 100-km common / union OSI centres | Coverage % | 1000-km common / union OSI centres | Coverage % | Both radii pass |
+|---|---:|---:|---:|---:|---|
+| BEE Mawson | 21/21 | 100 | 2721/2721 | 100 | yes |
+| SHI Casey | 25/25 | 100 | 2663/2672 | 99.66 | yes |
+| PIS Pointe Géologie | 25/25 | 100 | 2937/2939 | 99.93 | yes |
+| CRO Ross Island | 14/23 | 60.87 | 1586/1721 | 92.16 | no |
+| HUM Palmer | 37/37 | 100 | 4381/4381 | 100 | yes |
+| SIO Signy | 48/48 | 100 | 4942/4942 | 100 | yes |
+| ADB Admiralty Bay | 50/50 | 100 | 4639/4639 | 100 | yes |
+
+Distinct GLORYS native cell counts equal the common OSI-centre counts for each region/radius in these results. All excluded centres in the full-calendar partition were due to the original 25-km mapping distance rule, not missing or out-of-range values in the sampled monthly variables. Casey loses 9 wide centres, Pointe Géologie 2, Crozier 9 local and 135 wide. No time-dependent missingness was detected among selected mappings under the tested validity filters; this does not mean values are observationally accurate.
+
+## Crozier local diagnostic
+All nine failed local centres were the identical OSI indices in four-month and 24-month calendars: 116437, 116869, 117298, 117299, 117300, 117301, 117727, 117728, 117729. Each had zero wet-mask GLORYS cells within 25 km after enumerating all candidate wet cells in the conservative 30-km spherical search and computing exact WGS84 distances. Selected nearest-candidate mapping distances ranged 25.7592–78.9665 km. The centre at radius 13.9949 km from the proxy had selected mapping distance 46.0911 km. No failed ice, salinity or temperature year flags for those selected mappings. Thus the failure is static spatial correspondence to the specified September-2011 wet-cell mask under the fixed mapping rule; not a temporal gap, insufficient satellite years, or failure of SST/SSS range checks. Do not attribute the discrepancy to a particular ice shelf, land mask, or oceanographic process without separate source-mask documentation. Selected mapping distance is not necessarily a globally optimized nearest distance beyond the threshold; the within-25 absence was independently checked.
+
+## Decision
+Full 24-December representative physical-support gate passes six proxies, corresponding to five nominal 600-km proxy groups (ADB/HUM, BEE, PIS, SHI, SIO). These are upper-bound geographic candidates, not verified eligible independent regions. The broad-sector, exact 250-km block, stable monitored footprint, comparable annual response, lawful-access and minimum six consecutive-year contrasts gates remain unresolved. CRO fails the prescribed coverage criterion; do not relax it, interpolate missing cells, or choose another colony solely to obtain a pass. Evaluate actual documented Ross study footprints if compatible raw records are obtained, keeping all prespecified rules. Preserve the separate observed-salinity support hold. No actual climate predictor values were exported; full-calendar support is not model input extraction. Verified eligible matched regions = 0. No reproductive outcomes opened, no ecological fitting, no manuscript modification or external correspondence. Next dependency is acquisition/authorization for comparable original annual A6B/A6C data and exact study footprints, not more proxy-calendar checks. The existing CCAMLR inquiry draft remains unsent. 
