@@ -1,0 +1,35 @@
+name: Adélie stage 4 full-calendar physical support
+on:
+  push:
+    branches: [analysis/adelie-reproduction-multiregion-20261205]
+    paths:
+      - '.github/workflows/adelie-multiregion-full-calendar.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/physical_full_calendar_support.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<2.1' 'pandas>=2.1,<3' 'xarray>=2024.5,<2025' 'zarr>=2.17,<3' 'numcodecs<0.16' 'fsspec>=2024.1,<2025' 'dask[array]>=2024.3,<2025' 'aiohttp>=3.9' scipy pyproj==3.7.1 h5py requests
+      - name: Replay four-month support and verify all 24 Decembers
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15926905799/zip" > stage3.zip
+          echo "a973ecdf4aec3e0a68ef0867b26921ab88e3cb57bc3e664c376c96c5cfa53f5f  stage3.zip" | sha256sum -c -
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/physical_full_calendar_support.py" stage3.zip audit
+          (cd audit; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/SHA256SUMS; cp /tmp/SHA256SUMS .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adelie-full-calendar-physical-support
+          path: audit/
+          retention-days: 30
