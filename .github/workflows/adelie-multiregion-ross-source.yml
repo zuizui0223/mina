@@ -1,0 +1,30 @@
+name: Adélie stage 5 Ross author-linked data audit
+on:
+  push:
+    branches: [analysis/adelie-reproduction-multiregion-20261205]
+    paths:
+      - '.github/workflows/adelie-multiregion-ross-source.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_ross_author_source.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 pandas==2.2.3
+      - name: Retrieve named public source files and report structural support only
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_ross_author_source.py" audit
+          (cd audit; sha256sum ross_source_support.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adelie-ross-author-source-support
+          path: audit/
+          retention-days: 30
