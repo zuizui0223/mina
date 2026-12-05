@@ -1,0 +1,30 @@
+name: Adélie stage 2 endpoint and APBP source support
+on:
+  push:
+    branches: [analysis/adelie-reproduction-multiregion-20261205]
+    paths:
+      - '.github/workflows/adelie-multiregion-stage2-support.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_stage2_endpoint_support.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.3 pandas==2.2.3 openpyxl==3.1.5
+      - name: Retrieve provider archives and audit stage-specific support
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_stage2_endpoint_support.py" audit
+          (cd audit; sha256sum stage2_support.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adelie-stage2-endpoint-support
+          path: audit/
+          retention-days: 30
