@@ -1,0 +1,38 @@
+name: GCB directional v0.6 internal review
+on:
+  push:
+    branches: [analysis/krumhardt-regional-contrast-20261204]
+    paths:
+      - '.github/workflows/gcb-directional-review-v06.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v06.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - name: Verify frozen v0.5 source review
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15839368407/zip" > v05.zip
+          echo "6be004ea26f81f87cd0c39bbfc0e1ecb783a619d2669539e28b0ddb8c5d146e4  v05.zip" | sha256sum -c -
+      - name: Build and verify directional v0.6
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/build_directional_review_v06.py" "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_directional_candidate_v01/" v05.zip review
+          (cd review; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-directional-v06-internal-author-review
+          path: review/
+          retention-days: 30
