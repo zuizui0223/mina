@@ -33,11 +33,13 @@ jobs:
           import json, sys
           cases=json.load(open(sys.argv[1]))["cases"]
           selected=[r for r in cases if r["case"] in ("null_case","joint")]
-          # No blind repeated attempts if diagnostics themselves are broken.
+          # Bounded retry after documented localization to rare binary occupancy.
+          # No change to the frozen inference criteria.
           retry=len(selected)==2 and all(
               r["status"]=="FIT_COMPLETE_NUMERICAL_CRITERIA_NOT_MET"
               and r["finite_draws"] is True
-              and not r["diagnostic_errors"] and r["nonfinite_Rhat_count"]==0
+              and r["adapted"] is True and not r["diagnostic_errors"]
+              and all(p.startswith("z_occ[") for p in r["nonfinite_Rhat_nodes"])
               for r in selected)
           with open(sys.argv[2],"a") as f:
               f.write("retry_allowed="+str(retry).lower()+"\n")
@@ -76,7 +78,7 @@ jobs:
           fit="$out/results/emperor-blind-pilot-$case_id"
           mkdir -p "$fit"
           set +e
-          Rscript "$root/run_model.R" --input "$out/input/$case_file.json" --output "$fit" --model full --fit --seed 20261206 --adapt 10000 --burnin 30000 --iterations 100000 --thin 25 2>&1 | tee "$fit/runner.log"
+          Rscript "$root/run_model.R" --input "$out/input/$case_file.json" --output "$fit" --model full --fit --seed 20261206 --adapt 10000 --burnin 30000 --iterations 200000 --thin 20 2>&1 | tee "$fit/runner.log"
           rc=${PIPESTATUS[0]}
           set -e
           if [[ "$rc" != 0 ]]; then exit "$rc"; fi
