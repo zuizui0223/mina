@@ -1,0 +1,276 @@
+{
+  "status": "ENVIRONMENT_ONLY_DIAGNOSTICS_EXECUTED",
+  "primary_radius_km": 100,
+  "all_monthly_colonies": 50,
+  "monthly_rows": 6600,
+  "years": [
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "eligible_colonies": 30,
+  "eligible_regions": 8,
+  "physical_calendar_disagreement_ids": [],
+  "source": {
+    "units": {
+      "so": "1e-3",
+      "thetao": "degrees_C"
+    },
+    "depth_m": 0.49402499198913574,
+    "source_cache_records_verified": 930,
+    "network_requests": 0
+  },
+  "diagnostic_specifications": [
+    {
+      "aggregation": "calendar_year",
+      "transformation": "within_colony",
+      "colonies": 30,
+      "regions": 8,
+      "years": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "rows": 270,
+      "variables": [
+        "thetao_degC",
+        "so_source_1e3",
+        "sic_fraction"
+      ],
+      "sample_sd": {
+        "thetao_degC": 0.146329614350454,
+        "so_source_1e3": 0.20889934168027655,
+        "sic_fraction": 0.05933863658713013
+      },
+      "residual_abs_mean_max": 8.684411214845669e-16,
+      "status": "FULL_RANK",
+      "rank": 3,
+      "standardized_design_condition_number": 2.4085497517209395,
+      "singular_values": [
+        21.583234221917884,
+        16.151248969151382,
+        8.961091298403277
+      ],
+      "correlation_matrix": [
+        [
+          1.0000000000000002,
+          0.04795514989700802,
+          -0.673951681670611
+        ],
+        [
+          0.04795514989700802,
+          0.9999999999999998,
+          -0.24021249718693322
+        ],
+        [
+          -0.673951681670611,
+          -0.24021249718693322,
+          1.0000000000000002
+        ]
+      ],
+      "vif": {
+        "thetao_degC": 1.8796544360868424,
+        "so_source_1e3": 1.088716105220527,
+        "sic_fraction": 1.990168597113377
+      }
+    },
+    {
+      "aggregation": "calendar_year",
+      "transformation": "colony_and_year",
+      "colonies": 30,
+      "regions": 8,
+      "years": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "rows": 270,
+      "variables": [
+        "thetao_degC",
+        "so_source_1e3",
+        "sic_fraction"
+      ],
+      "sample_sd": {
+        "thetao_degC": 0.11865408886675836,
+        "so_source_1e3": 0.17872305450086862,
+        "sic_fraction": 0.05627260515253123
+      },
+      "residual_abs_mean_max": 3.894826847870179e-15,
+      "status": "FULL_RANK",
+      "rank": 3,
+      "standardized_design_condition_number": 2.47852919232781,
+      "singular_values": [
+        23.010095931155327,
+        13.832826629065744,
+        9.283770391884904
+      ],
+      "correlation_matrix": [
+        [
+          0.9999999999999993,
+          0.3659970727466463,
+          -0.6793266539197075
+        ],
+        [
+          0.3659970727466463,
+          0.9999999999999998,
+          -0.3820031550389815
+        ],
+        [
+          -0.6793266539197075,
+          -0.3820031550389815,
+          1.0000000000000004
+        ]
+      ],
+      "vif": {
+        "thetao_degC": 1.9039021507911276,
+        "so_source_1e3": 1.2004591235121427,
+        "sic_fraction": 1.9305913846795022
+      }
+    },
+    {
+      "aggregation": "april_november",
+      "transformation": "within_colony",
+      "colonies": 30,
+      "regions": 8,
+      "years": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "rows": 270,
+      "variables": [
+        "thetao_degC",
+        "so_source_1e3",
+        "sic_fraction"
+      ],
+      "sample_sd": {
+        "thetao_degC": 0.03689678523825033,
+        "so_source_1e3": 0.20664377640729617,
+        "sic_fraction": 0.039042843312883886
+      },
+      "residual_abs_mean_max": 4.2106236193191124e-16,
+      "status": "FULL_RANK",
+      "rank": 3,
+      "standardized_design_condition_number": 1.4007185467005798,
+      "singular_values": [
+        18.07152842273444,
+        17.719149131405896,
+        12.901612865269957
+      ],
+      "correlation_matrix": [
+        [
+          1.0000000000000009,
+          -0.1780992666973035,
+          -0.21404745048127524
+        ],
+        [
+          -0.1780992666973035,
+          1.0000000000000004,
+          -0.1789157039051087
+        ],
+        [
+          -0.21404745048127524,
+          -0.1789157039051087,
+          0.9999999999999996
+        ]
+      ],
+      "vif": {
+        "thetao_degC": 1.1039866706127137,
+        "so_source_1e3": 1.0882415894522193,
+        "sic_fraction": 1.1043191024022039
+      }
+    },
+    {
+      "aggregation": "april_november",
+      "transformation": "colony_and_year",
+      "colonies": 30,
+      "regions": 8,
+      "years": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "rows": 270,
+      "variables": [
+        "thetao_degC",
+        "so_source_1e3",
+        "sic_fraction"
+      ],
+      "sample_sd": {
+        "thetao_degC": 0.03347806704764993,
+        "so_source_1e3": 0.17850969724003354,
+        "sic_fraction": 0.037558520563655357
+      },
+      "residual_abs_mean_max": 1.157921495312756e-15,
+      "status": "FULL_RANK",
+      "rank": 3,
+      "standardized_design_condition_number": 1.400368283633506,
+      "singular_values": [
+        18.064930890582286,
+        17.72695560572263,
+        12.900128560259583
+      ],
+      "correlation_matrix": [
+        [
+          0.9999999999999998,
+          -0.17279681294095917,
+          -0.2114847841424201
+        ],
+        [
+          -0.17279681294095917,
+          1.0000000000000002,
+          -0.1870812384371194
+        ],
+        [
+          -0.2114847841424201,
+          -0.1870812384371194,
+          0.9999999999999993
+        ]
+      ],
+      "vif": {
+        "thetao_degC": 1.1006656880049674,
+        "so_source_1e3": 1.0895718698105388,
+        "sic_fraction": 1.1065290401560166
+      }
+    }
+  ],
+  "biological_outcomes_read": false,
+  "ecological_models_fitted": false,
+  "fast_ice_included": false,
+  "limits": [
+    "No separation from annual fast-ice effects has yet been demonstrated.",
+    "Environmental conditioning measures are descriptive, not tests of biological importance.",
+    "Shared observations and common physical drivers can connect data products.",
+    "The complete environmental panel is not a complete biological observation panel."
+  ]
+}

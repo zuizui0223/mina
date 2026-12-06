@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "annual_rows_reconstructed": 900,
+  "max_abs_annual_difference": 7.499778575947857e-11,
+  "specification_checks": [
+    {
+      "aggregation": "calendar_year",
+      "transformation": "within_colony",
+      "rows": 270,
+      "fixed_effect_design_rank": 30,
+      "max_abs_residual_difference": 6.378150785302239e-11
+    },
+    {
+      "aggregation": "calendar_year",
+      "transformation": "colony_and_year",
+      "rows": 270,
+      "fixed_effect_design_rank": 38,
+      "max_abs_residual_difference": 6.145514652722284e-11
+    },
+    {
+      "aggregation": "april_november",
+      "transformation": "within_colony",
+      "rows": 270,
+      "fixed_effect_design_rank": 30,
+      "max_abs_residual_difference": 5.555411686231082e-11
+    },
+    {
+      "aggregation": "april_november",
+      "transformation": "colony_and_year",
+      "rows": 270,
+      "fixed_effect_design_rank": 38,
+      "max_abs_residual_difference": 5.797433366705462e-11
+    }
+  ],
+  "method": "Independent dummy-variable least-squares projection of saved annual fields; numpy correlation/SVD/inverse-correlation replay",
+  "network_requests": 0,
+  "biological_outcomes_read": false,
+  "limits": "Input CSVs contain rounded values, so agreement is assessed with explicit absolute tolerances, not byte equality."
+}

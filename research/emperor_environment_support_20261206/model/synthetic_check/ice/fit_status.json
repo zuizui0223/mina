@@ -1,0 +1,78 @@
+{
+  "status": "FIT_COMPLETE_NUMERICAL_CRITERIA_NOT_MET",
+  "contract_version": "emperor_lagged_attendance_v1",
+  "input_status": "SYNTHETIC_INPUTS_READY",
+  "model": "ice",
+  "omitted_region": null,
+  "site_ids": ["SYNTHETIC_01", "SYNTHETIC_02", "SYNTHETIC_03", "SYNTHETIC_04", "SYNTHETIC_05", "SYNTHETIC_06", "SYNTHETIC_07", "SYNTHETIC_08"],
+  "region_labels": ["SYNTH_REGION_01", "SYNTH_REGION_02", "SYNTH_REGION_03", "SYNTH_REGION_04", "SYNTH_REGION_05", "SYNTH_REGION_06", "SYNTH_REGION_07", "SYNTH_REGION_08"],
+  "terms": ["sic_linear", "sic_quadratic", "fastice"],
+  "n_sites": 8,
+  "n_aerial": 80,
+  "n_satellite": 80,
+  "satellite_quality_counts": [27, 27, 26],
+  "original_n_sites": 8,
+  "years": [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018],
+  "transition_years": [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017],
+  "mcmc": {
+    "input": "mina/research/emperor_environment_support_20261206/model/synthetic_check/synthetic_inputs.json",
+    "output": "mina/research/emperor_environment_support_20261206/model/synthetic_check/ice",
+    "model": "ice",
+    "omit_region": null,
+    "chains": 2,
+    "adapt": 200,
+    "burnin": 100,
+    "iterations": 200,
+    "thin": 2,
+    "seed": 20261206,
+    "fit": true
+  },
+  "input_file": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/model/synthetic_check/synthetic_inputs.json",
+  "input_hash": {
+    "md5": "0b1a2eaca94ff4dd7bf26ee83a0a8c24"
+  },
+  "runner_hash": {
+    "md5": "0f7c2c4f4bf04a1e46347aa307a1e351"
+  },
+  "jags_hash": {
+    "md5": "af7fab4981d58f2a4e0c8f15d55bc0cf"
+  },
+  "source_manifest": {
+    "kind": "independent_synthetic_smoke_test",
+    "seed": 20261206,
+    "empirical_outcomes_read": false,
+    "purpose": "Compilation and runner diagnostics only; generated counts approximate source sampling and are not for model validation."
+  },
+  "started_utc": "2026-12-06 11:45:30 UTC",
+  "packages": {
+    "rjags": "5.6",
+    "coda": "0.19.4.1",
+    "jsonlite": "2.0.0"
+  },
+  "R_version": "R version 4.5.3 (2026-03-11)",
+  "JAGS_version": "5.0.2",
+  "numerical_criteria": {
+    "max_nonconstant_Rhat": 1.05,
+    "minimum_key_parameter_ESS": 400,
+    "explanation": "Constant nodes identical across all draws/chains have no Rhat; divergent constant chains are nonconstant jointly and fail diagnostics."
+  },
+  "biological_interpretation": "Lagged association with positive latent adult attendance, not reproduction, recruitment, survival or a causal substrate effect.",
+  "inferential_ready": false,
+  "adaptation_complete": true,
+  "retained_draws_per_chain": [100, 100],
+  "finite_draws": true,
+  "all_key_parameters_present": true,
+  "maximum_nonconstant_Rhat": 2.3196971104821711,
+  "minimum_key_parameter_ESS": 22.531190241239699,
+  "constant_nodes": ["N[1,4]", "N[2,8]", "satellite_occupancy_implied_zeros", "z_occ[1,1]", "z_occ[2,1]", "z_occ[3,1]", "z_occ[4,1]", "z_occ[5,1]", "z_occ[6,1]", "z_occ[7,1]", "z_occ[8,1]", "z_occ[1,2]", "z_occ[2,2]", "z_occ[3,2]", "z_occ[4,2]", "z_occ[5,2]", "z_occ[6,2]", "z_occ[7,2]", "z_occ[8,2]", "z_occ[1,3]", "z_occ[2,3]", "z_occ[3,3]", "z_occ[4,3]", "z_occ[5,3]", "z_occ[6,3]", "z_occ[7,3]", "z_occ[8,3]", "z_occ[1,4]", "z_occ[2,4]", "z_occ[3,4]", "z_occ[4,4]", "z_occ[5,4]", "z_occ[6,4]", "z_occ[7,4]", "z_occ[8,4]", "z_occ[1,5]", "z_occ[2,5]", "z_occ[3,5]", "z_occ[4,5]", "z_occ[5,5]", "z_occ[6,5]", "z_occ[7,5]", "z_occ[8,5]", "z_occ[1,6]", "z_occ[2,6]", "z_occ[3,6]", "z_occ[4,6]", "z_occ[5,6]", "z_occ[6,6]", "z_occ[7,6]", "z_occ[8,6]", "z_occ[1,7]", "z_occ[2,7]", "z_occ[3,7]", "z_occ[4,7]", "z_occ[5,7]", "z_occ[6,7]", "z_occ[7,7]", "z_occ[8,7]", "z_occ[1,8]", "z_occ[2,8]", "z_occ[3,8]", "z_occ[4,8]", "z_occ[5,8]", "z_occ[6,8]", "z_occ[7,8]", "z_occ[8,8]", "z_occ[1,9]", "z_occ[2,9]", "z_occ[3,9]", "z_occ[4,9]", "z_occ[5,9]", "z_occ[6,9]", "z_occ[7,9]", "z_occ[8,9]", "z_occ[1,10]", "z_occ[2,10]", "z_occ[3,10]", "z_occ[4,10]", "z_occ[5,10]", "z_occ[6,10]", "z_occ[7,10]", "z_occ[8,10]", "zeros_aerial_observed", "zeros_aerial_replicated"],
+  "nonfinite_Rhat_nodes": [],
+  "diagnostic_errors": [],
+  "finished_utc": "2026-12-06 11:45:31 UTC",
+  "elapsed_seconds": 1.508819580078125,
+  "satellite_zero_check": {
+    "observed_exact_zero_records": 2,
+    "posterior_occupancy_implied_zero_median": 2,
+    "explanation": "Posterior structural-state check, not a continuous-Normal exact-zero PPC."
+  },
+  "inference_caveat": "Numerical convergence alone is not ecological validation. Inspect PPC and every predeclared region-deletion fit; preserve failures and intervals. No held-out predictive skill or CMIP6 biological projection is established."
+}

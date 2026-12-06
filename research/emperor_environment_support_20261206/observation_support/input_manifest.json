@@ -1,0 +1,126 @@
+{
+  "audited_at_jst": "2026-12-06T20:17:51.417172+09:00",
+  "source_repository": "davidiles/EMPE_Global",
+  "source_commit": "13f71112da43c1fd082273677757b41c550457ed",
+  "inputs": [
+    {
+      "filename": "colony_attributes.csv",
+      "repo_path": "data/colony_attributes.csv",
+      "bytes": 5104,
+      "sha256": "472ee5e66ba3b8abea8c6c32230f860051e738ebd788b88890ad25b87c73a54a",
+      "git_blob_sha1": "b27e18d5746a03279661748cbb427fa76183cd67",
+      "url": "https://github.com/davidiles/EMPE_Global/blob/13f71112da43c1fd082273677757b41c550457ed/data/colony_attributes.csv"
+    },
+    {
+      "filename": "empe_aerial_2023-05-25.xlsx",
+      "repo_path": "data/empe_aerial_2023-05-25.xlsx",
+      "bytes": 30944,
+      "sha256": "07cc0c63699bdb673175cd4131d8d9fd81a5b5839485c9f8499bce03008960af",
+      "git_blob_sha1": "9458734d11a6e289a2bbecd423f5aba8b2d96bae",
+      "url": "https://github.com/davidiles/EMPE_Global/blob/13f71112da43c1fd082273677757b41c550457ed/data/empe_aerial_2023-05-25.xlsx"
+    },
+    {
+      "filename": "empe_satellite_2023-05-25.xlsx",
+      "repo_path": "data/empe_satellite_2023-05-25.xlsx",
+      "bytes": 107208,
+      "sha256": "4a6f047732a9ba3fe2837dde5753a657b5eaf58195f67d25ccfb8f57784552bf",
+      "git_blob_sha1": "a964360e2cc9bc6303199e0971a4e7d40f793752",
+      "url": "https://github.com/davidiles/EMPE_Global/blob/13f71112da43c1fd082273677757b41c550457ed/data/empe_satellite_2023-05-25.xlsx"
+    },
+    {
+      "filename": "script1_PrepareData.R",
+      "repo_path": "analysis/script1_PrepareData.R",
+      "bytes": 13059,
+      "sha256": "59e60a195b81e9efd28e44222fd37bb426d4389ecf158633eefaa6450231b661",
+      "git_blob_sha1": "38ab4815b6a33931fa92d4c88d9c4789f41e8994",
+      "url": "https://github.com/davidiles/EMPE_Global/blob/13f71112da43c1fd082273677757b41c550457ed/analysis/script1_PrepareData.R"
+    }
+  ],
+  "workbook_metadata": [
+    {
+      "source": "aerial",
+      "sheet": "empe_aerial_2022-01-31",
+      "n_excel_data_rows": 298,
+      "columns_used": [
+        "count_type",
+        "day",
+        "month",
+        "penguin_count",
+        "site_id",
+        "year"
+      ],
+      "cell_type_counts": {
+        "year": {
+          "int|n": 297,
+          "NoneType|n": 1
+        },
+        "site_id": {
+          "str|s": 297,
+          "NoneType|n": 1
+        },
+        "penguin_count": {
+          "int|n": 297,
+          "NoneType|n": 1
+        },
+        "day": {
+          "NoneType|n": 120,
+          "int|n": 178
+        },
+        "month": {
+          "int|n": 182,
+          "NoneType|n": 116
+        },
+        "count_type": {
+          "str|s": 295,
+          "NoneType|n": 3
+        }
+      }
+    },
+    {
+      "source": "satellite",
+      "sheet": "empe_satellite_2023-05-12",
+      "n_excel_data_rows": 669,
+      "columns_used": [
+        "area_m2",
+        "img_day",
+        "img_month",
+        "img_qualit",
+        "img_year",
+        "remove",
+        "site_id"
+      ],
+      "cell_type_counts": {
+        "img_month": {
+          "int|n": 664,
+          "NoneType|n": 5
+        },
+        "area_m2": {
+          "int|n": 152,
+          "float|n": 349,
+          "str|s": 168
+        },
+        "img_year": {
+          "int|n": 669
+        },
+        "site_id": {
+          "str|s": 669
+        },
+        "img_qualit": {
+          "int|n": 523,
+          "str|s": 146
+        },
+        "remove": {
+          "NoneType|n": 666,
+          "int|n": 3
+        },
+        "img_day": {
+          "int|n": 664,
+          "NoneType|n": 5
+        }
+      }
+    }
+  ],
+  "outcome_handling": "Raw workbooks read by a script only. Numeric count/area magnitudes are immediately reduced to availability and satellite zero predicates, never printed or written to outputs.",
+  "date_rules": "Source-exact fixed DOY 244..334 inclusive, satellite zeros excluded DOY >=305. Calendar-window sensitivity is reported separately.",
+  "note": "Original source README says 2008\u20132018; pinned executable preparation uses 2009\u20132018."
+}

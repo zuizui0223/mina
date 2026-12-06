@@ -1,0 +1,131 @@
+{
+  "year": 2010,
+  "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2010.nc",
+  "source_file_bytes": 431168698,
+  "compressed_tail_start": 423012133,
+  "compressed_tail_bytes": 8156565,
+  "cumulative_transfer_bytes": 8360527,
+  "n_requests": 5,
+  "metadata": {
+    "global_attributes": {
+      "title": "Fast ice time series",
+      "institution": "Institute for Marine and Antarctic Studies, University of Tasmania",
+      "source": "MODIS 15-day composite images and automated edge detection",
+      "history": "Version 2.2",
+      "references": "Fraser et al., 2020 (Earth System Science Data, submitted)",
+      "comment": "This is the lat_ts=-70 version of the data - year 2010",
+      "contact": "Alex Fraser (adfraser@utas.edu.au)",
+      "Conventions": "CF-1.7"
+    },
+    "labels": {
+      "shape": [
+        24,
+        4700,
+        5625
+      ],
+      "dtype": "int8",
+      "chunks": [
+        4,
+        784,
+        938
+      ],
+      "native_fill": -127,
+      "attributes": {
+        "long_name": "Fast Ice Time Series",
+        "description": "Classified surface type: 0 = pack ice or ocean; 1 = continent; 2 = islands; 3 = ice shelf; 4 = fast ice; 5 = manual fast ice edge; 6 = auto fast ice edge.",
+        "FillValue": [
+          0.0
+        ]
+      }
+    },
+    "time_attributes": {
+      "CLASS": "DIMENSION_SCALE",
+      "NAME": "time",
+      "_Netcdf4Dimid": 0,
+      "long_name": "time",
+      "units": "days since 2000-1-1 0:0:0",
+      "description": "Start date of 15- or 20-day image mosaic window.",
+      "calendar": "proleptic_gregorian"
+    },
+    "dates": [
+      "2010-01-01",
+      "2010-01-16",
+      "2010-01-31",
+      "2010-02-15",
+      "2010-03-02",
+      "2010-03-17",
+      "2010-04-01",
+      "2010-04-16",
+      "2010-05-01",
+      "2010-05-16",
+      "2010-05-31",
+      "2010-06-15",
+      "2010-06-30",
+      "2010-07-15",
+      "2010-07-30",
+      "2010-08-14",
+      "2010-08-29",
+      "2010-09-13",
+      "2010-09-28",
+      "2010-10-13",
+      "2010-10-28",
+      "2010-11-12",
+      "2010-11-27",
+      "2010-12-12"
+    ]
+  },
+  "http_range_receipts": [
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2010.nc",
+      "range": "bytes=0-65535",
+      "status": 206,
+      "content_range": "bytes 0-65535/431168698",
+      "bytes": 65536,
+      "sha256": "d5baee7611089261b5ee3ab3193531640c4aa657d21d6c24bb9e7c1fc024dc48",
+      "etag": "\"40911301973f6145645f83c9d0fcd801-83\"",
+      "received_utc": "2026-12-06T11:40:56.330944+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2010.nc",
+      "range": "bytes=431161344-431168697",
+      "status": 206,
+      "content_range": "bytes 431161344-431168697/431168698",
+      "bytes": 7354,
+      "sha256": "aa87fde4a27ac3cdff402ec446dfb01c349b722788baabb827545ed49a10a2f9",
+      "etag": "\"40911301973f6145645f83c9d0fcd801-83\"",
+      "received_utc": "2026-12-06T11:41:17.218900+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2010.nc",
+      "range": "bytes=423034880-423100415",
+      "status": 206,
+      "content_range": "bytes 423034880-423100415/431168698",
+      "bytes": 65536,
+      "sha256": "eb4e243423e833526f5f7a230ee97da06bf5553f3668aea3975131858e46d66c",
+      "etag": "\"40911301973f6145645f83c9d0fcd801-83\"",
+      "received_utc": "2026-12-06T11:41:32.528662+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2010.nc",
+      "range": "bytes=424935424-425000959",
+      "status": 206,
+      "content_range": "bytes 424935424-425000959/431168698",
+      "bytes": 65536,
+      "sha256": "13a92a6f050a46d40d659f4c3fd457439bf6f0f7c1c68617ea95bd5778539a75",
+      "etag": "\"40911301973f6145645f83c9d0fcd801-83\"",
+      "received_utc": "2026-12-06T11:41:37.231089+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2010.nc",
+      "range": "bytes=423012133-431168697",
+      "status": 206,
+      "content_range": "bytes 423012133-431168697/431168698",
+      "bytes": 8156565,
+      "sha256": "73c477408c79e9a953bcea12a908ee3fc55e00531c92864be44bb8d6d077cca8",
+      "etag": "\"40911301973f6145645f83c9d0fcd801-83\"",
+      "received_utc": "2026-12-06T11:41:42.451970+00:00"
+    }
+  ],
+  "n_colonies": 50,
+  "any_unknown_labels": false
+}

@@ -1,0 +1,39 @@
+{
+  "status": "PASS_SCOPED_INDEPENDENT_CHECKS",
+  "checked_at_jst": "2026-12-06T20:23:11.501441+09:00",
+  "implementation_sha256": "88f9f8ef6cb31ae731df4ef9b67690c58aa0b92ae5515a4e00423ab3710891cd",
+  "check_script_sha256": "0f3717fd131069861bd895e90e71cd8f0cc2a3a0f5852077c9a9d57f137515e0",
+  "inputs_sha256": {
+    "observation_support/record_inclusion_audit.csv": "ccb1ffe10e1abd8ed928d8d8366f3128c45d19b8917c38ba867801a6ebd2e681",
+    "observation_support/colony_observation_support.csv": "0c2ca7d8722942ce28f875eaa253f2a3d1ee47e2674c314d6e478a6578392b84"
+  },
+  "geodesic_check": {
+    "seed": 20261206,
+    "candidate_points": 5005,
+    "targets": 58,
+    "radius_candidate_checks": 232,
+    "radii_km": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "max_nearest_error_km_against_full_WGS84_enumeration": 0.0,
+    "south_polar_dateline_and_duplicate_cases_included": true,
+    "scope": "Synthetic southern latitudes 50 to 80 degrees south; finite sample, not exhaustive proof."
+  },
+  "observation_reconstruction": {
+    "colonies": 50,
+    "observed_colony_years": 401,
+    "colonies_ge8_observed_years": 35,
+    "consecutive_observed_year_pairs": 308,
+    "scope": "Independent aggregation from sanitized retained-record flags. Does not independently reread biological magnitudes."
+  },
+  "not_checked": [
+    "Remote GLORYS chunk decoding against an independent native reader (root task).",
+    "Complete real-data nearest-neighbour search against a full million-cell brute-force enumeration.",
+    "Foraging accessibility or land/ice-shelf connectivity.",
+    "Annual fast-ice availability and salinity observational support.",
+    "Ecological model or abundance associations."
+  ]
+}

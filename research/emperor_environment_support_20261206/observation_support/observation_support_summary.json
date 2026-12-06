@@ -1,0 +1,49 @@
+{
+  "source_commit": "13f71112da43c1fd082273677757b41c550457ed",
+  "period": [
+    2009,
+    2018
+  ],
+  "n_colonies": 50,
+  "n_fast_ice_regions": 8,
+  "n_colonies_with_any_observation": 50,
+  "n_colonies_ge8_observed_years": 35,
+  "n_regions_with_ge8_colonies": 8,
+  "n_observed_colony_years": 401,
+  "n_consecutive_observed_pairs": 308,
+  "observation_year_histogram": {
+    "3": 1,
+    "5": 1,
+    "6": 6,
+    "7": 7,
+    "8": 14,
+    "9": 14,
+    "10": 7
+  },
+  "records_kept_by_source": {
+    "aerial": 129,
+    "satellite": 446
+  },
+  "first_exclusion_reason_by_source": {
+    "aerial": {
+      "not_adult_count": 108,
+      "outside_2009_2018": 60,
+      "retained": 129,
+      "outside_source_doy_window": 1
+    },
+    "satellite": {
+      "retained": 446,
+      "outside_source_doy_window": 29,
+      "late_satellite_apparent_absence_excluded": 4,
+      "outside_50_colony_roster": 1,
+      "outside_2009_2018": 19,
+      "source_remove_flag": 2,
+      "outcome_unavailable_after_numeric_conversion": 168
+    }
+  },
+  "n_records_different_under_calendar_windows": 0,
+  "n_colony_years_different_under_calendar_windows": 0,
+  "n_retained_records_with_invalid_image_quality": 0,
+  "self_check": "7 groups of invariance and boundary checks passed",
+  "interpretation": "Observed means a retained measurement exists; zero is not missing. Latent-filled years are never counted. This is a support audit, not a biological result or the full environmental feasibility decision."
+}

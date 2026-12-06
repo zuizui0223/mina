@@ -1,0 +1,41 @@
+{
+  "years": [
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "n_colonies": 50,
+  "n_colony_years": 450,
+  "n_colony_time_windows": 10800,
+  "radius_km": 3,
+  "geometry": {
+    "working_crs": "+proj=stere +lat_0=-90 +lat_ts=-70 +lon_0=0 +datum=WGS84 +units=m +no_defs",
+    "selection_basis": "Empirical match to actual native lat/lon, not a declaration inferred from metadata",
+    "n_colonies": 50,
+    "max_projection_error_m": 0.4353936306552436,
+    "max_colony_to_cell_center_m": 631.3727766386769,
+    "radius_km": 3,
+    "index_convention": "zero-based row Y, column X; native axes used, no image flipping",
+    "coordinate_read_cumulative_bytes": 15427399,
+    "x_axis_sha256": "26a71b968ce109e0d7fa6ba9cb23bd4236ddec37998c86faab35f7237eab690f",
+    "y_axis_sha256": "54591bda793c8e5fb5999ec496b0b8df4107997affcdd64de37d98e3887de58f"
+  },
+  "total_transferred_bytes": 82862761,
+  "transfer_cap_bytes": 200000000,
+  "n_colony_years_with_80percent_classified_days": 450,
+  "n_colony_years_with_80percent_marine_temporal_support": 440,
+  "n_colony_years_with_unknown_labels": 0,
+  "n_calendar_colony_years_complete": 435,
+  "calendar_metric": "Duration-weighted mean native-grid fraction of fast ice (classes4--6) among marine cells (classes0,4--6) within fixed3km geodesic buffer; classified land and shelf excluded. No area weighting across the few native cells.",
+  "calendar_support_rule": "support_complete=1 only with24 source windows, all buffer cell labels recognized, at least1 marine cell in every window, and geometry verified; land/shelf-only windows are not treated as missing observations or zero marine fast ice.",
+  "calendar_time_convention": "Source time is mosaic start. End is next start, with final end January1 of next year, following continuous24-map/year description. This weights longer final-year windows explicitly; no daily breakup is inferred.",
+  "missing_value_policy": "0 is observed pack ice/ocean, not missing; 1\u20133 are land/island/ice shelf; 4\u20136 are fast ice/edges. Only unrecognized values including native -127 fill are missing. Nonstandard FillValue=0 attribute is not applied.",
+  "scope": "Source support and diagnostic 3-km local persistence only. No biological response values opened and no effect or association fitted.",
+  "limitations": "Public colony coordinates are approximate and static. A zero marine-supported day fraction can reflect coordinate or habitat mismatch. Breakup day is not directly observed; source values are 15/20-day mosaics, not daily ice states."
+}

@@ -1,0 +1,1201 @@
+{
+  "year": 2009,
+  "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+  "source_file_bytes": 431228726,
+  "compressed_tail_start": 423012133,
+  "compressed_tail_bytes": 8216593,
+  "cumulative_transfer_bytes": 15427399,
+  "n_requests": 112,
+  "metadata": {
+    "global_attributes": {
+      "title": "Fast ice time series",
+      "institution": "Institute for Marine and Antarctic Studies, University of Tasmania",
+      "source": "MODIS 15-day composite images and automated edge detection",
+      "history": "Version 2.2",
+      "references": "Fraser et al., 2020 (Earth System Science Data, submitted)",
+      "comment": "This is the lat_ts=-70 version of the data - year 2009",
+      "contact": "Alex Fraser (adfraser@utas.edu.au)",
+      "Conventions": "CF-1.7"
+    },
+    "labels": {
+      "shape": [
+        24,
+        4700,
+        5625
+      ],
+      "dtype": "int8",
+      "chunks": [
+        4,
+        784,
+        938
+      ],
+      "native_fill": -127,
+      "attributes": {
+        "long_name": "Fast Ice Time Series",
+        "description": "Classified surface type: 0 = pack ice or ocean; 1 = continent; 2 = islands; 3 = ice shelf; 4 = fast ice; 5 = manual fast ice edge; 6 = auto fast ice edge.",
+        "FillValue": [
+          0.0
+        ]
+      }
+    },
+    "time_attributes": {
+      "CLASS": "DIMENSION_SCALE",
+      "NAME": "time",
+      "_Netcdf4Dimid": 0,
+      "long_name": "time",
+      "units": "days since 2000-1-1 0:0:0",
+      "description": "Start date of 15- or 20-day image mosaic window.",
+      "calendar": "proleptic_gregorian"
+    },
+    "dates": [
+      "2009-01-01",
+      "2009-01-16",
+      "2009-01-31",
+      "2009-02-15",
+      "2009-03-02",
+      "2009-03-17",
+      "2009-04-01",
+      "2009-04-16",
+      "2009-05-01",
+      "2009-05-16",
+      "2009-05-31",
+      "2009-06-15",
+      "2009-06-30",
+      "2009-07-15",
+      "2009-07-30",
+      "2009-08-14",
+      "2009-08-29",
+      "2009-09-13",
+      "2009-09-28",
+      "2009-10-13",
+      "2009-10-28",
+      "2009-11-12",
+      "2009-11-27",
+      "2009-12-12"
+    ]
+  },
+  "http_range_receipts": [
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=0-65535",
+      "status": 206,
+      "content_range": "bytes 0-65535/431228726",
+      "bytes": 65536,
+      "sha256": "7ea09e4046b3751e7abd2149932d7960a753608cf361693f406d7e5adcd67688",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:02.453968+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=431226880-431228725",
+      "status": 206,
+      "content_range": "bytes 431226880-431228725/431228726",
+      "bytes": 1846,
+      "sha256": "2be26a566ed671947736dbbbadc6873e598b529b49a8deca9ab38624020d5913",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:12.480307+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=423034880-423100415",
+      "status": 206,
+      "content_range": "bytes 423034880-423100415/431228726",
+      "bytes": 65536,
+      "sha256": "40dbfca16dab7fb5ee7a8ea06279841b59e5995bcf4d7425851ce009c815dcc6",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:21.934779+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=424935424-425000959",
+      "status": 206,
+      "content_range": "bytes 424935424-425000959/431228726",
+      "bytes": 65536,
+      "sha256": "f8aba266c98474d2f414e3882f5a530998e41f664b7fc9f9e73faf9008bf146b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:36.418598+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=427294720-427360255",
+      "status": 206,
+      "content_range": "bytes 427294720-427360255/431228726",
+      "bytes": 65536,
+      "sha256": "87542c1c3f0da1384b58551d36f7c6faea220524ca080f4251f30cf9775d010c",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:46.435644+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=429064192-429129727",
+      "status": 206,
+      "content_range": "bytes 429064192-429129727/431228726",
+      "bytes": 65536,
+      "sha256": "915d59715bcabe999baddfe0e8c54cb5b1a379567de483f83bddebb6d70a353e",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:56.679387+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=423012133-431228725",
+      "status": 206,
+      "content_range": "bytes 423012133-431228725/431228726",
+      "bytes": 8216593,
+      "sha256": "7009452a7ddb32937ca8ef0587490ef9232e28f26bc56f94fcd923be4a1431ce",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:30:07.185121+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=105709568-105775103",
+      "status": 206,
+      "content_range": "bytes 105709568-105775103/431228726",
+      "bytes": 65536,
+      "sha256": "32186b23ac0b68ec134c8b9e5b6ae7795406de9c4964b34e9510f3b71a4d3d18",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:31:24.503316+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=105775104-105840639",
+      "status": 206,
+      "content_range": "bytes 105775104-105840639/431228726",
+      "bytes": 65536,
+      "sha256": "a2b17b3af19f92ad80e46ad9980022ba5a56e9b47c794350a40997c6c1639e0d",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:31:29.973919+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=211484672-211550207",
+      "status": 206,
+      "content_range": "bytes 211484672-211550207/431228726",
+      "bytes": 65536,
+      "sha256": "7162f3d7756e6702ac5fb31238f06750e98193774442b6af2fbe962afc3e96f2",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:31:35.231422+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=52887552-52953087",
+      "status": 206,
+      "content_range": "bytes 52887552-52953087/431228726",
+      "bytes": 65536,
+      "sha256": "1bbb588f35dd978684505194901e3e75167f4b535ff3d7cb39585c7350a4cf45",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:31:40.642910+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=158597120-158662655",
+      "status": 206,
+      "content_range": "bytes 158597120-158662655/431228726",
+      "bytes": 65536,
+      "sha256": "fb9e4522c667e5189ad80506afcc8638efc4f404c58654eea28ea17336f60d1c",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:31:45.898933+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=2818048-2883583",
+      "status": 206,
+      "content_range": "bytes 2818048-2883583/431228726",
+      "bytes": 65536,
+      "sha256": "c4b26dfcf3e119d4797919c2c24e95adc3818b053887dbcab935621e82757c8a",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:36:57.238997+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=3145728-3211263",
+      "status": 206,
+      "content_range": "bytes 3145728-3211263/431228726",
+      "bytes": 65536,
+      "sha256": "801d6b0e62f16a3c399577de2af89ba2f445bdb15d1570e3e946c354f1a5d9b5",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:02.786486+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=4718592-4784127",
+      "status": 206,
+      "content_range": "bytes 4718592-4784127/431228726",
+      "bytes": 65536,
+      "sha256": "2aa1d711c217de6641cb89de0911a8bf2e5ae94d20e8abfac82e64c4c4b6899c",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:03.005915+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=12189696-12255231",
+      "status": 206,
+      "content_range": "bytes 12189696-12255231/431228726",
+      "bytes": 65536,
+      "sha256": "7426a8c1a150e94580f74d7803172e6d08ad1327a44b9833f82c3ce77fa8fc5f",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:03.358796+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=3932160-3997695",
+      "status": 206,
+      "content_range": "bytes 3932160-3997695/431228726",
+      "bytes": 65536,
+      "sha256": "b160ef45e314a3dd4b9720d00c352f6d74234218b678fe6de6f215732f02c56f",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:03.610975+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=8716288-8781823",
+      "status": 206,
+      "content_range": "bytes 8716288-8781823/431228726",
+      "bytes": 65536,
+      "sha256": "7c906a4143033b9a3d83ff5083ddc8608f6c777b81cee438bc3a92f4126c39f7",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:03.652576+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=12386304-12451839",
+      "status": 206,
+      "content_range": "bytes 12386304-12451839/431228726",
+      "bytes": 65536,
+      "sha256": "a807a12bbde39be95997dd4cb9826d9c580bffbf419476bda075d8f769e81ec2",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:03.705951+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=7929856-7995391",
+      "status": 206,
+      "content_range": "bytes 7929856-7995391/431228726",
+      "bytes": 65536,
+      "sha256": "53bd4d72ccd13ec54b21e6f4d693c52cea988622e70205adf32df2d356544038",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:03.978668+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=9568256-9633791",
+      "status": 206,
+      "content_range": "bytes 9568256-9633791/431228726",
+      "bytes": 65536,
+      "sha256": "6ceea0060589ba9b8adc4e33871fd258245235d89be904eb9a096d795d61f2f4",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:04.080888+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=17956864-18022399",
+      "status": 206,
+      "content_range": "bytes 17956864-18022399/431228726",
+      "bytes": 65536,
+      "sha256": "c18aed3656c4608a3ceaaf63184fe2a58a3107abec3a10da57f07696f7ebd50b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:24.413818+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=16121856-16187391",
+      "status": 206,
+      "content_range": "bytes 16121856-16187391/431228726",
+      "bytes": 65536,
+      "sha256": "8e26ce755e1827203ebd161d3111f3c0b5b5c484d8f5aa51a93ecba01f9c12d9",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:24.437105+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=23003136-23068671",
+      "status": 206,
+      "content_range": "bytes 23003136-23068671/431228726",
+      "bytes": 65536,
+      "sha256": "7c6fb576360091caaa46f39d3889940cfccccf7f9f40b0720927494aeb494ce6",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:24.895879+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=20512768-20578303",
+      "status": 206,
+      "content_range": "bytes 20512768-20578303/431228726",
+      "bytes": 65536,
+      "sha256": "ef0e40b25dbea7c88ed86c09608bc681cc6aa96bc4fbcbb68163298837195aea",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:24.896896+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=23396352-23461887",
+      "status": 206,
+      "content_range": "bytes 23396352-23461887/431228726",
+      "bytes": 65536,
+      "sha256": "0e6c7725df6c0e557b364cbad59c87c26825f7e62bbb8580f7c09850eac3307f",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:24.924067+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=15532032-15597567",
+      "status": 206,
+      "content_range": "bytes 15532032-15597567/431228726",
+      "bytes": 65536,
+      "sha256": "85d254eaf93c874c5bc56bc016b4a69eba87e1b68e1aeb16a0dd7d2826568e4f",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:24.933030+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=21364736-21430271",
+      "status": 206,
+      "content_range": "bytes 21364736-21430271/431228726",
+      "bytes": 65536,
+      "sha256": "212419da572645bce1872155de5028d262ed8a62a00203743e3065774ced85fd",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:25.161852+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=20774912-20840447",
+      "status": 206,
+      "content_range": "bytes 20774912-20840447/431228726",
+      "bytes": 65536,
+      "sha256": "87bb8841b7646d52aa3772680c1de8aec2564c2a33f34fb8567618a69102fc55",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:25.293923+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=27459584-27525119",
+      "status": 206,
+      "content_range": "bytes 27459584-27525119/431228726",
+      "bytes": 65536,
+      "sha256": "0a8c35c254aa640523eab383e33d9ca4c327524720d0acd9db095244846a7f90",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.425340+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=31719424-31784959",
+      "status": 206,
+      "content_range": "bytes 31719424-31784959/431228726",
+      "bytes": 65536,
+      "sha256": "53fe2187534a30c17167db8c1005f7406c496fc8420645514159bf67eaa389bb",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.430518+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=33292288-33357823",
+      "status": 206,
+      "content_range": "bytes 33292288-33357823/431228726",
+      "bytes": 65536,
+      "sha256": "5addf59012fb5ad4c608d2b80bc9e69bd911da5722e24d04c0cb16e9494b2df2",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.433264+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=36569088-36634623",
+      "status": 206,
+      "content_range": "bytes 36569088-36634623/431228726",
+      "bytes": 65536,
+      "sha256": "426b5688c834be92bb3033f252880d1ae5769143a1829aa396bafc8cf4fc5100",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.442500+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=33030144-33095679",
+      "status": 206,
+      "content_range": "bytes 33030144-33095679/431228726",
+      "bytes": 65536,
+      "sha256": "967fd4bba447d799ede18fcc8745968bd9506b274d5cc372529559c39cca61ea",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.470710+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=25952256-26017791",
+      "status": 206,
+      "content_range": "bytes 25952256-26017791/431228726",
+      "bytes": 65536,
+      "sha256": "489cdebb35ab6d19a19e19cbf861cd3972853e967019a477f1d4ec6ea1c6891d",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.695017+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=24903680-24969215",
+      "status": 206,
+      "content_range": "bytes 24903680-24969215/431228726",
+      "bytes": 65536,
+      "sha256": "608fe9daaca01e52a3b6270ebffbfbad478cfe718915c7dd045c3d31b02b7215",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.763852+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=28377088-28442623",
+      "status": 206,
+      "content_range": "bytes 28377088-28442623/431228726",
+      "bytes": 65536,
+      "sha256": "a384d300f9c0ce18ebb8c469b5d025db544d2b2c3a44063f3f0e3b28ef21f70b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:30.824821+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=58458112-58523647",
+      "status": 206,
+      "content_range": "bytes 58458112-58523647/431228726",
+      "bytes": 65536,
+      "sha256": "634742026b119c13a55d5732a3ddc5795b503234c7cf05fac0c6e769ced858d5",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:35.690593+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=44040192-44105727",
+      "status": 206,
+      "content_range": "bytes 44040192-44105727/431228726",
+      "bytes": 65536,
+      "sha256": "e5b6fb03ea78c5bec0b06273a5a25679a5f02938100b0be54beef7f6e5d8cfd6",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:35.698951+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=48627712-48693247",
+      "status": 206,
+      "content_range": "bytes 48627712-48693247/431228726",
+      "bytes": 65536,
+      "sha256": "a92d9333852bf48f31df15bb84d789fea1515b364199d36a86ea41df000f6a04",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:35.699812+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=54984704-55050239",
+      "status": 206,
+      "content_range": "bytes 54984704-55050239/431228726",
+      "bytes": 65536,
+      "sha256": "95a5c844665267b79494b2ce5f19fd8bd3924dc32466ebee98dc268b7e90665d",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:35.700918+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=43515904-43581439",
+      "status": 206,
+      "content_range": "bytes 43515904-43581439/431228726",
+      "bytes": 65536,
+      "sha256": "5925a1fdc8e65d2bb06cf1d5834783bd5443f1cc7e51a34150de2aef32e1b1cf",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:35.706810+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=58523648-58589183",
+      "status": 206,
+      "content_range": "bytes 58523648-58589183/431228726",
+      "bytes": 65536,
+      "sha256": "ae250af76e93308967d51e6ebb321ab823c50abcb3b3167d24fd6f7ca6bc95ad",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:35.711195+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=61014016-61079551",
+      "status": 206,
+      "content_range": "bytes 61014016-61079551/431228726",
+      "bytes": 65536,
+      "sha256": "60e2959f1ae02c42a0ddd26011ac338aa43d85b734730572161ca435db1503b6",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:35.711476+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=40304640-40370175",
+      "status": 206,
+      "content_range": "bytes 40304640-40370175/431228726",
+      "bytes": 65536,
+      "sha256": "47e6a812eeb3016ecc43c1b055a4552b5bb2fbad7ad60031e52bcd6e0173a203",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:36.127462+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=65863680-65929215",
+      "status": 206,
+      "content_range": "bytes 65863680-65929215/431228726",
+      "bytes": 65536,
+      "sha256": "114a7ed5b2e4f3b9c08e0046a5dbd04bf6a8a9c1eefb9aef4f19ba01bb335189",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.549768+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=65208320-65273855",
+      "status": 206,
+      "content_range": "bytes 65208320-65273855/431228726",
+      "bytes": 65536,
+      "sha256": "0a4f17713ca798cd474bcc145b8f6d18a63b09cd6703e7d6a033035f1daf0381",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.586617+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=77201408-77266943",
+      "status": 206,
+      "content_range": "bytes 77201408-77266943/431228726",
+      "bytes": 65536,
+      "sha256": "abbae1898312a6706ba95e240312287677bd37aaebd9c2f7a0414250617f4b32",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.603603+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=75497472-75563007",
+      "status": 206,
+      "content_range": "bytes 75497472-75563007/431228726",
+      "bytes": 65536,
+      "sha256": "8b4fae8d053941994926f646923c28c2a706d53ddb6a4069eee09c3cc6f0460f",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.608382+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=72548352-72613887",
+      "status": 206,
+      "content_range": "bytes 72548352-72613887/431228726",
+      "bytes": 65536,
+      "sha256": "6129dffbb01f49840de1afc50bf2e65b6f741dc36201758151c8ecdae7770d52",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.622504+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=82116608-82182143",
+      "status": 206,
+      "content_range": "bytes 82116608-82182143/431228726",
+      "bytes": 65536,
+      "sha256": "81b35e76e979024ec739e316d7dc26ef29aa4a8ddab0c5ee48e065c1a66f2b5a",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.629169+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=80674816-80740351",
+      "status": 206,
+      "content_range": "bytes 80674816-80740351/431228726",
+      "bytes": 65536,
+      "sha256": "b246037ff9ab003b6ad5c8d16487f2134a282fd916f6bb53c4c79178d3bffd3a",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.686774+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=81068032-81133567",
+      "status": 206,
+      "content_range": "bytes 81068032-81133567/431228726",
+      "bytes": 65536,
+      "sha256": "3eccadca38d634d7187f557cc8b52ec0697742074377f8f59aac9ddf4e54c6c7",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:40.688655+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=83099648-83165183",
+      "status": 206,
+      "content_range": "bytes 83099648-83165183/431228726",
+      "bytes": 65536,
+      "sha256": "e5f3af55eee6f7b88d628eb8fa260d56ef4b3d2cc710bc9e1b069646ce90aead",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.122185+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=88408064-88473599",
+      "status": 206,
+      "content_range": "bytes 88408064-88473599/431228726",
+      "bytes": 65536,
+      "sha256": "e8f87739629b39d52b6e1236442152f068ec2163847f0b91b56084feedeb9d05",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.185341+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=92143616-92209151",
+      "status": 206,
+      "content_range": "bytes 92143616-92209151/431228726",
+      "bytes": 65536,
+      "sha256": "572129463d5c123bfdbe74e7e4e59a520df2a8ed66ea70457756225abc5e2a12",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.190550+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=93716480-93782015",
+      "status": 206,
+      "content_range": "bytes 93716480-93782015/431228726",
+      "bytes": 65536,
+      "sha256": "aba682357502278d06b4a89393a231b5ee74723c08e5a13fcaf7609692c97252",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.195983+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=95617024-95682559",
+      "status": 206,
+      "content_range": "bytes 95617024-95682559/431228726",
+      "bytes": 65536,
+      "sha256": "b44c38696aa850413704105e97c4aa0fa3deb1e79fba5a928cbc53ecb7b56f40",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.204837+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=85131264-85196799",
+      "status": 206,
+      "content_range": "bytes 85131264-85196799/431228726",
+      "bytes": 65536,
+      "sha256": "3340afc0413a54fd1ea08c9573aff2cfb2cd7e4fa388ef99ba61c0cf7435bce6",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.226823+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=98304000-98369535",
+      "status": 206,
+      "content_range": "bytes 98304000-98369535/431228726",
+      "bytes": 65536,
+      "sha256": "5a15f92b4061fbf3681f8cabbc375be7b544a6f994d6a56142a0c3c89539820f",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.250779+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=96141312-96206847",
+      "status": 206,
+      "content_range": "bytes 96141312-96206847/431228726",
+      "bytes": 65536,
+      "sha256": "feda6fbf95517c797fbc6284be0fb34f6f6583f94f2b66c023d2f3c1297a9e06",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:45.258607+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=108527616-108593151",
+      "status": 206,
+      "content_range": "bytes 108527616-108593151/431228726",
+      "bytes": 65536,
+      "sha256": "8254ae2e06e407678843df836df18c5460a73ec12788a9740a34fc3bd38d1b0d",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.660291+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=109707264-109772799",
+      "status": 206,
+      "content_range": "bytes 109707264-109772799/431228726",
+      "bytes": 65536,
+      "sha256": "a848bbdc88de8f0b4cc03087571f6c2daaf7415974e1c881b1798b299be867a7",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.668397+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=108855296-108920831",
+      "status": 206,
+      "content_range": "bytes 108855296-108920831/431228726",
+      "bytes": 65536,
+      "sha256": "5429f1e10481be03d42c344f6da8f1311b0e0689e8a3fd39cd92635d7ba890fc",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.669549+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=99287040-99352575",
+      "status": 206,
+      "content_range": "bytes 99287040-99352575/431228726",
+      "bytes": 65536,
+      "sha256": "c3b9722401429b9a176090e0d4706c11d68d96f44178981d666cbb321137f813",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.675774+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=110493696-110559231",
+      "status": 206,
+      "content_range": "bytes 110493696-110559231/431228726",
+      "bytes": 65536,
+      "sha256": "79458f80315ae9fe5def2c8023726bab5fae6469342c124e9a17eb4df48d2cfc",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.741140+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=114491392-114556927",
+      "status": 206,
+      "content_range": "bytes 114491392-114556927/431228726",
+      "bytes": 65536,
+      "sha256": "4cdcf1c306b64f51e2e50a9ec3a9a76b8e89b245e9d923026faa3d4dfd6e7552",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.743634+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=115277824-115343359",
+      "status": 206,
+      "content_range": "bytes 115277824-115343359/431228726",
+      "bytes": 65536,
+      "sha256": "54488c7ff65cec26ecaec86ec562c685718785d80ff8e5a1dc952338e5af9cf3",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.790861+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=113704960-113770495",
+      "status": 206,
+      "content_range": "bytes 113704960-113770495/431228726",
+      "bytes": 65536,
+      "sha256": "b450d1f3ffa63b0e50a5073c6ef12139b9af80712e75b2110c106a7d91fadfff",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:49.908614+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=121896960-121962495",
+      "status": 206,
+      "content_range": "bytes 121896960-121962495/431228726",
+      "bytes": 65536,
+      "sha256": "da0f81d7bb53ec621bb50dc7b46b46e4079a12178a84b57d78aea340030dfeb4",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.693086+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=117964800-118030335",
+      "status": 206,
+      "content_range": "bytes 117964800-118030335/431228726",
+      "bytes": 65536,
+      "sha256": "8c3e0030d87d4f39b10cd6645bb6a421ae0cf988324a743b6298f4d20ee45d40",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.712311+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=123731968-123797503",
+      "status": 206,
+      "content_range": "bytes 123731968-123797503/431228726",
+      "bytes": 65536,
+      "sha256": "2d934be4e964f4e075b77fce15f7440b2ce1a75a87403d69aeb273eef08ad9b9",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.718615+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=118095872-118161407",
+      "status": 206,
+      "content_range": "bytes 118095872-118161407/431228726",
+      "bytes": 65536,
+      "sha256": "275f0f7b99dcbba183b7219a192991a28e603bcb90b6f09489046ee0d77c4f9b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.726309+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=126287872-126353407",
+      "status": 206,
+      "content_range": "bytes 126287872-126353407/431228726",
+      "bytes": 65536,
+      "sha256": "930531ee458c9ee4af01a6b3fb837f3d9959cfb1115dd08009c3d4a0f13655b2",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.741680+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=121241600-121307135",
+      "status": 206,
+      "content_range": "bytes 121241600-121307135/431228726",
+      "bytes": 65536,
+      "sha256": "f46326d705c9fd60e7f4bcfa324381a33570edb6af4f1c99f8145740c12061e9",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.750632+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=127139840-127205375",
+      "status": 206,
+      "content_range": "bytes 127139840-127205375/431228726",
+      "bytes": 65536,
+      "sha256": "e64c1602fa526fea9af1e85f5b97f5d4eee40a53c85ca9badbb878590d42a7ad",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.774647+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=126484480-126550015",
+      "status": 206,
+      "content_range": "bytes 126484480-126550015/431228726",
+      "bytes": 65536,
+      "sha256": "da45802092760f9ac3013d2ac1d8c6b5915f1a29f27817ccaa50ecd48a64efd2",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:53.803430+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=129171456-129236991",
+      "status": 206,
+      "content_range": "bytes 129171456-129236991/431228726",
+      "bytes": 65536,
+      "sha256": "04ef7e1aee6d008d4c7f1353128e2bd30c1fd85d7bc981bd79392d7933d7ab7e",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:57.921629+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=138805248-138870783",
+      "status": 206,
+      "content_range": "bytes 138805248-138870783/431228726",
+      "bytes": 65536,
+      "sha256": "36763c0bf9f6f94580f7564bae39ed1e85830fe8a83bf9bf62e9512bfec0131b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:57.932000+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=128778240-128843775",
+      "status": 206,
+      "content_range": "bytes 128778240-128843775/431228726",
+      "bytes": 65536,
+      "sha256": "73784eaae189e7242eee83db206058049e8674338d4bdf295bc9bfc8c05bab3a",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:57.936343+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=130613248-130678783",
+      "status": 206,
+      "content_range": "bytes 130613248-130678783/431228726",
+      "bytes": 65536,
+      "sha256": "dd9770e2a7aee3926a1c3fd1145bd7d77d56d8cb070e0f85c8382cafae6180f4",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:57.957803+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=137428992-137494527",
+      "status": 206,
+      "content_range": "bytes 137428992-137494527/431228726",
+      "bytes": 65536,
+      "sha256": "515430e6f056da4bcdc025bb7a8e40de2c6631ccac52f63d73c7220241288da4",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:58.010803+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=131727360-131792895",
+      "status": 206,
+      "content_range": "bytes 131727360-131792895/431228726",
+      "bytes": 65536,
+      "sha256": "67958ea872354612da1d8d1b0d5030d20b48b2a362b96e39586b42028b5578c4",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:58.018353+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=134152192-134217727",
+      "status": 206,
+      "content_range": "bytes 134152192-134217727/431228726",
+      "bytes": 65536,
+      "sha256": "89c60f008b649dcfd2f3f83a7acd6d4abcd736c5b7c7c45b3ff7e373e1d49ee3",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:58.024221+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=133234688-133300223",
+      "status": 206,
+      "content_range": "bytes 133234688-133300223/431228726",
+      "bytes": 65536,
+      "sha256": "70d7249af79c28a04e9b8833374196c881eae85430d8f9b36f16ccfa13afa7d8",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:37:58.074668+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=164233216-164298751",
+      "status": 206,
+      "content_range": "bytes 164233216-164298751/431228726",
+      "bytes": 65536,
+      "sha256": "aab477879ec1c0abeb461617e61308902b7a8a457d4431a39306b6a90935c287",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.579464+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=160759808-160825343",
+      "status": 206,
+      "content_range": "bytes 160759808-160825343/431228726",
+      "bytes": 65536,
+      "sha256": "b576eb26d2001f3a49b7991afae96625cceac3b9c9b9c81fb2814c1ecaf1f505",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.583164+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=139001856-139067391",
+      "status": 206,
+      "content_range": "bytes 139001856-139067391/431228726",
+      "bytes": 65536,
+      "sha256": "998b904a0c0e9a606107809082bacf6651dd71ae0ea6a6037b79d6d8ba2b5c1e",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.590656+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=154337280-154402815",
+      "status": 206,
+      "content_range": "bytes 154337280-154402815/431228726",
+      "bytes": 65536,
+      "sha256": "7ad7c08796b1c385dcbf1dd50cd7bde680e802cf3dbcdbac7259ecb896c9bc9c",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.642738+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=142344192-142409727",
+      "status": 206,
+      "content_range": "bytes 142344192-142409727/431228726",
+      "bytes": 65536,
+      "sha256": "322df5f887c353e3205e4e0cb7a675a50b1660d0b8943096fb4b603336742297",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.658625+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=149815296-149880831",
+      "status": 206,
+      "content_range": "bytes 149815296-149880831/431228726",
+      "bytes": 65536,
+      "sha256": "81d426b3e456ced06d65d42bbed37c58463ceec8479d34c677126725dfaebe78",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.664973+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=149291008-149356543",
+      "status": 206,
+      "content_range": "bytes 149291008-149356543/431228726",
+      "bytes": 65536,
+      "sha256": "9b31bb5016fadee8096c0c9f83fde6bd62a58fdfa4655b7c27bee3c6143ee171",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.702740+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=146079744-146145279",
+      "status": 206,
+      "content_range": "bytes 146079744-146145279/431228726",
+      "bytes": 65536,
+      "sha256": "5e4c783830ad29dd96de617c8ebc4e6d1cf6dbde326c82c4d6967adca3c10713",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:02.886532+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=164298752-164364287",
+      "status": 206,
+      "content_range": "bytes 164298752-164364287/431228726",
+      "bytes": 65536,
+      "sha256": "edc0125538706b05f7ae04674e6e2de28f0b4d7b80cf3f1fee20cc304ee024bd",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.090718+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=166723584-166789119",
+      "status": 206,
+      "content_range": "bytes 166723584-166789119/431228726",
+      "bytes": 65536,
+      "sha256": "ff0a3efe16adcb758348ddf9512b19db071d4a2cc3ee3a572fd4dc32ef9bd070",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.098515+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=182976512-183042047",
+      "status": 206,
+      "content_range": "bytes 182976512-183042047/431228726",
+      "bytes": 65536,
+      "sha256": "0bcea463338e57e86428e8d22ba949e931ab8acbb4226306fc7af06f06fdf886",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.126713+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=170983424-171048959",
+      "status": 206,
+      "content_range": "bytes 170983424-171048959/431228726",
+      "bytes": 65536,
+      "sha256": "dfbebcc78a677263cae09c5029b06e551b286500e3a0efad93ec36106cbcbad1",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.129177+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=171638784-171704319",
+      "status": 206,
+      "content_range": "bytes 171638784-171704319/431228726",
+      "bytes": 65536,
+      "sha256": "e7e474c306def001ea79303b9458316aed1865f71998b8a31da862a98b3f0a90",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.132361+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=181272576-181338111",
+      "status": 206,
+      "content_range": "bytes 181272576-181338111/431228726",
+      "bytes": 65536,
+      "sha256": "48e674aa9ad90dc1cadd213a58fa5f790d43af25cccbab9f71408bcb62e4fb02",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.137689+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=186449920-186515455",
+      "status": 206,
+      "content_range": "bytes 186449920-186515455/431228726",
+      "bytes": 65536,
+      "sha256": "8542097c4c1fb753102bdbb00acccbc26f39279f3e82c6f259649695ac061b43",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.184915+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=178257920-178323455",
+      "status": 206,
+      "content_range": "bytes 178257920-178323455/431228726",
+      "bytes": 65536,
+      "sha256": "f09a85b6a35b84a6ca4e7bd79c093514be3e40eddf35ad0402faae40ee2fb82b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:07.478095+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=186843136-186908671",
+      "status": 206,
+      "content_range": "bytes 186843136-186908671/431228726",
+      "bytes": 65536,
+      "sha256": "db8ee48e429045fdd9a5c2cceb67754de9d0a898a53ac7d71fdeb4fe15c089db",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:11.839288+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=194117632-194183167",
+      "status": 206,
+      "content_range": "bytes 194117632-194183167/431228726",
+      "bytes": 65536,
+      "sha256": "4dad0eb216ab0de0021f6d54634eb8686915caa96da9443a7ab35782cabe7700",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:11.844867+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=197918720-197984255",
+      "status": 206,
+      "content_range": "bytes 197918720-197984255/431228726",
+      "bytes": 65536,
+      "sha256": "f665f96928b48c57bd76cf917bc1dc6114ba71c81a30ce703d4676a535453c82",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:11.855445+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=188874752-188940287",
+      "status": 206,
+      "content_range": "bytes 188874752-188940287/431228726",
+      "bytes": 65536,
+      "sha256": "aadf600ea9d1a1b84b21af308f4f32a4a6b0e4c37b33a58027be4e7b693e6b5b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:11.871205+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=187826176-187891711",
+      "status": 206,
+      "content_range": "bytes 187826176-187891711/431228726",
+      "bytes": 65536,
+      "sha256": "4b364d1c94aed4d3059f63079d12abc5bd7a2f098f5aecb6ddaa6a7b867ebe22",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:11.902683+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=201326592-201392127",
+      "status": 206,
+      "content_range": "bytes 201326592-201392127/431228726",
+      "bytes": 65536,
+      "sha256": "142cb1c63c56cf18b2f14719a46eeeeb6a46b739e5824650020ff740495ad424",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:11.958866+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=199491584-199557119",
+      "status": 206,
+      "content_range": "bytes 199491584-199557119/431228726",
+      "bytes": 65536,
+      "sha256": "bd747b99b10b940a40f9739099ee59222ee0795df1c9908785376f34677d427a",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:12.072568+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=190840832-190906367",
+      "status": 206,
+      "content_range": "bytes 190840832-190906367/431228726",
+      "bytes": 65536,
+      "sha256": "470854f4b509fdb99b4f255d6ea053d70323a81287442d7c82eaff5cfdbe0794",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:12.114832+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=201850880-201916415",
+      "status": 206,
+      "content_range": "bytes 201850880-201916415/431228726",
+      "bytes": 65536,
+      "sha256": "cab5afd4508ced8b1a03fa4e265ea8dc7efdce3079dde6848392780478070af9",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:16.502789+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=204996608-205062143",
+      "status": 206,
+      "content_range": "bytes 204996608-205062143/431228726",
+      "bytes": 65536,
+      "sha256": "5008863da891d21dbb7ae3c3533ad34e6afafff9efe5c1a280b1be8315e10590",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:16.552060+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=204079104-204144639",
+      "status": 206,
+      "content_range": "bytes 204079104-204144639/431228726",
+      "bytes": 65536,
+      "sha256": "8acaef7ba0035a32575ad667f111af7cd77ec0cd7b41f189231bfed0548cdf1b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:38:16.573408+00:00"
+    }
+  ],
+  "n_colonies": 50,
+  "any_unknown_labels": false
+}

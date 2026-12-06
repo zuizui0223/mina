@@ -1,0 +1,332 @@
+{
+  "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+  "file_bytes": 431228726,
+  "transfer_cap_bytes": 4900000,
+  "method": "HTTP 206 only; 64-KiB cached ranges; whole-file reads refused",
+  "global_attributes": {
+    "title": "Fast ice time series",
+    "institution": "Institute for Marine and Antarctic Studies, University of Tasmania",
+    "source": "MODIS 15-day composite images and automated edge detection",
+    "history": "Version 2.2",
+    "references": "Fraser et al., 2020 (Earth System Science Data, submitted)",
+    "comment": "This is the lat_ts=-70 version of the data - year 2009",
+    "contact": "Alex Fraser (adfraser@utas.edu.au)",
+    "Conventions": "CF-1.7"
+  },
+  "datasets": {
+    "Fast_Ice_Time_series": {
+      "shape": [
+        24,
+        4700,
+        5625
+      ],
+      "dtype": "int8",
+      "chunks": [
+        4,
+        784,
+        938
+      ],
+      "compression": "gzip",
+      "compression_opts": 1,
+      "fillvalue": -127,
+      "attributes": {
+        "long_name": "Fast Ice Time Series",
+        "description": "Classified surface type: 0 = pack ice or ocean; 1 = continent; 2 = islands; 3 = ice shelf; 4 = fast ice; 5 = manual fast ice edge; 6 = auto fast ice edge.",
+        "FillValue": [
+          0.0
+        ]
+      },
+      "dimension_scale_names": [
+        [
+          "time"
+        ],
+        [
+          "This is a netCDF dimension but not a netCDF variable.      4700"
+        ],
+        [
+          "This is a netCDF dimension but not a netCDF variable.      5625"
+        ]
+      ]
+    },
+    "X": {
+      "shape": [
+        5625
+      ],
+      "dtype": ">f4",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": 0.0,
+      "attributes": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "This is a netCDF dimension but not a netCDF variable.      5625",
+        "_Netcdf4Dimid": 1
+      },
+      "dimension_scale_names": [
+        []
+      ]
+    },
+    "Y": {
+      "shape": [
+        4700
+      ],
+      "dtype": ">f4",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": 0.0,
+      "attributes": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "This is a netCDF dimension but not a netCDF variable.      4700",
+        "_Netcdf4Dimid": 2
+      },
+      "dimension_scale_names": [
+        []
+      ]
+    },
+    "area": {
+      "shape": [
+        4700,
+        5625
+      ],
+      "dtype": "float64",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": 9.969209968386869e+36,
+      "attributes": {
+        "long_name": "area",
+        "units": "km2",
+        "description": "Per-pixel grid area"
+      },
+      "dimension_scale_names": [
+        [
+          "This is a netCDF dimension but not a netCDF variable.      4700"
+        ],
+        [
+          "This is a netCDF dimension but not a netCDF variable.      5625"
+        ]
+      ]
+    },
+    "date_alt": {
+      "shape": [
+        24
+      ],
+      "dtype": "int32",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": -2147483647,
+      "attributes": {
+        "long_name": "alternative date format",
+        "description": "Start date of 15 or 20-day image mosaic window in YYYYMMDD format"
+      },
+      "dimension_scale_names": [
+        [
+          "time"
+        ]
+      ]
+    },
+    "latitude": {
+      "shape": [
+        4700,
+        5625
+      ],
+      "dtype": "float32",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": 9.969209968386869e+36,
+      "attributes": {
+        "long_name": "latitude",
+        "units": "degrees_north",
+        "description": "Latitude values for the centre of each pixel"
+      },
+      "dimension_scale_names": [
+        [
+          "This is a netCDF dimension but not a netCDF variable.      4700"
+        ],
+        [
+          "This is a netCDF dimension but not a netCDF variable.      5625"
+        ]
+      ]
+    },
+    "longitude": {
+      "shape": [
+        4700,
+        5625
+      ],
+      "dtype": "float32",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": 9.969209968386869e+36,
+      "attributes": {
+        "long_name": "longitude",
+        "units": "degrees_east",
+        "description": "Longitude values for the centre of each pixel"
+      },
+      "dimension_scale_names": [
+        [
+          "This is a netCDF dimension but not a netCDF variable.      4700"
+        ],
+        [
+          "This is a netCDF dimension but not a netCDF variable.      5625"
+        ]
+      ]
+    },
+    "time": {
+      "shape": [
+        24
+      ],
+      "dtype": "int16",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": -32767,
+      "attributes": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "time",
+        "_Netcdf4Dimid": 0,
+        "long_name": "time",
+        "units": "days since 2000-1-1 0:0:0",
+        "description": "Start date of 15- or 20-day image mosaic window.",
+        "calendar": "proleptic_gregorian"
+      },
+      "dimension_scale_names": [
+        []
+      ],
+      "values": [
+        3288,
+        3303,
+        3318,
+        3333,
+        3348,
+        3363,
+        3378,
+        3393,
+        3408,
+        3423,
+        3438,
+        3453,
+        3468,
+        3483,
+        3498,
+        3513,
+        3528,
+        3543,
+        3558,
+        3573,
+        3588,
+        3603,
+        3618,
+        3633
+      ]
+    },
+    "x": {
+      "shape": [
+        5625
+      ],
+      "dtype": "float64",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": 9.969209968386869e+36,
+      "attributes": {
+        "long_name": "x co-ordinates",
+        "units": "meters",
+        "description": "Meters in polar stereographic projection (true latitude -70) for the centre of each pixel"
+      },
+      "dimension_scale_names": [
+        [
+          "This is a netCDF dimension but not a netCDF variable.      5625"
+        ]
+      ]
+    },
+    "y": {
+      "shape": [
+        4700
+      ],
+      "dtype": "float64",
+      "chunks": null,
+      "compression": null,
+      "compression_opts": null,
+      "fillvalue": 9.969209968386869e+36,
+      "attributes": {
+        "long_name": "y co-ordinates",
+        "units": "meters",
+        "description": "Meters in polar stereographic projection (true latitude -70) for the centre of each pixel"
+      },
+      "dimension_scale_names": [
+        [
+          "This is a netCDF dimension but not a netCDF variable.      4700"
+        ]
+      ]
+    }
+  },
+  "status": "metadata_read",
+  "cumulative_body_bytes": 329526,
+  "n_range_requests": 6,
+  "receipts": [
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=0-65535",
+      "status": 206,
+      "content_range": "bytes 0-65535/431228726",
+      "bytes": 65536,
+      "sha256": "7ea09e4046b3751e7abd2149932d7960a753608cf361693f406d7e5adcd67688",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:02.453968+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=431226880-431228725",
+      "status": 206,
+      "content_range": "bytes 431226880-431228725/431228726",
+      "bytes": 1846,
+      "sha256": "2be26a566ed671947736dbbbadc6873e598b529b49a8deca9ab38624020d5913",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:12.480307+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=423034880-423100415",
+      "status": 206,
+      "content_range": "bytes 423034880-423100415/431228726",
+      "bytes": 65536,
+      "sha256": "40dbfca16dab7fb5ee7a8ea06279841b59e5995bcf4d7425851ce009c815dcc6",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:21.934779+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=424935424-425000959",
+      "status": 206,
+      "content_range": "bytes 424935424-425000959/431228726",
+      "bytes": 65536,
+      "sha256": "f8aba266c98474d2f414e3882f5a530998e41f664b7fc9f9e73faf9008bf146b",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:36.418598+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=427294720-427360255",
+      "status": 206,
+      "content_range": "bytes 427294720-427360255/431228726",
+      "bytes": 65536,
+      "sha256": "87542c1c3f0da1384b58551d36f7c6faea220524ca080f4251f30cf9775d010c",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:46.435644+00:00"
+    },
+    {
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "range": "bytes=429064192-429129727",
+      "status": 206,
+      "content_range": "bytes 429064192-429129727/431228726",
+      "bytes": 65536,
+      "sha256": "915d59715bcabe999baddfe0e8c54cb5b1a379567de483f83bddebb6d70a353e",
+      "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+      "received_utc": "2026-12-06T11:25:56.679387+00:00"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "test": "missing_fastice",
+    "exit_code": 1,
+    "status": "FIT_EXECUTION_FAILED",
+    "message": "Missing fixed environmental term, including fast ice",
+    "posterior_created": false
+  },
+  {
+    "test": "fewer_than_five_regions",
+    "exit_code": 1,
+    "status": "FIT_EXECUTION_FAILED",
+    "message": "Full input roster does not meet the original minimum of five regions",
+    "posterior_created": false
+  },
+  {
+    "test": "unready_status",
+    "exit_code": 1,
+    "status": "FIT_EXECUTION_FAILED",
+    "message": "Input is not ready for a fit",
+    "posterior_created": false
+  },
+  {
+    "test": "existing_posterior_is_not_overwritten",
+    "exit_code": 1,
+    "status_unchanged": true
+  }
+]

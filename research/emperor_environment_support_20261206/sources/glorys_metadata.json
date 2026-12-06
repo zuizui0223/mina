@@ -1,0 +1,602 @@
+{
+    "metadata": {
+        ".zattrs": {
+            "Conventions": "CF-1.6",
+            "area": "GLOBAL",
+            "contact": "servicedesk.cmems@mercator-ocean.eu",
+            "credit": "E.U. Copernicus Marine Service Information (CMEMS)",
+            "dataset": "global-reanalysis-001-030-monthly",
+            "institution": "Mercator Ocean",
+            "licence": "http://marine.copernicus.eu/services-portfolio/service-commitments-and-licence/",
+            "producer": "CMEMS - Global Monitoring and Forecasting Centre",
+            "product": "GLOBAL_REANALYSIS_001_030",
+            "product_user_manual": "http://marine.copernicus.eu/documents/PUM/CMEMS-GLO-PUM-001-030.pdf",
+            "quality_information_document": "http://marine.copernicus.eu/documents/QUID/CMEMS-GLO-QUID-001-030.pdf",
+            "references": "http://marine.copernicus.eu",
+            "source": "MERCATOR GLORYS12V1",
+            "title": "Monthly mean fields for product GLOBAL_REANALYSIS_PHY_001_030"
+        },
+        ".zgroup": {
+            "zarr_format": 2
+        },
+        "bottomT/.zarray": {
+            "chunks": [
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "bottomT/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": 21.0,
+            "cell_methods": "area: mean",
+            "long_name": "Sea floor potential temperature",
+            "scale_factor": 0.0007324442267417908,
+            "standard_name": "sea_water_potential_temperature_at_sea_floor",
+            "unit_long": "Degrees Celsius",
+            "units": "degrees_C",
+            "valid_max": 22600,
+            "valid_min": -32767
+        },
+        "elevation/.zarray": {
+            "chunks": [
+                50
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                50
+            ],
+            "zarr_format": 2
+        },
+        "elevation/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "elevation"
+            ],
+            "axis": "Z",
+            "long_name": "Depth",
+            "positive": "down",
+            "standard_name": "depth",
+            "unit_long": "Meters",
+            "units": "m",
+            "valid_max": 5727.9169921875,
+            "valid_min": 0.49402499198913574
+        },
+        "latitude/.zarray": {
+            "chunks": [
+                2041
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                2041
+            ],
+            "zarr_format": 2
+        },
+        "latitude/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "latitude"
+            ],
+            "axis": "Y",
+            "long_name": "Latitude",
+            "standard_name": "latitude",
+            "step": 0.08333587646484375,
+            "unit_long": "Degrees North",
+            "units": "degrees_north",
+            "valid_max": 90.0,
+            "valid_min": -80.0
+        },
+        "longitude/.zarray": {
+            "chunks": [
+                4320
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "longitude/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "longitude"
+            ],
+            "axis": "X",
+            "long_name": "Longitude",
+            "standard_name": "longitude",
+            "step": 0.0833282470703125,
+            "unit_long": "Degrees East",
+            "units": "degrees_east",
+            "valid_max": 179.9166717529297,
+            "valid_min": -180.0
+        },
+        "mlotst/.zarray": {
+            "chunks": [
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "mlotst/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": -0.15259255468845367,
+            "cell_methods": "area: mean",
+            "long_name": "Density ocean mixed layer thickness",
+            "scale_factor": 0.15259255468845367,
+            "standard_name": "ocean_mixed_layer_thickness_defined_by_sigma_theta",
+            "unit_long": "Meters",
+            "units": "m",
+            "valid_max": 23400,
+            "valid_min": 1
+        },
+        "siconc/.zarray": {
+            "chunks": [
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "siconc/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": -3.814813680946827e-05,
+            "cell_methods": "area: mean where sea_ice",
+            "long_name": "Ice concentration",
+            "scale_factor": 3.814813680946827e-05,
+            "standard_name": "sea_ice_area_fraction",
+            "unit_long": "Fraction",
+            "units": "1",
+            "valid_max": 28700,
+            "valid_min": 1
+        },
+        "sithick/.zarray": {
+            "chunks": [
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "sithick/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": -0.0007629627361893654,
+            "cell_methods": "area: mean where sea_ice",
+            "long_name": "Sea ice thickness",
+            "scale_factor": 0.0007629627361893654,
+            "standard_name": "sea_ice_thickness",
+            "unit_long": "Meters",
+            "units": "m",
+            "valid_max": 10700,
+            "valid_min": 1
+        },
+        "so/.zarray": {
+            "chunks": [
+                1,
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                50,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "so/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "elevation",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": -0.0015259254723787308,
+            "cell_methods": "area: mean",
+            "long_name": "Salinity",
+            "scale_factor": 0.0015259254723787308,
+            "standard_name": "sea_water_salinity",
+            "unit_long": "Practical Salinity Unit",
+            "units": "1e-3",
+            "valid_max": 31700,
+            "valid_min": 1
+        },
+        "thetao/.zarray": {
+            "chunks": [
+                1,
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                50,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "thetao/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "elevation",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": 21.0,
+            "cell_methods": "area: mean",
+            "long_name": "Temperature",
+            "scale_factor": 0.0007324442267417908,
+            "standard_name": "sea_water_potential_temperature",
+            "unit_long": "Degrees Celsius",
+            "units": "degrees_C",
+            "valid_max": 22600,
+            "valid_min": -32767
+        },
+        "time/.zarray": {
+            "chunks": [
+                342
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405
+            ],
+            "zarr_format": 2
+        },
+        "time/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time"
+            ],
+            "calendar": "gregorian",
+            "units": "hours since 1950-01-01"
+        },
+        "uo/.zarray": {
+            "chunks": [
+                1,
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                50,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "uo/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "elevation",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": 0.0,
+            "cell_methods": "area: mean",
+            "long_name": "Eastward velocity",
+            "scale_factor": 0.0006103701889514923,
+            "standard_name": "eastward_sea_water_velocity",
+            "unit_long": "Meters per second",
+            "units": "m s-1",
+            "valid_max": 4700,
+            "valid_min": -3800
+        },
+        "usi/.zarray": {
+            "chunks": [
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "usi/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": 0.0,
+            "cell_methods": "area: mean where sea_ice",
+            "long_name": "Sea ice eastward velocity",
+            "scale_factor": 3.0518509447574615e-05,
+            "standard_name": "eastward_sea_ice_velocity",
+            "unit_long": "Meters per second",
+            "units": "m s-1",
+            "valid_max": 32760,
+            "valid_min": -32767
+        },
+        "vo/.zarray": {
+            "chunks": [
+                1,
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                50,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "vo/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "elevation",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": 0.0,
+            "cell_methods": "area: mean",
+            "long_name": "Northward velocity",
+            "scale_factor": 0.0006103701889514923,
+            "standard_name": "northward_sea_water_velocity",
+            "unit_long": "Meters per second",
+            "units": "m s-1",
+            "valid_max": 4300,
+            "valid_min": -4900
+        },
+        "vsi/.zarray": {
+            "chunks": [
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "vsi/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": 0.0,
+            "cell_methods": "area: mean where sea_ice",
+            "long_name": "Sea ice northward velocity",
+            "scale_factor": 3.0518509447574615e-05,
+            "standard_name": "northward_sea_ice_velocity",
+            "unit_long": "Meters per second",
+            "units": "m s-1",
+            "valid_max": 32760,
+            "valid_min": -32767
+        },
+        "zos/.zarray": {
+            "chunks": [
+                1,
+                512,
+                2048
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i2",
+            "fill_value": -32767,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                405,
+                2041,
+                4320
+            ],
+            "zarr_format": 2
+        },
+        "zos/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "latitude",
+                "longitude"
+            ],
+            "add_offset": 0.0,
+            "cell_methods": "area: mean",
+            "long_name": "Sea surface height",
+            "scale_factor": 0.00030518509447574615,
+            "standard_name": "sea_surface_height_above_geoid",
+            "unit_long": "Meters",
+            "units": "m",
+            "valid_max": 6100,
+            "valid_min": -7000
+        }
+    },
+    "zarr_consolidated_format": 1
+}

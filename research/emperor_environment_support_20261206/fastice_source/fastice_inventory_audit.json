@@ -1,0 +1,93 @@
+{
+  "accessed_at_jst": "2026-12-06T20:24:31.327746+09:00",
+  "dataset_doi": "10.26179/5d267d1ceb60c",
+  "version": "2.2",
+  "inventory_url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/objects?recursive=true&removeBasePath=true",
+  "inventory_sha256": "865eb9686af9fcaed87edbdf5d49fedde7846447ef570d10a9e46d49fa7c0407",
+  "n_objects": 22,
+  "n_yearly_netcdf": 19,
+  "year_period_sizes": [
+    {
+      "first_year": 2009,
+      "last_year": 2017,
+      "n_files": 9,
+      "bytes": 3881017723,
+      "decimal_GB": 3.881017723,
+      "GiB": 3.614479417912662
+    },
+    {
+      "first_year": 2009,
+      "last_year": 2018,
+      "n_files": 10,
+      "bytes": 4305433253,
+      "decimal_GB": 4.305433253,
+      "GiB": 4.009747182019055
+    },
+    {
+      "first_year": 2008,
+      "last_year": 2017,
+      "n_files": 10,
+      "bytes": 4312216615,
+      "decimal_GB": 4.312216615,
+      "GiB": 4.016064680181444
+    },
+    {
+      "first_year": 2000,
+      "last_year": 2018,
+      "n_files": 19,
+      "bytes": 8185467463,
+      "decimal_GB": 8.185467463,
+      "GiB": 7.623310632072389
+    }
+  ],
+  "full_netcdf_downloaded": false,
+  "head_checks": [
+    {
+      "year": 2009,
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2009.nc",
+      "status": 200,
+      "final_url_without_query": "https://transfer.data.aad.gov.au/aadc-datasets/AAS_4116_Fraser_fastice_circumantarctic/fastice_v2_2/FastIce_70_2009.nc",
+      "headers": {
+        "content-type": "application/x-netcdf",
+        "content-length": "431228726",
+        "etag": "\"51715a78b5c2e90450b8cb9f7f0fcf06-83\"",
+        "last-modified": "Fri, 19 Aug 2022 02:00:48 GMT",
+        "accept-ranges": "bytes"
+      }
+    },
+    {
+      "year": 2018,
+      "url": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/object/download?prefix=fastice_v2_2%2FFastIce_70_2018.nc",
+      "status": 200,
+      "final_url_without_query": "https://transfer.data.aad.gov.au/aadc-datasets/AAS_4116_Fraser_fastice_circumantarctic/fastice_v2_2/FastIce_70_2018.nc",
+      "headers": {
+        "content-type": "application/x-netcdf",
+        "content-length": "424415530",
+        "etag": "\"98aa4c230ca78a636ee6dff9d2d59565-81\"",
+        "last-modified": "Fri, 19 Aug 2022 02:00:50 GMT",
+        "accept-ranges": "bytes"
+      }
+    }
+  ],
+  "temporal_coverage_metadata": [
+    "2000-03-01",
+    "2018-02-28"
+  ],
+  "spatial_resolution_km": 1,
+  "maps_per_full_year_metadata": 24,
+  "total_maps_metadata": 432,
+  "native_class_documentation": {
+    "0": "pack ice or ocean",
+    "1": "continent",
+    "2": "islands",
+    "3": "ice shelf",
+    "4": "fast ice",
+    "5": "manual fast ice edge",
+    "6": "auto fast ice edge"
+  },
+  "classification_source": "https://australianantarcticdivision.github.io/raadtools/reference/readfastice.html",
+  "code_blob_sha": "8ec4b8bb69f5c7be65e09c436e4e13b02c9f06c7",
+  "code_source": "https://github.com/AustralianAntarcticDivision/raadtools/blob/main/R/fastice.R",
+  "primary_data_publication": "https://essd.copernicus.org/articles/12/2987/2020/",
+  "missing_code_status": "See fastice_2009_metadata.json for direct binary metadata probe; documentation lists no separate missing category. Never interpret class 0 as missing."
+}

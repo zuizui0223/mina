@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "decoder": "zarr.open_consolidated + xarray.decode_cf compared against published-metadata chunk decoder",
+  "metadata_sha256": "d10e21886195fe4e018a24d8deb1eaea89272834033f3e3bc752f06f41b872c6",
+  "checks": [
+    {
+      "variable": "so",
+      "year": 2011,
+      "month": 9,
+      "shape": [
+        361,
+        4320
+      ],
+      "valid_cells": 1101879,
+      "missingness_identical": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "variable": "thetao",
+      "year": 2008,
+      "month": 1,
+      "shape": [
+        361,
+        4320
+      ],
+      "valid_cells": 1101879,
+      "missingness_identical": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "variable": "so",
+      "year": 2018,
+      "month": 12,
+      "shape": [
+        361,
+        4320
+      ],
+      "valid_cells": 1101879,
+      "missingness_identical": true,
+      "maximum_absolute_difference": 0.0
+    }
+  ]
+}
