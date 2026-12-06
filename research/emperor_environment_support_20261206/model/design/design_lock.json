@@ -1,0 +1,107 @@
+{
+  "contract_version": "emperor_lagged_attendance_v1",
+  "input_pins": {
+    "joint_support": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/joint_support_summary.json",
+      "sha256": "8f2b088e73d0f7832ceab7f3ce4581d9a8f38b9805f41166603085509ed551cb",
+      "bytes": 2452
+    },
+    "source_roster": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/sources/colony_attributes.csv",
+      "sha256": "472ee5e66ba3b8abea8c6c32230f860051e738ebd788b88890ad25b87c73a54a",
+      "bytes": 5104
+    },
+    "source_inclusion_flags": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/observation_support/record_inclusion_audit.csv",
+      "sha256": "ccb1ffe10e1abd8ed928d8d8366f3128c45d19b8917c38ba867801a6ebd2e681",
+      "bytes": 50623
+    },
+    "observation_support": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/observation_support/colony_observation_support.csv",
+      "sha256": "0c2ca7d8722942ce28f875eaa253f2a3d1ee47e2674c314d6e478a6578392b84",
+      "bytes": 4383
+    },
+    "observation_input_manifest": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/observation_support/input_manifest.json",
+      "sha256": "1546bc1ea18b81a64179e723f363ed8dfb03a2d3bb0343b0b93025e0f3c4f306",
+      "bytes": 4013
+    },
+    "annual_environment": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/environment_diagnostics/annual_environment.csv",
+      "sha256": "8af2864ffbc7fe076328dd382939dea2476652b88159bfc820bdb43abeb083d6",
+      "bytes": 93156
+    },
+    "fastice_features": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/fastice_source/colony_calendar_fastice_features.csv",
+      "sha256": "57ee28a4d18ad6eb4121698a7fd6067d5c6fe3b875fd143a3524a609e2a1731c",
+      "bytes": 70914
+    },
+    "fastice_metric_protocol": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/fastice_source/calendar_metric_protocol.json",
+      "sha256": "1ff64eac1900d9d5ed86a279958e8c9a7ae20c1c282b2d0e9a426d1b27cb03b1",
+      "bytes": 4182
+    },
+    "source_filter_code": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/observation_support/audit_observation_support.py",
+      "sha256": "62f9f094ff233ba36155933c8429f50da6471e2470dd03c9c55dc15273783e37",
+      "bytes": 15994
+    },
+    "model_protocol": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/model/MODEL_PROTOCOL.md",
+      "sha256": "557fafdd5eba2edca7629d3dec8a7f9e0e4d1f79bbadfe87440df690e5a8ec2e",
+      "bytes": 17808
+    },
+    "preparation_code": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/model/prepare_inputs.py",
+      "sha256": "672278a29bfc3f34ffd6457975a48681d353b42f6b34a7eacf8eeafa56301d0a",
+      "bytes": 23023
+    },
+    "r_runner": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/model/run_model.R",
+      "sha256": "daa54588aee73dd99966144d0235533fdff52ebdfcccb11071fe17df1d6b5273",
+      "bytes": 27131
+    },
+    "jags_model": {
+      "path": "/workspace/scratch/6231c98df84e/mina/research/emperor_environment_support_20261206/model/model_state_space.jags",
+      "sha256": "ea45339ec5ef12bfbaef0da2994e364f305d23b8d70a22d783453e4d50073eb8",
+      "bytes": 4065
+    }
+  },
+  "site_ids": [
+    "BEAR",
+    "NOVI",
+    "BRYA",
+    "SMYL",
+    "ROTS",
+    "SMTH",
+    "DOLL",
+    "SNOW",
+    "HALY",
+    "DAWS",
+    "DRES",
+    "RIIS",
+    "ATKA",
+    "SANA",
+    "ASTD",
+    "RAGN",
+    "UMBE",
+    "KLOA",
+    "FOLD",
+    "TAYG",
+    "AMAN",
+    "HASW",
+    "PGEO",
+    "DBAY",
+    "FRAN",
+    "COUL",
+    "ROGE"
+  ],
+  "environmental_terms": [
+    "sic_linear",
+    "sic_quadratic",
+    "fastice",
+    "temperature",
+    "salinity"
+  ],
+  "environment_sha256": "213682d042a741a67cd373f89cdff883c89a337ba6d8d3d9e8f7c34bc63a2781"
+}

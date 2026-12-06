@@ -1,0 +1,217 @@
+{
+  "definition": "Subtract each colony's 2009–2017 mean of each raw term, then divide by pooled sample SD over the final balanced colony-year panel (ddof=1).",
+  "sic_quadratic_definition": "Square original SIC fraction before within-colony centring; do not square standardized SIC anomalies.",
+  "terms": [
+    "sic_linear",
+    "sic_quadratic",
+    "fastice",
+    "temperature",
+    "salinity"
+  ],
+  "raw_columns": [
+    "sic_fraction",
+    "sic_fraction_squared",
+    "fastice_fraction",
+    "thetao_degC",
+    "so_source_1e3"
+  ],
+  "pooled_within_colony_sd": {
+    "sic_linear": 0.0591259820327123,
+    "sic_quadratic": 0.08735136947087292,
+    "fastice": 0.14208997626131675,
+    "temperature": 0.14775966160408552,
+    "salinity": 0.196705098412623
+  },
+  "site_raw_means": {
+    "BEAR": {
+      "sic_linear": 0.554224691358,
+      "sic_quadratic": 0.3090057965669096,
+      "fastice": 0.5375141532889745,
+      "temperature": -1.4022565403338887,
+      "salinity": 33.23446934446666
+    },
+    "NOVI": {
+      "sic_linear": 0.8083956690561112,
+      "sic_quadratic": 0.6612510963199062,
+      "fastice": 0.7881471025418925,
+      "temperature": -1.669372838831111,
+      "salinity": 33.17518580294445
+    },
+    "BRYA": {
+      "sic_linear": 0.7183631172838889,
+      "sic_quadratic": 0.5225194610810951,
+      "fastice": 0.7986724095860747,
+      "temperature": -1.446370480581111,
+      "salinity": 33.453240902677784
+    },
+    "SMYL": {
+      "sic_linear": 0.6657115848406666,
+      "sic_quadratic": 0.447217283646179,
+      "fastice": 0.5766800694377608,
+      "temperature": -1.4083273842222221,
+      "salinity": 33.125913569400005
+    },
+    "ROTS": {
+      "sic_linear": 0.6525832818930001,
+      "sic_quadratic": 0.43663966302778723,
+      "fastice": 0.7242564313696136,
+      "temperature": -1.4672101012733334,
+      "salinity": 32.90721468941111
+    },
+    "SMTH": {
+      "sic_linear": 0.8216352537724446,
+      "sic_quadratic": 0.6766521421312813,
+      "fastice": 0.15802635482252217,
+      "temperature": -1.8477526798288888,
+      "salinity": 34.11377196683333
+    },
+    "DOLL": {
+      "sic_linear": 0.9379524348423334,
+      "sic_quadratic": 0.8802448547893696,
+      "fastice": 0.5017447183402718,
+      "temperature": -1.839891212267778,
+      "salinity": 33.86702311978889
+    },
+    "SNOW": {
+      "sic_linear": 0.7209456569664445,
+      "sic_quadratic": 0.5239218385218429,
+      "fastice": 0.7905407091349154,
+      "temperature": -1.4480446388144446,
+      "salinity": 32.45374659855556
+    },
+    "HALY": {
+      "sic_linear": 0.7478556069960001,
+      "sic_quadratic": 0.5602352330842121,
+      "fastice": 0.17629500711131071,
+      "temperature": -1.5219719871466666,
+      "salinity": 34.01422377587778
+    },
+    "DAWS": {
+      "sic_linear": 0.7276740253412223,
+      "sic_quadratic": 0.5304162666507454,
+      "fastice": 0.4324547095580503,
+      "temperature": -1.452437417482222,
+      "salinity": 34.0036139131
+    },
+    "DRES": {
+      "sic_linear": 0.778656152927111,
+      "sic_quadratic": 0.6106470057453579,
+      "fastice": 0.6972194596829674,
+      "temperature": -1.648530337658889,
+      "salinity": 33.93268929918888
+    },
+    "RIIS": {
+      "sic_linear": 0.7853137611747776,
+      "sic_quadratic": 0.619464113075368,
+      "fastice": 0.913895750679941,
+      "temperature": -1.6525500225377778,
+      "salinity": 33.898199048955554
+    },
+    "ATKA": {
+      "sic_linear": 0.7453472993826666,
+      "sic_quadratic": 0.5594158897335099,
+      "fastice": 0.8676422885944556,
+      "temperature": -1.658078793513333,
+      "salinity": 33.86771452205556
+    },
+    "SANA": {
+      "sic_linear": 0.7345734405457778,
+      "sic_quadratic": 0.5479377494618703,
+      "fastice": 0.44346511115969134,
+      "temperature": -1.5875944368733332,
+      "salinity": 33.89330110205556
+    },
+    "ASTD": {
+      "sic_linear": 0.7172986625515555,
+      "sic_quadratic": 0.5228963342373799,
+      "fastice": 0.8764124938614047,
+      "temperature": -1.6740885461100001,
+      "salinity": 33.78490415318889
+    },
+    "RAGN": {
+      "sic_linear": 0.7414871111110001,
+      "sic_quadratic": 0.5556840010975593,
+      "fastice": 0.004732094421941466,
+      "temperature": -1.7583171203744445,
+      "salinity": 33.59944509698889
+    },
+    "UMBE": {
+      "sic_linear": 0.8038620701057778,
+      "sic_quadratic": 0.6494999545221192,
+      "fastice": 0.8514201432084507,
+      "temperature": -1.6942817790288889,
+      "salinity": 33.741116700599996
+    },
+    "KLOA": {
+      "sic_linear": 0.7673304526748889,
+      "sic_quadratic": 0.5921495381305089,
+      "fastice": 0.8884000571626891,
+      "temperature": -1.606203324402222,
+      "salinity": 33.74041630885556
+    },
+    "FOLD": {
+      "sic_linear": 0.8030954124577777,
+      "sic_quadratic": 0.6492832820989298,
+      "fastice": 0.878056293359421,
+      "temperature": -1.5748349092911114,
+      "salinity": 33.829808825
+    },
+    "TAYG": {
+      "sic_linear": 0.768469851852,
+      "sic_quadratic": 0.5937825557582901,
+      "fastice": 0.8494273523467325,
+      "temperature": -1.5525621435055557,
+      "salinity": 33.932030161377774
+    },
+    "AMAN": {
+      "sic_linear": 0.6498823633156667,
+      "sic_quadratic": 0.4227753266917931,
+      "fastice": 0.7672729994760087,
+      "temperature": -1.2738107544855555,
+      "salinity": 33.92588891686666
+    },
+    "HASW": {
+      "sic_linear": 0.6277253333333332,
+      "sic_quadratic": 0.39533092233532857,
+      "fastice": 0.8217418968485664,
+      "temperature": -1.427154941931111,
+      "salinity": 33.82257383176667
+    },
+    "PGEO": {
+      "sic_linear": 0.743280941357889,
+      "sic_quadratic": 0.5560526793879021,
+      "fastice": 0.7671264759781864,
+      "temperature": -1.679863075104444,
+      "salinity": 33.842478469899994
+    },
+    "DBAY": {
+      "sic_linear": 0.8790476190477778,
+      "sic_quadratic": 0.7734549076825536,
+      "fastice": 0.4212865234423734,
+      "temperature": -1.8155485295822222,
+      "salinity": 33.825475216222216
+    },
+    "FRAN": {
+      "sic_linear": 0.7378779259259999,
+      "sic_quadratic": 0.5446610293592261,
+      "fastice": 0.07350632640861993,
+      "temperature": -1.359760442787778,
+      "salinity": 34.30969812868889
+    },
+    "COUL": {
+      "sic_linear": 0.7789752116401112,
+      "sic_quadratic": 0.6072820969239978,
+      "fastice": 0.7421355854266252,
+      "temperature": -1.5382389447544444,
+      "salinity": 33.880490211977786
+    },
+    "ROGE": {
+      "sic_linear": 0.702813948626,
+      "sic_quadratic": 0.49450361153642597,
+      "fastice": 0.7523903434418159,
+      "temperature": -1.5440699646177778,
+      "salinity": 34.01444618006666
+    }
+  },
+  "regional_deletions": "Preserve these means/scales; no restandardization after removing a region."
+}

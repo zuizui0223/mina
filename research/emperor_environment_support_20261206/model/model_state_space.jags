@@ -1,0 +1,90 @@
+# Emperor lagged attendance model, contract emperor_lagged_attendance_v1.
+# Observation model and original process priors follow davidiles/EMPE_Global
+# revision 13f71112da43c1fd082273677757b41c550457ed / EMPE_model_empirical.jags.
+# New components: prespecified environmental growth terms and centred shared
+# year effects. These are attendance-index associations, not vital rates.
+model {
+  X1_mean ~ dunif(0, 50000)
+  logX1_mean <- log(X1_mean)
+  logX1_tau ~ dgamma(0.001, 0.001)
+  logX1_sigma <- 1 / sqrt(logX1_tau)
+
+  r_mean_grandmean_mu ~ dnorm(0, 25)
+  r_mean_grandmean_tau ~ dgamma(0.001, 0.001)
+  r_mean_grandmean_sigma <- 1 / sqrt(r_mean_grandmean_tau)
+  r_tau ~ dgamma(0.001, 0.001)
+  r_sigma <- 1 / sqrt(r_tau)
+
+  for (p in 1:n_terms) {
+    beta[p] ~ dnorm(0, 4)
+  }
+  sigma_year ~ dnorm(0, 11.1111111111111) T(0,)
+  year_tau <- 1 / pow(sigma_year, 2)
+  for (t in 1:n_transitions) {
+    year_raw[t] ~ dnorm(0, year_tau)
+  }
+  year_raw_mean <- mean(year_raw[])
+  for (t in 1:n_transitions) {
+    year_effect[t] <- year_raw[t] - year_raw_mean
+  }
+
+  prob_occ ~ dunif(0, 1)
+  for (s in 1:n_sites) {
+    log_X[s, 1] ~ dnorm(logX1_mean, logX1_tau)
+    r_mean[s] ~ dnorm(r_mean_grandmean_mu, r_mean_grandmean_tau)
+    for (t in 1:n_transitions) {
+      growth_mean[s, t] <- r_mean[s] + year_effect[t] + inprod(beta[], environment[s, t, ])
+      log_X[s, t + 1] ~ dnorm(log_X[s, t] + growth_mean[s, t], r_tau)
+    }
+    for (t in 1:n_years) {
+      z_occ[s, t] ~ dbern(prob_occ)
+      N[s, t] <- exp(log_X[s, t]) * z_occ[s, t]
+    }
+  }
+
+  DoS_slope ~ dnorm(0, 25)
+  aerial_tau ~ dgamma(0.001, 0.001)
+  aerial_sigma <- 1 / sqrt(aerial_tau)
+  for (i in 1:n_obs_aerial) {
+    aerial_log_location[i] <- log_X[aerial_site[i], aerial_year[i]] + aerial_DoS[i] * DoS_slope - 0.5 * pow(aerial_sigma, 2)
+    lambda[i] ~ dlnorm(aerial_log_location[i], aerial_tau)
+    adult_expected[i] <- z_occ[aerial_site[i], aerial_year[i]] * lambda[i]
+    adult_count[i] ~ dpois(adult_expected[i])
+
+    sim_lambda[i] ~ dlnorm(aerial_log_location[i], aerial_tau)
+    sim_adult_count[i] ~ dpois(z_occ[aerial_site[i], aerial_year[i]] * sim_lambda[i])
+    # Integrate the observation-specific lognormal effect for discrepancy centring.
+    aerial_curve[i] <- N[aerial_site[i], aerial_year[i]] * exp(aerial_DoS[i] * DoS_slope)
+    aerial_sq_observed[i] <- pow(adult_count[i] - aerial_curve[i], 2)
+    aerial_sq_replicated[i] <- pow(sim_adult_count[i] - aerial_curve[i], 2)
+    aerial_zero_observed[i] <- equals(adult_count[i], 0)
+    aerial_zero_replicated[i] <- equals(sim_adult_count[i], 0)
+  }
+  RMSE_aerial_observed <- sqrt(mean(aerial_sq_observed[]))
+  RMSE_aerial_replicated <- sqrt(mean(aerial_sq_replicated[]))
+  zeros_aerial_observed <- sum(aerial_zero_observed[])
+  zeros_aerial_replicated <- sum(aerial_zero_replicated[])
+
+  for (q in 1:3) {
+    sat_slope[q] ~ dnorm(1, 25)
+    sat_CV[q] ~ dunif(0, 2)
+  }
+  for (i in 1:n_obs_satellite) {
+    sat_expected[i] <- N[satellite_site[i], satellite_year[i]] * sat_slope[img_qual[i]] * exp(DoS_slope * satellite_DoS[i])
+    sat_sigma[i] <- sat_expected[i] * sat_CV[img_qual[i]] + 0.00001
+    sat_tau[i] <- pow(sat_sigma[i], -2)
+    satellite[i] ~ dnorm(sat_expected[i], sat_tau[i])
+    sim_satellite[i] ~ dnorm(sat_expected[i], sat_tau[i])
+    satellite_sq_observed[i] <- pow(satellite[i] - sat_expected[i], 2)
+    satellite_sq_replicated[i] <- pow(sim_satellite[i] - sat_expected[i], 2)
+    # The observation likelihood is continuous; exact-zero PPC is not defined.
+    satellite_structural_zero[i] <- 1 - z_occ[satellite_site[i], satellite_year[i]]
+  }
+  RMSE_satellite_observed <- sqrt(mean(satellite_sq_observed[]))
+  RMSE_satellite_replicated <- sqrt(mean(satellite_sq_replicated[]))
+  satellite_occupancy_implied_zeros <- sum(satellite_structural_zero[])
+  for (q in 1:3) {
+    RMSE_satellite_observed_quality[q] <- sqrt(inprod(quality_mask[q, ], satellite_sq_observed[]) / max(1, n_quality[q]))
+    RMSE_satellite_replicated_quality[q] <- sqrt(inprod(quality_mask[q, ], satellite_sq_replicated[]) / max(1, n_quality[q]))
+  }
+}

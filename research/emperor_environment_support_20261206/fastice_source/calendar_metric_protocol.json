@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-12-06T11:41:36.844651+00:00",
+  "blinding": "No colony-level response magnitudes, effects, fitted results, or trends opened. Calendar aggregation chosen before any such access.",
+  "source_doi": "10.26179/5d267d1ceb60c",
+  "source_version": "2.2",
+  "source_inventory_api": "https://data.aad.gov.au/eds/api/dataset/f88a75e3-257f-4904-99ef-764e5cf9a064/objects?recursive=true&removeBasePath=true",
+  "roster_git_commit": "13f71112da43c1fd082273677757b41c550457ed",
+  "roster_sha256": "472ee5e66ba3b8abea8c6c32230f860051e738ebd788b88890ad25b87c73a54a",
+  "years": [
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "radius_km": 3,
+  "grid_selection": "Native cell centres within3km WGS84 geodesic distance of fixed public approximate colony lat/lon; exact x/y axes; working projection empirically validated using native latitude/longitude at all50 central cells.",
+  "metric_name": "fastice_fraction",
+  "metric_formula": "sum_t duration_days_t * (n_class4_t+n_class5_t+n_class6_t)/(n_class0_t+n_class4_t+n_class5_t+n_class6_t) / sum_t duration_days_t, over marine-supported source windows only",
+  "metric_missing": "NA if no marine-supported window; support_complete false if any window lacks marine cells or has unrecognized labels; no value0 is used to represent absent marine domain.",
+  "time_weights": "Source mosaic start to nextstart; final interval closes atJanuary1 of nextyear. Calendar-year aggregation is a fixed study adaptation; source persistence definition itself is fraction of timecovered.",
+  "spatial_weights": "Equal native grid cells, not source per-cell earth area; output is grid-cell fraction and not an exact square-kilometre area.",
+  "support_complete": "1 iff all24 source windows, all native labels recognized0..6, >=1 marine cell in every window, geometryverified. No empirical coverage threshold fitted.",
+  "primary_codes": [
+    4,
+    5,
+    6
+  ],
+  "marine_codes": [
+    0,
+    4,
+    5,
+    6
+  ],
+  "land_or_shelf_codes": [
+    1,
+    2,
+    3
+  ],
+  "missing_policy": "Only unrecognized values including nativeint8fill -127 are missing. Nonstandard FillValue=0 metadata is ignored because code0 is explicitly observed ocean/packice.",
+  "diagnostics_only": [
+    "class4onlyfraction",
+    "manualedge5fraction",
+    "automaticedge6fraction",
+    "nearestcellfraction",
+    "AprilNovemberpersistence"
+  ],
+  "interpretation": "Prior-calendar-year local fast-ice environment adjustment for later population-index change; not direct annual substrate loss, exactbreakupdate, causal effect, or pointwise uncertainty model.",
+  "source_support": [
+    {
+      "url": "https://tc.copernicus.org/articles/15/5061/2021/",
+      "supports": "Persistence as fraction of time series covered byfastice; source maps contiguous."
+    },
+    {
+      "url": "https://australianantarcticdivision.github.io/raadtools/reference/readfastice.html",
+      "supports": "Classes0..6; official example selects>=4 asfastice."
+    },
+    {
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.tmpg4f547",
+      "supports": "Public habitat study methods use3kmcolony buffer. Its persistence product is a longperiod spatialsummary, not the yearlyfeatures built here."
+    },
+    {
+      "url": "https://essd.copernicus.org/articles/12/2987/2020/",
+      "supports": "1kmgrid, 15day persistentclassification, manual/automaticedge distinction, manualedgeerror and temporalborrowing undercloud."
+    }
+  ],
+  "limitations": [
+    "Approximate static colony coordinates omit annual colony relocation.",
+    "Manualedge location error reported~5.48pixels by source paper may dominate a3km buffer.",
+    "Complete classification is not a count of direct cloud-free observations; manual delineation can use adjacenttime periods.",
+    "No spatial/temporal per-pixel error covariance or calibrated localuncertainty is provided. Class4vs4..6 difference is a codingdiagnostic only.",
+    "Finalcalendarwindow duration convention comes fromcontiguous starts, not explicitCFtime_bounds; leap-year details remain inactualmetadata.",
+    "No newwindow/radius search or effectmodeling is performed."
+  ]
+}
