@@ -1,0 +1,377 @@
+{
+  "status": "SYNTHETIC_GENERATION_COMPLETE_NOT_FITTED",
+  "response_values_read": false,
+  "design_blob": "e3a0e2669dbb12c8ee8b4deb81693f28cfcaa55a",
+  "observation_schedule_blob": "a037c4bd45630df44a75f95f84155ca534078ee0",
+  "replicates": [
+    {
+      "id": "null",
+      "seed": 20261210,
+      "true_beta": [
+        0.04,
+        -0.02,
+        0.04,
+        0,
+        0
+      ],
+      "assumed_parameters": {
+        "process_sd": 0.2,
+        "aerial_sd": 0.2,
+        "quality_cv": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "quality_slope": [
+          0.9,
+          1,
+          1.1
+        ],
+        "occupancy_probability": 1,
+        "initial_mean": 5000,
+        "initial_log_sd": 0.35,
+        "mean_growth": 0,
+        "site_growth_sd": 0.04,
+        "year_sd": 0.1,
+        "dos_slope": -0.003,
+        "ice_beta": [
+          0.04,
+          -0.02,
+          0.04
+        ],
+        "id": "null",
+        "seed": 20261210,
+        "temperature": 0,
+        "salinity": 0
+      },
+      "negative_satellite_areas": 0,
+      "zero_aerial_counts": 0,
+      "unoccupied_latent_years": 0,
+      "n_aerial": 111,
+      "n_satellite": 272,
+      "quality_counts": [
+        99,
+        79,
+        94
+      ],
+      "runner_input_status": "READY_FOR_UNCHANGED_JAGS_RUNNER"
+    },
+    {
+      "id": "temperature_pos",
+      "seed": 20261211,
+      "true_beta": [
+        0.04,
+        -0.02,
+        0.04,
+        0.1,
+        0
+      ],
+      "assumed_parameters": {
+        "process_sd": 0.2,
+        "aerial_sd": 0.2,
+        "quality_cv": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "quality_slope": [
+          0.9,
+          1,
+          1.1
+        ],
+        "occupancy_probability": 1,
+        "initial_mean": 5000,
+        "initial_log_sd": 0.35,
+        "mean_growth": 0,
+        "site_growth_sd": 0.04,
+        "year_sd": 0.1,
+        "dos_slope": -0.003,
+        "ice_beta": [
+          0.04,
+          -0.02,
+          0.04
+        ],
+        "id": "temperature_pos",
+        "seed": 20261211,
+        "temperature": 0.1,
+        "salinity": 0
+      },
+      "negative_satellite_areas": 0,
+      "zero_aerial_counts": 0,
+      "unoccupied_latent_years": 0,
+      "n_aerial": 111,
+      "n_satellite": 272,
+      "quality_counts": [
+        99,
+        79,
+        94
+      ],
+      "runner_input_status": "READY_FOR_UNCHANGED_JAGS_RUNNER"
+    },
+    {
+      "id": "temperature_neg",
+      "seed": 20261212,
+      "true_beta": [
+        0.04,
+        -0.02,
+        0.04,
+        -0.1,
+        0
+      ],
+      "assumed_parameters": {
+        "process_sd": 0.2,
+        "aerial_sd": 0.2,
+        "quality_cv": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "quality_slope": [
+          0.9,
+          1,
+          1.1
+        ],
+        "occupancy_probability": 1,
+        "initial_mean": 5000,
+        "initial_log_sd": 0.35,
+        "mean_growth": 0,
+        "site_growth_sd": 0.04,
+        "year_sd": 0.1,
+        "dos_slope": -0.003,
+        "ice_beta": [
+          0.04,
+          -0.02,
+          0.04
+        ],
+        "id": "temperature_neg",
+        "seed": 20261212,
+        "temperature": -0.1,
+        "salinity": 0
+      },
+      "negative_satellite_areas": 0,
+      "zero_aerial_counts": 0,
+      "unoccupied_latent_years": 0,
+      "n_aerial": 111,
+      "n_satellite": 272,
+      "quality_counts": [
+        99,
+        79,
+        94
+      ],
+      "runner_input_status": "READY_FOR_UNCHANGED_JAGS_RUNNER"
+    },
+    {
+      "id": "salinity_pos",
+      "seed": 20261213,
+      "true_beta": [
+        0.04,
+        -0.02,
+        0.04,
+        0,
+        0.1
+      ],
+      "assumed_parameters": {
+        "process_sd": 0.2,
+        "aerial_sd": 0.2,
+        "quality_cv": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "quality_slope": [
+          0.9,
+          1,
+          1.1
+        ],
+        "occupancy_probability": 1,
+        "initial_mean": 5000,
+        "initial_log_sd": 0.35,
+        "mean_growth": 0,
+        "site_growth_sd": 0.04,
+        "year_sd": 0.1,
+        "dos_slope": -0.003,
+        "ice_beta": [
+          0.04,
+          -0.02,
+          0.04
+        ],
+        "id": "salinity_pos",
+        "seed": 20261213,
+        "temperature": 0,
+        "salinity": 0.1
+      },
+      "negative_satellite_areas": 0,
+      "zero_aerial_counts": 0,
+      "unoccupied_latent_years": 0,
+      "n_aerial": 111,
+      "n_satellite": 272,
+      "quality_counts": [
+        99,
+        79,
+        94
+      ],
+      "runner_input_status": "READY_FOR_UNCHANGED_JAGS_RUNNER"
+    },
+    {
+      "id": "salinity_neg",
+      "seed": 20261214,
+      "true_beta": [
+        0.04,
+        -0.02,
+        0.04,
+        0,
+        -0.1
+      ],
+      "assumed_parameters": {
+        "process_sd": 0.2,
+        "aerial_sd": 0.2,
+        "quality_cv": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "quality_slope": [
+          0.9,
+          1,
+          1.1
+        ],
+        "occupancy_probability": 1,
+        "initial_mean": 5000,
+        "initial_log_sd": 0.35,
+        "mean_growth": 0,
+        "site_growth_sd": 0.04,
+        "year_sd": 0.1,
+        "dos_slope": -0.003,
+        "ice_beta": [
+          0.04,
+          -0.02,
+          0.04
+        ],
+        "id": "salinity_neg",
+        "seed": 20261214,
+        "temperature": 0,
+        "salinity": -0.1
+      },
+      "negative_satellite_areas": 0,
+      "zero_aerial_counts": 0,
+      "unoccupied_latent_years": 0,
+      "n_aerial": 111,
+      "n_satellite": 272,
+      "quality_counts": [
+        99,
+        79,
+        94
+      ],
+      "runner_input_status": "READY_FOR_UNCHANGED_JAGS_RUNNER"
+    },
+    {
+      "id": "joint",
+      "seed": 20261215,
+      "true_beta": [
+        0.04,
+        -0.02,
+        0.04,
+        0.2,
+        -0.2
+      ],
+      "assumed_parameters": {
+        "process_sd": 0.2,
+        "aerial_sd": 0.2,
+        "quality_cv": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "quality_slope": [
+          0.9,
+          1,
+          1.1
+        ],
+        "occupancy_probability": 1,
+        "initial_mean": 5000,
+        "initial_log_sd": 0.35,
+        "mean_growth": 0,
+        "site_growth_sd": 0.04,
+        "year_sd": 0.1,
+        "dos_slope": -0.003,
+        "ice_beta": [
+          0.04,
+          -0.02,
+          0.04
+        ],
+        "id": "joint",
+        "seed": 20261215,
+        "temperature": 0.2,
+        "salinity": -0.2
+      },
+      "negative_satellite_areas": 0,
+      "zero_aerial_counts": 0,
+      "unoccupied_latent_years": 0,
+      "n_aerial": 111,
+      "n_satellite": 272,
+      "quality_counts": [
+        99,
+        79,
+        94
+      ],
+      "runner_input_status": "READY_FOR_UNCHANGED_JAGS_RUNNER"
+    },
+    {
+      "id": "stress",
+      "seed": 20261216,
+      "true_beta": [
+        0.04,
+        -0.02,
+        0.04,
+        0.2,
+        -0.2
+      ],
+      "assumed_parameters": {
+        "process_sd": 0.35,
+        "aerial_sd": 0.35,
+        "quality_cv": [
+          0.35,
+          0.5,
+          0.7
+        ],
+        "quality_slope": [
+          0.9,
+          1,
+          1.1
+        ],
+        "occupancy_probability": 0.98,
+        "initial_mean": 5000,
+        "initial_log_sd": 0.35,
+        "mean_growth": 0,
+        "site_growth_sd": 0.04,
+        "year_sd": 0.1,
+        "dos_slope": -0.003,
+        "ice_beta": [
+          0.04,
+          -0.02,
+          0.04
+        ],
+        "id": "stress",
+        "seed": 20261216,
+        "temperature": 0.2,
+        "salinity": -0.2
+      },
+      "negative_satellite_areas": 9,
+      "zero_aerial_counts": 1,
+      "unoccupied_latent_years": 7,
+      "n_aerial": 111,
+      "n_satellite": 272,
+      "quality_counts": [
+        99,
+        79,
+        94
+      ],
+      "runner_input_status": "HOLD_NEGATIVE_NORMAL_AREA"
+    }
+  ],
+  "limitations": [
+    "Seven single-replicate feasibility cases are not a power estimate.",
+    "Quality allocation is hypothetical; no empirical response opened.",
+    "Normal area likelihood may generate negatives incompatible with runner; retain entire failed case."
+  ]
+}
