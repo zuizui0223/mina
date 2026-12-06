@@ -1,0 +1,30 @@
+name: Adélie stage 7 exact source semantics
+on:
+  push:
+    branches: [analysis/adelie-reproduction-multiregion-20261205]
+    paths:
+      - '.github/workflows/adelie-multiregion-stage7-semantics.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_stage7_source_semantics.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.3 pandas==2.2.3 openpyxl==3.1.5
+      - name: Inspect exact GPS and source metadata only
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_stage7_source_semantics.py" audit
+          (cd audit; sha256sum source_semantics.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adelie-stage7-source-semantics
+          path: audit/
+          retention-days: 30
