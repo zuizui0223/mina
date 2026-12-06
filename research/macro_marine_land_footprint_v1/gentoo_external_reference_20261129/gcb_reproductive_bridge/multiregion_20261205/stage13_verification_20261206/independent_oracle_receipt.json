@@ -1,0 +1,92 @@
+{
+  "status": "PASSED",
+  "source_commit": "809e111ceca845c199b0177816d35a2db9c03ee2",
+  "verified_at_utc": "2026-12-06T11:14:53.128978+00:00",
+  "source_pins": {
+    "diagnostic": {
+      "filename": "stage13_compound_diagnostic.py",
+      "git_blob_sha1": "47747c23e100f56463626526fbe5a9f18b05adb5",
+      "sha256": "10b2d36fc796c960354d72363b3d33a69b5dee71955bfba4c5677ca280835ace"
+    },
+    "stage12": {
+      "filename": "stage12_historical_features.py",
+      "git_blob_sha1": "771968d6fa8aece04f55802b6bc4e8fc8cdceb27",
+      "sha256": "b6a0c1bec7dccc30c9315dba322e4ce3cd1b6b10fc9daedf9fa793155d457099"
+    },
+    "stage13": {
+      "filename": "stage13_historical_compound_features.py",
+      "git_blob_sha1": "338c4b92dd716bb321880ec913d459a3f44b61f5",
+      "sha256": "7b3b212306e016e2f1819c6d642c03a2c6df8d55c044ca7b37b8e358435d769d"
+    }
+  },
+  "bundled_edge_cases": 8,
+  "independent_oracle_comparisons": 6606,
+  "case_construction": "2 * (C(27,1) + C(27,2) + C(27,3)); 27 states = {-2,0,2}^3; f=1; wide equals local or additionally contains zero",
+  "native_preservation": {
+    "equal_after_normalization": true,
+    "removed_nodes": {
+      "initialization": 1,
+      "series_hook": 1,
+      "return_item": 1
+    },
+    "ignored": "AST source-location metadata; comments and formatting are not AST nodes"
+  },
+  "observed_export": {
+    "filename": "historical_compound_by_site_year_scale.csv",
+    "sha256": "8fe2c73baf37e984a6a442a14aad780b29d0981859a92b8e41ffc92e541b8b51",
+    "rows": 1800,
+    "years": [
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "multipliers": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "unique_warming_freshening_metrics_all_zero": true,
+    "standard_nonzero_years_2005_2018": {
+      "Pointe Geologie": [
+        2005,
+        2010,
+        2011,
+        2012,
+        2013,
+        2016
+      ],
+      "Signy": [
+        2010,
+        2012
+      ]
+    },
+    "scope": "Inspection of derived CSV only; no raw climate-array recomputation"
+  },
+  "limits": [
+    "No independent recomputation from original OSI/GLORYS arrays",
+    "Finite synthetic state-space verification is not an exhaustive proof over floating-point inputs",
+    "Zero unique warming-freshening does not establish absence from alternative minimal patterns",
+    "No biological outcomes read, no models fitted, no eligibility promoted"
+  ]
+}

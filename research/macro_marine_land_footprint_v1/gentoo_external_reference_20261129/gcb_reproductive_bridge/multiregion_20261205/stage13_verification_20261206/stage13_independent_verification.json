@@ -1,0 +1,184 @@
+{
+  "status": "OFFLINE_ARTIFACT_VERIFICATION_PASSED",
+  "verified_at_utc": "2026-12-06T11:13:27.045229+00:00",
+  "run_id": 47641781007,
+  "head_sha": "809e111ceca845c199b0177816d35a2db9c03ee2",
+  "artifacts": {
+    "stage12": {
+      "zip_sha256": "a263d4b22420cb8d3833ae33ec0adc2173ea3e04a9cf09ebb6643a58f97001bb",
+      "bytes": 28886,
+      "member_sha256": {
+        "SOURCE_AND_USE.md": "afd79661a16d086550f86835e70ca21a98fd11202085027580fdf5e1ff3fbc3f",
+        "climate_only_adjacent_contrasts.csv": "a0687bf28b2e6ac6f2568fd9d2f5088d09f04d88d6cd32c4ef55569eed929428",
+        "local_centre_mapping.csv": "6dcff9a22350a53c18f2999d5e4444101e53ebff440ed3a7cf12ed5c7b21f55a",
+        "receipt.json": "9f9e6c597a4ff1bd96a22e8f3eabcaa7f136175588fdcb4c2deac78a0a2cf67a",
+        "site_december_means_anomalies.csv": "2393fa3558e15d41a809486cf29669c3d3d3225f59104df00145e89c9f56c936",
+        "support_replay.csv": "125fc94cad79f9a9d92089f22549bdbda5d4ade2d2994183fba6d3a602ff0404"
+      },
+      "crc_and_complete_manifest": true
+    },
+    "stage13": {
+      "zip_sha256": "5477fad1ded600eeb71f0d25572f754eb80621d3066bfbda5f1558d527100b88",
+      "bytes": 25413,
+      "member_sha256": {
+        "SOURCE_AND_USE.md": "afd79661a16d086550f86835e70ca21a98fd11202085027580fdf5e1ff3fbc3f",
+        "climate_only_adjacent_contrasts_M1_M2_M3.csv": "c0c0d824daf8932488a763014d7c80d630d6dc987f7e212e6d4dcbdb24bbc4de",
+        "historical_compound_by_site_year_scale.csv": "8fe2c73baf37e984a6a442a14aad780b29d0981859a92b8e41ffc92e541b8b51",
+        "historical_compound_regional_year_scale.csv": "c02ac3f0f111b6085ce3507614d5603caead01f955bdc9886954ffebbadcd257",
+        "receipt.json": "c940decd95fc64830dd7f5430ad6c389f1931f8764f360d553ed21fb1a2d0c26",
+        "support_replay.csv": "125fc94cad79f9a9d92089f22549bdbda5d4ade2d2994183fba6d3a602ff0404"
+      },
+      "crc_and_complete_manifest": true
+    }
+  },
+  "old_feature_rows_exact_numeric_and_textual": 325,
+  "support_rows_exact": 50,
+  "annual_site_year_scale_rows": 1800,
+  "regional_year_scale_rows": 144,
+  "m3_prev_and_change_rows_reconstructed": 325,
+  "scalar_partition_checks": "all 1800 rows passed; integer-centre counts verified",
+  "monotonic_site_year_series": 600,
+  "source_receipt_and_attribution_preserved": true,
+  "regional_summary_independently_recomputed": {
+    "Pointe Geologie": {
+      "0.5": {
+        "compound_unmatched_mean": 0.3254195011337869,
+        "compound_unmatched_range": [
+          0.0,
+          0.7257142857142858
+        ],
+        "nonzero_years": 13,
+        "compound_change_sd": 0.3316560977816739,
+        "mean_local_compound": 0.6197732426303855,
+        "mean_wide_availability": 0.5460770975056689,
+        "mean_compound_recovered": 0.2943537414965986,
+        "mean_unique_warming_freshening": 0.0,
+        "mean_unique_warming_freshening_unmatched": 0.0,
+        "nonzero_year_values": {
+          "2005": 0.08857142857142858,
+          "2006": 0.3628571428571429,
+          "2007": 0.28222222222222226,
+          "2009": 0.44349206349206344,
+          "2010": 0.28222222222222226,
+          "2011": 0.6047619047619047,
+          "2012": 0.5968253968253968,
+          "2013": 0.7257142857142858,
+          "2014": 0.2015873015873016,
+          "2015": 0.12095238095238095,
+          "2016": 0.6371428571428572,
+          "2017": 0.12095238095238095,
+          "2018": 0.08857142857142858
+        }
+      },
+      "1.0": {
+        "compound_unmatched_mean": 0.08927437641723356,
+        "compound_unmatched_range": [
+          0.0,
+          0.32253968253968257
+        ],
+        "nonzero_years": 6,
+        "compound_change_sd": 0.13816358789252597,
+        "mean_local_compound": 0.43541950113378686,
+        "mean_wide_availability": 0.8848072562358277,
+        "mean_compound_recovered": 0.34614512471655334,
+        "mean_unique_warming_freshening": 0.0,
+        "mean_unique_warming_freshening_unmatched": 0.0,
+        "nonzero_year_values": {
+          "2005": 0.04031746031746032,
+          "2010": 0.2015873015873016,
+          "2011": 0.32253968253968257,
+          "2012": 0.32253968253968257,
+          "2013": 0.12095238095238095,
+          "2016": 0.2419047619047619
+        }
+      },
+      "2.0": {
+        "compound_unmatched_mean": 0.008639455782312925,
+        "compound_unmatched_range": [
+          0.0,
+          0.08063492063492064
+        ],
+        "nonzero_years": 2,
+        "compound_change_sd": 0.03680463746198736,
+        "mean_local_compound": 0.22519274376417237,
+        "mean_wide_availability": 0.991360544217687,
+        "mean_compound_recovered": 0.21655328798185944,
+        "mean_unique_warming_freshening": 0.0,
+        "mean_unique_warming_freshening_unmatched": 0.0,
+        "nonzero_year_values": {
+          "2011": 0.08063492063492064,
+          "2016": 0.04031746031746032
+        }
+      }
+    },
+    "Signy": {
+      "0.5": {
+        "compound_unmatched_mean": 0.2914629311484075,
+        "compound_unmatched_range": [
+          0.04278445883441258,
+          0.8502543940795559
+        ],
+        "nonzero_years": 14,
+        "compound_change_sd": 0.40252434500402684,
+        "mean_local_compound": 0.4266799920708339,
+        "mean_wide_availability": 0.3701433857539315,
+        "mean_compound_recovered": 0.13521706092242633,
+        "mean_unique_warming_freshening": 0.0,
+        "mean_unique_warming_freshening_unmatched": 0.0,
+        "nonzero_year_values": {
+          "2005": 0.2675763182238668,
+          "2006": 0.06417668825161887,
+          "2007": 0.2567067530064755,
+          "2008": 0.32088344125809437,
+          "2009": 0.14974560592044403,
+          "2010": 0.6845513413506013,
+          "2011": 0.1711378353376503,
+          "2012": 0.8502543940795559,
+          "2013": 0.04278445883441258,
+          "2014": 0.2567067530064755,
+          "2015": 0.486586493987049,
+          "2016": 0.2940564292321924,
+          "2017": 0.10696114708603145,
+          "2018": 0.12835337650323775
+        }
+      },
+      "1.0": {
+        "compound_unmatched_mean": 0.04850832562442183,
+        "compound_unmatched_range": [
+          0.0,
+          0.6363320999074931
+        ],
+        "nonzero_years": 2,
+        "compound_change_sd": 0.26036802520356744,
+        "mean_local_compound": 0.2215375974626668,
+        "mean_wide_availability": 0.7853508656006343,
+        "mean_compound_recovered": 0.17302927183824504,
+        "mean_unique_warming_freshening": 0.0,
+        "mean_unique_warming_freshening_unmatched": 0.0,
+        "nonzero_year_values": {
+          "2010": 0.04278445883441258,
+          "2012": 0.6363320999074931
+        }
+      },
+      "2.0": {
+        "compound_unmatched_mean": 0.0015280163869433063,
+        "compound_unmatched_range": [
+          0.0,
+          0.02139222941720629
+        ],
+        "nonzero_years": 1,
+        "compound_change_sd": 0.008733341088785228,
+        "mean_local_compound": 0.09129278445883439,
+        "mean_wide_availability": 0.9923599180652835,
+        "mean_compound_recovered": 0.08976476807189109,
+        "mean_unique_warming_freshening": 0.0,
+        "mean_unique_warming_freshening_unmatched": 0.0,
+        "nonzero_year_values": {
+          "2012": 0.02139222941720629
+        }
+      }
+    }
+  },
+  "unique_warming_freshening_zero_rows": 1800,
+  "scope": "Independent output audit. Original climate arrays were not re-extracted locally. Their replay and direct numerical checks are recorded by the successful pinned workflow. No biological validation or model fitting."
+}
