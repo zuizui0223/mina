@@ -1,0 +1,89 @@
+name: Emperor synthetic diagnostics and bounded convergence retry
+on:
+  push:
+    branches:
+      - analysis/emperor-environment-support-20261206
+    paths:
+      - .github/workflows/emperor-blind-convergence-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    outputs:
+      retry_allowed: ${{ steps.diagnose.outputs.retry_allowed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47654864239
+          github-token: ${{ github.token }}
+          pattern: emperor-blind-pilot-*
+          path: ${{ runner.temp }}/emperor-prior
+      - name: Inspect saved original diagnostics and coefficients
+        id: diagnose
+        run: |
+          set -euo pipefail
+          root=research/emperor_environment_support_20261206/model
+          report="$RUNNER_TEMP/emperor-audit/readback.json"
+          python "$root/power/audit_likelihood_pilot.py" "$RUNNER_TEMP/emperor-prior" "$report"
+          python - "$report" "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          cases=json.load(open(sys.argv[1]))["cases"]
+          selected=[r for r in cases if r["case"] in ("null_case","joint")]
+          # No blind repeated attempts if diagnostics themselves are broken.
+          retry=len(selected)==2 and all(
+              r["status"]=="FIT_COMPLETE_NUMERICAL_CRITERIA_NOT_MET"
+              and r["finite_draws"] is True
+              and not r["diagnostic_errors"] and r["nonfinite_Rhat_count"]==0
+              for r in selected)
+          with open(sys.argv[2],"a") as f:
+              f.write("retry_allowed="+str(retry).lower()+"\n")
+          print("BOUNDED_RETRY_ALLOWED",retry)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emperor-original-diagnostics
+          path: ${{ runner.temp }}/emperor-audit/
+  retry:
+    needs: audit
+    if: needs.audit.outputs.retry_allowed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [null_case, joint]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install unchanged runner dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y r-base-core jags r-cran-rjags r-cran-coda r-cran-jsonlite
+      - name: One longer computational retry on the same synthetic data
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=research/emperor_environment_support_20261206/model
+          out="$RUNNER_TEMP/emperor-retry"
+          node "$root/power/generate_likelihood_pilot.cjs" "$out/input"
+          case_id='${{ matrix.case }}'
+          case_file="$case_id"
+          if [[ "$case_id" == null_case ]]; then case_file=null; fi
+          fit="$out/results/emperor-blind-pilot-$case_id"
+          mkdir -p "$fit"
+          set +e
+          Rscript "$root/run_model.R" --input "$out/input/$case_file.json" --output "$fit" --model full --fit --seed 20261206 --adapt 10000 --burnin 30000 --iterations 100000 --thin 25 2>&1 | tee "$fit/runner.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [[ "$rc" != 0 ]]; then exit "$rc"; fi
+          python "$root/power/audit_likelihood_pilot.py" "$out/results" "$fit/retry_readback.json" "$case_id"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emperor-longer-retry-${{ matrix.case }}
+          path: ${{ runner.temp }}/emperor-retry/results/
+          if-no-files-found: warn
