@@ -1,0 +1,35 @@
+name: Adélie stage 8 Pointe paired count support
+on:
+  push:
+    branches: [analysis/adelie-reproduction-multiregion-20261205]
+    paths:
+      - '.github/workflows/adelie-multiregion-stage8-pointe.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_stage8_pointe_paired_counts.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 requests==2.32.5
+      - name: Replay original Pointe source and verify paired record support
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15312897642/zip" > pointe.zip
+          echo "9f7fbed09b8c47e5c1b16ac9b31b735ba97f88c37c5ffe3c058583501236d4cd  pointe.zip" | sha256sum -c -
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/audit_stage8_pointe_paired_counts.py" pointe.zip audit
+          (cd audit; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/SHA256SUMS; cp /tmp/SHA256SUMS .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adelie-stage8-pointe-paired-count-support
+          path: audit/
+          retention-days: 30
