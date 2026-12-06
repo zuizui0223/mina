@@ -47,7 +47,8 @@ def audit(base, cases):
             t["excludes_zero"]=t["q025"]>0 or t["q975"]<0
         rec.update(adapted=stat.get("adaptation_complete"),finite_draws=stat.get("finite_draws"),
                    max_Rhat=stat.get("maximum_nonconstant_Rhat"),min_key_ESS=stat.get("minimum_key_parameter_ESS"),
-                   nonfinite_Rhat_count=len(stat.get("nonfinite_Rhat_nodes",[])),
+                   nonfinite_Rhat_count=sum(f(v["Rhat"]) is None for v in nonconstant),
+                   nonfinite_Rhat_nodes=[v["parameter"] for v in nonconstant if f(v["Rhat"]) is None],
                    diagnostic_errors=stat.get("diagnostic_errors",[]),
                    failed_Rhat_families=dict(Counter(family(v["parameter"]) for v in bad_rhat)),
                    failed_Rhat_top=[compact(v) for v in sorted(bad_rhat,key=lambda v:f(v["Rhat"]) or float("inf"),reverse=True)[:12]],
