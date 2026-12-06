@@ -1,0 +1,30 @@
+name: Adelie stage 11 synthetic validation engine
+on:
+  push:
+    branches: [analysis/adelie-reproduction-multiregion-20261205]
+    paths:
+      - '.github/workflows/adelie-multiregion-stage11-synthetic.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/stage11_validation_engine.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.1.3
+      - name: Execute artificial-only unit and validation tests
+        run: |
+          set -euo pipefail
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/multiregion_20261205/stage11_validation_engine.py" audit
+          (cd audit; sha256sum receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adelie-stage11-synthetic-validation
+          path: audit/
+          retention-days: 30
