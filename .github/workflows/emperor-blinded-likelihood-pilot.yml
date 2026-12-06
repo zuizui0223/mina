@@ -1,0 +1,53 @@
+name: Emperor blinded likelihood feasibility pilot
+on:
+  push:
+    branches:
+      - analysis/emperor-environment-support-20261206
+    paths:
+      - .github/workflows/emperor-blinded-likelihood-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: [null_case, temperature_pos, temperature_neg, salinity_pos, salinity_neg, joint, stress]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install JAGS and runner dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y r-base-core jags r-cran-rjags r-cran-coda r-cran-jsonlite
+      - name: Generate all blinded inputs, fit preassigned synthetic case only
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=research/emperor_environment_support_20261206/model
+          out="$RUNNER_TEMP/emperor-pilot"
+          node "$root/power/generate_likelihood_pilot.cjs" "$out/input"
+          case_id='${{ matrix.case }}'
+          if [[ "$case_id" == null_case ]]; then case_id=null; fi
+          mkdir -p "$out/result"
+          cp "$out/input/generation_receipt.json" "$out/result/"
+          if ! node -e 'const x=require(process.argv[1]); process.exit(x.status==="SYNTHETIC_INPUTS_READY"?0:1)' "$out/input/$case_id.json"; then
+            printf '{"status":"SYNTHETIC_INPUT_SUPPORT_HOLD","case":"%s","empirical_values_opened":false}\n' "$case_id" > "$out/result/fit_status.json"
+            exit 0
+          fi
+          set +e
+          Rscript "$root/run_model.R" --input "$out/input/$case_id.json" --output "$out/result" --model full --fit --seed 20261206 2>&1 | tee "$out/result/runner.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$out/result/runner_exit_code.txt"
+          exit "$rc"
+      - name: Preserve synthetic fit or hold and all diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emperor-blind-pilot-${{ matrix.case }}
+          path: ${{ runner.temp }}/emperor-pilot/result/
+          if-no-files-found: warn
