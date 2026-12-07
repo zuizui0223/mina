@@ -1,0 +1,26 @@
+name: Palmer 2020 paired penguin source inventory
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-palmer-penguin-public-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas==2.2.3
+      - run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer
+          python "$D/palmer_penguin_public_source.py" "$RUNNER_TEMP/penguin-inventory"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-penguin-public-inventory
+          path: ${{ runner.temp }}/penguin-inventory/
+          retention-days: 90
