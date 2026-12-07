@@ -1,0 +1,38 @@
+name: AMLR separated penguin colony prey support
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-amlr-separated-colony-support.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5 scipy pyproj==3.8.0
+      - name: Restore exact original KRILLBASE source
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15329887962/zip" > "$RUNNER_TEMP/krillbase-outer.zip"
+          echo "5d4e74bc6e360249caca257b4a3fa6f1191f994cf0dd347e3b01885544351876  $RUNNER_TEMP/krillbase-outer.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/krillbase-outer.zip" -d "$RUNNER_TEMP/krill-source"
+          mapfile -t files < <(find "$RUNNER_TEMP/krill-source" -type f -name krillbase_original.zip)
+          test "${#files[@]}" -eq 1
+          cp "${files[0]}" "$RUNNER_TEMP/krillbase_original.zip"
+      - name: Audit original same-month local cell support
+        run: |
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/amlr_separated_colony_support.py" "$RUNNER_TEMP/krillbase_original.zip" "$RUNNER_TEMP/amlr-support"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amlr-separated-colony-support
+          path: ${{ runner.temp }}/amlr-support/
+          retention-days: 90
