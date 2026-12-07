@@ -1,0 +1,353 @@
+{
+  "run": 47852710402,
+  "job": 146745344070,
+  "artifacts": [
+    {
+      "id": 16072624202,
+      "name": "riaz2025-dive-source-metadata",
+      "digest": "sha256:4df59ca6c64a3609db14bf220f3b768b65f1c41d6c3ce81f1a16bba95a9a256f",
+      "size": 1383,
+      "expired": false
+    }
+  ],
+  "original_sha256": {
+    "DiveALL_A_Hunt.RData": "38762b97718da9603b9a171d1bc5c4f2d5c8b1c4f28a9716a15cab4c76d2d639",
+    "sum_water.RData": "df3233aec51f8febd3f08cfa493953c92bf96a45154ea54ee86245dc705d4ccc"
+  },
+  "result": {
+    "status": "METADATA_ONLY",
+    "source": {
+      "DiveALL_A_Hunt.RData": [
+        {
+          "name": "Dive_hunt",
+          "class": "data.frame",
+          "dim": [
+            106482,
+            18
+          ],
+          "length": 18,
+          "names": [
+            "start",
+            "dur",
+            "sur",
+            "dep",
+            "bot",
+            "desr",
+            "asr",
+            "nzz",
+            "zzd",
+            "ID",
+            "lat",
+            "lon",
+            "Trip",
+            "bathy",
+            "rowid",
+            "hunt",
+            "Year_Guard",
+            "Year"
+          ],
+          "columns": [
+            {
+              "name": "start",
+              "class": [
+                "POSIXct",
+                "POSIXt"
+              ],
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": [
+                "class",
+                "tzone"
+              ],
+              "tzone": "GMT",
+              "units": null
+            },
+            {
+              "name": "dur",
+              "class": "integer",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "sur",
+              "class": "integer",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "dep",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "bot",
+              "class": "integer",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "desr",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "asr",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "nzz",
+              "class": "integer",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "zzd",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "ID",
+              "class": "factor",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": [
+                "levels",
+                "class"
+              ],
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "lat",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "lon",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "Trip",
+              "class": "factor",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": [
+                "levels",
+                "class"
+              ],
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "bathy",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "rowid",
+              "class": "integer",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "hunt",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "Year_Guard",
+              "class": "character",
+              "type": "character",
+              "nonmissing": 106482,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "Year",
+              "class": "factor",
+              "type": "integer",
+              "nonmissing": 106482,
+              "attributes": [
+                "levels",
+                "class"
+              ],
+              "tzone": null,
+              "units": null
+            }
+          ]
+        }
+      ],
+      "metadata": [
+        {
+          "season": "2019/20",
+          "rows": 20342,
+          "distinct_ID": 19,
+          "distinct_ID_Trip": 67,
+          "trip_length_quantiles": [
+            123,
+            202,
+            268,
+            361,
+            991
+          ],
+          "valid_hunt_flags": 20342,
+          "valid_positive_duration": 20342,
+          "valid_depth": 20342,
+          "valid_geo": 20342,
+          "all_flags_valid": 20342,
+          "duplicate_ID_Trip_start_extra": 0,
+          "start_class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "start_tzone": "GMT",
+          "missing_start": 0
+        },
+        {
+          "season": "2020/21",
+          "rows": 37119,
+          "distinct_ID": 16,
+          "distinct_ID_Trip": 59,
+          "trip_length_quantiles": [
+            137,
+            306.5,
+            529,
+            910,
+            1617
+          ],
+          "valid_hunt_flags": 37119,
+          "valid_positive_duration": 37119,
+          "valid_depth": 37119,
+          "valid_geo": 37119,
+          "all_flags_valid": 37119,
+          "duplicate_ID_Trip_start_extra": 0,
+          "start_class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "start_tzone": "GMT",
+          "missing_start": 0
+        },
+        {
+          "season": "2021/22",
+          "rows": 49021,
+          "distinct_ID": 22,
+          "distinct_ID_Trip": 79,
+          "trip_length_quantiles": [
+            160,
+            337,
+            470,
+            840.5,
+            1988
+          ],
+          "valid_hunt_flags": 49021,
+          "valid_positive_duration": 49021,
+          "valid_depth": 49021,
+          "valid_geo": 49021,
+          "all_flags_valid": 49021,
+          "duplicate_ID_Trip_start_extra": 0,
+          "start_class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "start_tzone": "GMT",
+          "missing_start": 0
+        }
+      ],
+      "ID_label_seasons": {
+        "1": 57
+      },
+      "missing_identity": 0,
+      "sum_water.RData": [
+        {
+          "name": "sum_water",
+          "class": [
+            "tbl_df",
+            "tbl",
+            "data.frame"
+          ],
+          "dim": [
+            226,
+            2
+          ],
+          "length": 2,
+          "names": [
+            "ID_Trip",
+            "trip_water"
+          ],
+          "columns": [
+            {
+              "name": "ID_Trip",
+              "class": "character",
+              "type": "character",
+              "nonmissing": 226,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            },
+            {
+              "name": "trip_water",
+              "class": "numeric",
+              "type": "double",
+              "nonmissing": 226,
+              "attributes": null,
+              "tzone": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    "effects_computed": false
+  }
+}
