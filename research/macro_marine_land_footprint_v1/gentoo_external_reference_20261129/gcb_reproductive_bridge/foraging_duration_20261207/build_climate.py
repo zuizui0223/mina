@@ -92,7 +92,7 @@ def run(repo, scratch, out):
     unit,origin=attr.split(" since ")
     dates=pd.DatetimeIndex(pd.Timestamp(origin)+pd.to_timedelta(t,unit={"hours":"h","days":"D","seconds":"s","minutes":"m"}[unit]))
     dep=int(np.argmin(abs(e)))
-    assert dep == 0 and np.isclose(e[dep],-.49402499)
+    assert np.isclose(e[dep], receipt["glorys_surface_elevation"])
     assert md["thetao/.zattrs"]["units"]=="degrees_C" and md["so/.zattrs"]["units"]==receipt["glorys_units"]["so"]
     physical={}
     annual=[]
