@@ -1,0 +1,33 @@
+name: Adelie chick-provisioning climate check
+on:
+  push:
+    branches: [analysis/adelie-reproduction-multiregion-20261205]
+    paths:
+      - '.github/workflows/adelie-foraging-duration.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/build_climate.py'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/assess_duration.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SCRIPTS: 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<2.1' 'pandas>=2.1,<3' scipy h5py 'numcodecs<0.16' pyproj requests lxml beautifulsoup4
+      - run: python -u "${SCRIPTS}build_climate.py" . scratch results
+      - run: python "${SCRIPTS}assess_duration.py" scratch results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adelie-duration-aggregate
+          path: results/
+          retention-days: 30
