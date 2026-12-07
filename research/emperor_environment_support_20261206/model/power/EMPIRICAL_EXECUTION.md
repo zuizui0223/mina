@@ -1,4 +1,6 @@
 # Empirical execution authorization and computational amendment
+
+The [verified empirical results and biological follow-up](../attendance_bridge_20261207/README.md) include source survey support, the ten-fit diagnostics and an exploratory joint temperature and salinity contrast.
 2026-12-07, prior to empirical response access.
 
 The bounded retry in run 47709836553 passed both synthetic cases with the original model and runner. Null: max Rhat 1.01306, min key ESS 1238.37; temperature +0.02303 [-0.03493, 0.07934], salinity +0.02053 [-0.01882, 0.06013]. Joint: max Rhat 1.02664, min key ESS 1404.57; temperature +0.22663 [0.16200, 0.29218], salinity -0.22272 [-0.26865, -0.17707]. Both nonzero true values are covered and the null intervals cover zero. This is a two-case convergence check, not a power or false-positive study. The four other initial cases remain numerically failed; the high-error simulation remains held. No empirical responses have been used to set this computational amendment.
