@@ -1,0 +1,24 @@
+name: Schoombie video-confirmed capture source inventory
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-schoombie2024-metadata.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/schoombie2024_metadata.py" "$RUNNER_TEMP/schoombie"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schoombie2024-source-inventory
+          path: ${{ runner.temp }}/schoombie/
+          retention-days: 90
