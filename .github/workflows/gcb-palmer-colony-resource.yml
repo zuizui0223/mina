@@ -1,0 +1,42 @@
+name: Palmer colony-centered prey resource support
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-palmer-colony-resource.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: pip install pandas==2.2.3 numpy==2.3.5 pyproj==3.8.0
+      - name: Verify original prey and census archives and exact independent colony geography
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15329737059/zip" > "$RUNNER_TEMP/prey.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/10906912288/zip" > "$RUNNER_TEMP/census.zip"
+          echo "81a56a9b2a13558e57c68b00e698b2f9bba44031283ba29bb705feeaa0f2e68a  $RUNNER_TEMP/prey.zip" | sha256sum -c -
+          echo "a46af6bc841bf8fa9d0369552e6bc821705d8e45612a72f1188a61e05b7fac36  $RUNNER_TEMP/census.zip" | sha256sum -c -
+          curl --fail --silent --show-error --max-time 60 'https://raw.githubusercontent.com/CCheCastaldo/mapppdr/88c73a507e0921b2541c218c71eaf16721bc6502/data/sites.rda' -o "$RUNNER_TEMP/sites.rda"
+          test "$(git hash-object "$RUNNER_TEMP/sites.rda")" = cf844c77521b5436dd1e6e7083311501c120d937
+          Rscript "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/palmer_colony_anchors.R" "$RUNNER_TEMP/sites.rda" "$RUNNER_TEMP/anchors.csv"
+      - name: Compare local and regional prey indices only on admitted common rosters
+        run: |
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/palmer_colony_resource.py" "$RUNNER_TEMP/prey.zip" "$RUNNER_TEMP/colony-resource" "$RUNNER_TEMP/anchors.csv" "$RUNNER_TEMP/census.zip"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-colony-resource-support
+          path: ${{ runner.temp }}/colony-resource/
+          retention-days: 90
