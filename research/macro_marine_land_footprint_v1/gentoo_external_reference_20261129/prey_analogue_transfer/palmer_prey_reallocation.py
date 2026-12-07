@@ -57,7 +57,15 @@ def source(path):
             # Official dataset describes double-oblique 2 m net. Uniform nonmissing
             # tow type is allowed only within its source era, as documented.
             # Do not infer that multiple unexplained codes are equivalent.
-            rec["method_gate"]=len(types)==1 and "" not in types and "<missing>" not in types
+            rec["nonstandard_tow_excluded"]=int((ok&(d.tow_type!="Standard").to_numpy(bool)).sum())
+            ok &= (d.tow_type=="Standard").to_numpy(bool)
+            rec["partial_or_unknown_analysis_excluded"]=0
+            if "analysis_procedure" in d:
+                full=(d.analysis_procedure.fillna("").str.strip()=="Full").to_numpy(bool)
+                rec["partial_or_unknown_analysis_excluded"]=int((ok&~full).sum())
+                ok &= full
+            rec["method_gate"]=bool(ok.any())
+            rec["standard_tow_pre_response_rows"]=int(ok.sum())
             meta[era]=rec
             log("PREY_ERA_METADATA",{"era":era,**rec})
             if not rec["method_gate"]:continue
