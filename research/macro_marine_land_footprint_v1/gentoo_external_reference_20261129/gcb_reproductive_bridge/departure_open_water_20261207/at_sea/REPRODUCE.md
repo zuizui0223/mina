@@ -10,6 +10,7 @@ Use Python 3 with pandas, NumPy, networkx and matplotlib. From this folder run i
 python match_days.py
 python paired_checks.py
 python hindcast.py
+python later_season.py
 python petrels/optical_join.py
 python figure.py
 python verify.py
@@ -18,6 +19,8 @@ python verify.py
 `coarse_days.csv` contains environmental dates including days without trips. `coarse_support.csv` gives the bird, trip and date denominators for each stage/season and image definition. `coarse_pairs.csv` reports individual date means and includes multiple endpoint and sensitivity rows for the same pair. `coarse_effects.csv` gives one equal-season estimate for each endpoint. A sign flip enumerates the two-sided null distribution of the mean of whole-season differences; its calibration requires independent, sign-exchangeable season effects. Overlapping dates, birds, correlated ice days or different sensors do not create additional season replicates. Only five date pairs in the three original Crozier seasons were usable for the coarse primary test. Some pairs share a prior-day chart despite distinct departure dates. Analyses using the same bird or named subcolony on both dates keep the originally selected pairs.
 
 `hindcast.py` predicts each held-out season without its data. The baseline is ordinary least squares on an intercept, departure day relative to 1 December, and departure-day regional SIC. The extended model adds log(1 + distance in km to the persistent low-ice cell). For each observation the prediction is produced only from different seasons at that site. Each eligible date is weighted equally for fitting; dates are averaged within seasons and seasons receive equal weight for scoring. The second set of scores retains dates inside the training minimum/maximum for **each** predictor; this is a marginal range check, not proof of a joint climate analogue. These are observed-climate hindcasts. Neither SSP changes in openings nor future movements were simulated.
+
+The later-season analysis refits the baseline and extended model to the 47 Crozier days, using the first-to-last **published dive** span for both sources. The 2022/23 test uses ten independent dates from the seasonal cohort whose outward GPS bounds share a UTC date. The strict-onset sensitivity requires evidence of a preceding dive or the first sequence identifier. All dates are scored without refitting. There were no test dates inside the old marginal ranges of all predictors.
 
 ## From public inputs
 

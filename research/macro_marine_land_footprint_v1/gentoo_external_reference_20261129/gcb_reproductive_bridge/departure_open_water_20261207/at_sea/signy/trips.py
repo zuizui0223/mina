@@ -45,7 +45,29 @@ def durations(d,lo,hi):
     return ((ends-starts).dt.total_seconds().clip(lower=0).sum()/60)
 
 
-def effort_patches(row,d,g,nest,patch_rows):
+def gps_arrival(g,origin,center,radius,lo,hi):
+    """First sampled in-circle GPS fix and the preceding boundary, including time gaps."""
+    cols=['t','lon','lat']
+    fixes=pd.concat([origin[cols].to_frame().T,g[cols]],ignore_index=True)
+    fixes['t']=pd.to_datetime(fixes.t)
+    _,_,met=GEOD.inv(np.full(len(fixes),center[0]),np.full(len(fixes),center[1]),
+                     fixes.lon.to_numpy(dtype=float),fixes.lat.to_numpy(dtype=float))
+    inside=np.flatnonzero(met<=radius*1000)
+    if not len(inside):
+        return dict(gps_arrival_kind='no in-circle GPS fix')
+    i=int(inside[0])
+    if i==0:
+        return dict(gps_arrival_kind='last land/core fix already inside',
+                    gps_inside_lower_min=0.,gps_inside_upper_min=0.,max_enroute_gap_min=0.)
+    t=fixes.t
+    return dict(gps_arrival_kind='first observed outside-to-inside bracket',
+                last_outside_fix=t.iat[i-1],first_inside_fix=t.iat[i],
+                gps_inside_lower_min=max(0.,(t.iat[i-1]-hi).total_seconds()/60),
+                gps_inside_upper_min=(t.iat[i]-lo).total_seconds()/60,
+                max_enroute_gap_min=t.iloc[:i+1].diff().dt.total_seconds().max()/60)
+
+
+def effort_patches(row,d,g,nest,patch_rows,origin):
     """Circle selection uses durations of located qualifying dive onsets only."""
     first=d.start.iat[0]
     lo,hi=row['last_land_or_core'],row['first_sea_or_out']
@@ -86,12 +108,13 @@ def effort_patches(row,d,g,nest,patch_rows):
             earliest=d.start.iat[int(earlier_possible[0])] if len(earlier_possible) else arrival
             assigned=score[center]
             center_time=d.start.iat[int(located[center])]
-            patch_rows.append(dict(**row,gps_gap_min=gap,radius_km=radius,
+            travel=gps_arrival(g,origin,coord[center],radius,lo,hi)
+            patch_rows.append(dict(**row,**travel,gps_gap_min=gap,radius_km=radius,
                                    n_dives=len(d),n_located=n,located_effort_share=frac,
                                    first_qualifying_dive=first,first_located_dive_lag_min=first_loc_lag,
                                    first_dive_located=bool(located[0]==0),prompt=prompt,
-                                   eligible_15min=row['complete_15min'] and frac>=.5 and prompt,
-                                   eligible_125min=row['complete_125min'] and frac>=.5 and prompt,
+                                   eligible_15min=row['complete_15min'] and frac>=.5 and n>=3 and prompt,
+                                   eligible_125min=row['complete_125min'] and frac>=.5 and n>=3 and prompt,
                                    center_lon=coord[center,0],center_lat=coord[center,1],
                                    center_km_from_nest=metres(nest,coord[center])/1000,center_time=center_time,
                                    confirmed_patch_dive_time=arrival,patch_dive_km_from_nest=metres(nest,loc[j,:2])/1000,
@@ -106,7 +129,7 @@ def effort_patches(row,d,g,nest,patch_rows):
                                    patch_possible_share_of_all=(assigned+duration.sum()-dur.sum())/duration.sum()))
 
 
-def measure(row,d,g,lo,hi,limit,ret_lo,ret_hi,nest,patch_rows,pressure_end=None):
+def measure(row,d,g,lo,hi,limit,ret_lo,ret_hi,nest,patch_rows,origin,pressure_end=None):
     r=dict(row)
     if not g.empty:
         _,_,radii=GEOD.inv(np.full(len(g),nest[0]),np.full(len(g),nest[1]),g.lon.to_numpy(),g.lat.to_numpy())
@@ -125,7 +148,7 @@ def measure(row,d,g,lo,hi,limit,ret_lo,ret_hi,nest,patch_rows,pressure_end=None)
         raise ValueError('Overlapping dive labels')
     # A finite whole-trip window is essential to defining its dominant patch.
     if r['complete_125min']:
-        effort_patches(dict(r),d,g,nest,patch_rows)
+        effort_patches(dict(r),d,g,nest,patch_rows,origin)
     first=d.iloc[0]
     r['last_observed_dive_end']=d.end.iat[-1]
     if ret_lo is not None:
@@ -215,7 +238,7 @@ def combined(path,prior,patch_rows):
                     pref=None
                 row=dict(site='A43',season=2007,stage='guard',bird=key,trip=int(g.Trip.iat[i]),
                          reference='publisher land-to-sea labels',relative_clock='single combined logger')
-                r=measure(row,d,trip,lo,hi,limit,ret_lo,ret_hi,(m.Nest_lon,m.Nest_lat),patch_rows)
+                r=measure(row,d,trip,lo,hi,limit,ret_lo,ret_hi,(m.Nest_lon,m.Nest_lat),patch_rows,g.iloc[i-1])
                 if pref is not None and 'bout_start' in r:
                     r.update(core_last=pref.last_core,core_firstout=pref.first_out,
                              core_to_bout_lower_min=(r['bout_start']-pref.first_out).total_seconds()/60,
@@ -270,7 +293,8 @@ def recent(gps_path,tdr_path,old,patch_rows):
                 ret_hi=ret_lo=None
             row=dict(site='Gourlay',season=e.season,stage=e.stage,bird=bird,trip=trip,reference='100 m GPS core exit',
                      relative_clock='validated surfacing lag')
-            r=measure(row,d,g[g.t.between(lo,end)],lo,hi,end,ret_lo,ret_hi,nest,patch_rows,pressure_end=t.max())
+            origin=g.loc[g.t.eq(lo)].iloc[0]
+            r=measure(row,d,g[g.t.between(lo,end)],lo,hi,end,ret_lo,ret_hi,nest,patch_rows,origin,pressure_end=t.max())
             rows.append(r)
     return rows
 
@@ -300,6 +324,11 @@ if __name__=='__main__':
     eligible['exact_patch_start']=eligible.first_patch_dive_preceded_by_unlocated.eq(False)
     eligible['exact_deep_min']=eligible.first_patch_dive_deep_hi_min.where(eligible.exact_patch_start)
     eligible['first_bout_inside']=eligible.first_bout_to_patch_center_km.le(eligible.radius_km)
+    eligible['gps_bounded_crossing']=(eligible.gps_arrival_kind.eq('first observed outside-to-inside bracket')
+                                       & eligible.max_enroute_gap_min.le(180))
+    eligible['origin_inside']=eligible.gps_arrival_kind.eq('last land/core fix already inside')
+    eligible['gps_lower']=eligible.gps_inside_lower_min.where(eligible.gps_bounded_crossing)
+    eligible['gps_upper']=eligible.gps_inside_upper_min.where(eligible.gps_bounded_crossing)
     grouped=eligible.groupby(['site','season','stage','gps_gap_min','radius_km'])
     summary=grouped.agg(trips=('trip','size'),strict_boundary_trips=('eligible_15min','sum'),
                         deployments=('bird','nunique'),departure_dates=('date','nunique'),
@@ -310,6 +339,9 @@ if __name__=='__main__':
                         median_first_deep_to_patch_lower_min=('first_patch_dive_deep_lo_min','median'),
                         median_first_deep_to_patch_upper_min=('first_patch_dive_deep_hi_min','median'),
                         median_first_deep_to_patch_exact_subset_min=('exact_deep_min','median'),
+                        origin_inside_trips=('origin_inside','sum'),bounded_gps_crossings=('gps_bounded_crossing','sum'),
+                        median_depart_to_gps_crossing_lower_min=('gps_lower','median'),
+                        median_depart_to_gps_crossing_upper_min=('gps_upper','median'),
                         median_first_bout_to_confirmed_use_min=('first_bout_to_confirmed_patch_use_min','median'))
     summary.reset_index().to_csv(a.output.with_name('patch_summary.csv'),index=False,float_format='%.6f')
     print(out.groupby('season').agg(trips=('date','size'),days=('date','nunique'),bouts=('bout_start','count'),

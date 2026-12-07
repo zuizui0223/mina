@@ -41,6 +41,9 @@ space=pd.read_csv(p/'spatial/feeding_areas.csv').query("training=='whole' and ra
 assert len(space)==27 and space.high_support.sum()==2
 patch=pd.read_csv(p/'signy/effort_patches.csv').query("site=='A43' and eligible_125min and gps_gap_min==15 and radius_km==3")
 assert len(patch)==18 and np.isclose(patch.first_patch_dive_deep_hi_min.median(),130.725)
+entry=patch[patch.gps_arrival_kind.eq('first observed outside-to-inside bracket')]
+assert len(entry)==14 and entry.date.nunique()==5
+assert np.allclose([entry.gps_inside_lower_min.median(),entry.gps_inside_upper_min.median()],[282.5,284.5],atol=.1)
 hab=pd.read_csv(p/'signy/patch_habitat.csv').query("site=='A43' and point=='first located patch dive' and gps_gap_min==15 and clock_add_h==0")
 assert len(hab)==18 and hab.sic_d0.count()==14 and np.isclose(hab.sic_d0.median(),87)
 sv=pd.read_csv(p/'petrels/optical_trips.csv')
@@ -54,4 +57,8 @@ for r in scores.itertuples():
     for column,ref in [('base',r.baseline_MAE),('with_distance',r.local_MAE)]:
         mae=(z[column]-z.actual).abs().groupby(z.season).mean().mean()
         assert np.isclose(mae,ref,atol=.000002)
-print('Verified 109 classified trips, two strict GPS arrivals, 18 Signy use areas, 22 Petrels and five Crozier date pairs, and the season-held-out scores.')
+later=pd.read_csv(p/'later_season_dates.csv').query("cohort=='seasonal window'")
+assert len(later)==10 and not later.inside_marginal_ranges.any()
+assert np.allclose([(later.baseline-later.rate).abs().mean(),
+                    (later.with_distance-later.rate).abs().mean()],[3.531299,3.488659],atol=.00001)
+print('Verified 109 classified trips, GPS arrivals in both regions, 22 Petrels and five Crozier date pairs, held-out and later-season scores.')
