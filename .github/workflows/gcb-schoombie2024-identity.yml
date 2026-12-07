@@ -1,0 +1,24 @@
+name: Schoombie original dive identity and coverage audit
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-schoombie2024-identity.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas==2.2.3 numpy==2.3.5
+      - run: python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/schoombie2024_dive_identity.py" "$RUNNER_TEMP/schoombie-identity"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schoombie2024-dive-identity
+          path: ${{ runner.temp }}/schoombie-identity/
+          retention-days: 90
