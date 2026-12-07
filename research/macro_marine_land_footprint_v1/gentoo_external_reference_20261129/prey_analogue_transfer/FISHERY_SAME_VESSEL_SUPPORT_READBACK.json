@@ -1,0 +1,122 @@
+{
+  "run": 47810419741,
+  "job": 146599069057,
+  "artifacts": [
+    {
+      "id": 16055746647,
+      "name": "fishery-same-vessel-support",
+      "digest": "sha256:edb786d13db76cbc924b1246eb1b3eceec3be3336c9c3299bcbd791d210bdd9d",
+      "size": 5746,
+      "expired": false
+    }
+  ],
+  "metadata": {
+    "vessels": {
+      "Antarctic Sea": 70118,
+      "Endurance": 94443,
+      "Saga Sea": 81596
+    },
+    "predator_vessels": {
+      "Antarctic Sea": 11702,
+      "Endurance": 7555,
+      "Saga Sea": 5726
+    },
+    "types": {
+      "bubbleTrail": 24403,
+      "whaleBlob": 580
+    },
+    "whale_flag": {
+      "2": 24403,
+      "TRUE": 580
+    },
+    "bubble_flag": {
+      "2": 580,
+      "TRUE": 24403
+    },
+    "effort_time_zone": {
+      "timeStart": "UTC",
+      "timeStop": "UTC"
+    },
+    "predator_time_zone": {
+      "timeStart": "UTC",
+      "timeStop": "UTC",
+      "startTime_UTC": "UTC",
+      "xmin": "UTC",
+      "xmax": "UTC"
+    }
+  },
+  "result": {
+    "status": "SUPPORT_ONLY",
+    "source": {
+      "vessel": "Endurance",
+      "effort_period_rows": 10214,
+      "predator_period_rows": 2845
+    },
+    "duplicate_effort_rows_removed": 0,
+    "conflicting_file_key_rows": 0,
+    "unique_effort_rows_before_validity": 10214,
+    "effort_duration_valid": 10213,
+    "effort_geo_valid": 10214,
+    "valid_effort_files": 10212,
+    "valid_effort_files_overlapping_previous_interval": 0,
+    "predator_exact_key_matches": 2845,
+    "predator_clock_agreements": 2845,
+    "predator_position_agreements": 2845,
+    "predator_interval_valid": 2727,
+    "predator_type_counts": {
+      "bubbleTrail": 2735,
+      "whaleBlob": 110
+    },
+    "finite_com_metadata_rows": 62140,
+    "distinct_com_time_position_rows": 62140,
+    "conflicting_com_time_position_groups": 0,
+    "temporal_support": {
+      "any": 8003,
+      "multiple": 0
+    },
+    "spatial_support": {
+      "1": {
+        "any": 1422,
+        "multiple": 0,
+        "unique": 1422
+      },
+      "2": {
+        "any": 3596,
+        "multiple": 0,
+        "unique": 3596
+      }
+    },
+    "primary_2km": {
+      "unique_matches": 3596,
+      "matched_effort_files": 2453,
+      "eligible_day_cells": 33,
+      "days": 25,
+      "blocks250": 3,
+      "month_distinct_dates": {
+        "2021-01": 10,
+        "2021-06": 6,
+        "2021-07": 9
+      },
+      "informative_months": 3,
+      "eligible_exposure_hours": 175.21527777777777,
+      "gate_pass": false
+    },
+    "sensitivity_1km": {
+      "unique_matches": 1422,
+      "matched_effort_files": 981,
+      "eligible_day_cells": 21,
+      "days": 19,
+      "blocks250": 2,
+      "month_distinct_dates": {
+        "2021-01": 8,
+        "2021-06": 4,
+        "2021-07": 7
+      },
+      "informative_months": 2,
+      "eligible_exposure_hours": 65.71111111111112,
+      "gate_pass": false
+    },
+    "effect_estimates_computed": false,
+    "limits": "Unique metadata overlaps in the same fishing vessel, not independent samples, prey quantities, individual predators, or a biological effect."
+  }
+}
