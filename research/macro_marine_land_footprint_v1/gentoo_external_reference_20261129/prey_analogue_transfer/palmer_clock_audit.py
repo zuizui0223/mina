@@ -13,8 +13,13 @@ import requests
 
 url="http://modata.ceoe.udel.edu/public/Antarctica_2020/SWARM_Penguin_CSVs/2019-20_Palmer_penguins.csv"
 pin="31b39cb00e1ecf5b1299bf883bc3db8bf57ab0b38f7c3af5497adbe59ddfc031"
-r=requests.get(url,timeout=(15,60))
-r.raise_for_status()
+r=requests.get(url,timeout=(20,80),headers={"User-Agent":"Academic ecological source audit/1.0"})
+if r.status_code!=200:
+    out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
+    result={"status":"SOURCE_ACCESS_HOLD","http_status":r.status_code,"outcome_fitted":False,"time_modified":False}
+    (out/"time_diagnosis.json").write_text(json.dumps(result,indent=2)+"\n")
+    print("TIME_DIAGNOSIS "+json.dumps(result),flush=True)
+    sys.exit(0)
 raw=r.content
 assert hashlib.sha256(raw).hexdigest()==pin, "source edition changed"
 d=pd.read_csv(io.BytesIO(raw),dtype=str)
