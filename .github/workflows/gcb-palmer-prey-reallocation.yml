@@ -1,0 +1,33 @@
+name: Palmer prey spatial allocation
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-palmer-prey-reallocation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  allocation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5 pyproj==3.8.0
+      - name: Restore and verify original Palmer LTER artifact
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15329737059/zip" > "$RUNNER_TEMP/palmer.zip"
+          echo '81a56a9b2a13558e57c68b00e698b2f9bba44031283ba29bb705feeaa0f2e68a  '${RUNNER_TEMP}/palmer.zip | sha256sum -c -
+      - name: Evaluate matched station allocation with unchanged support gate
+        run: |
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/palmer_prey_reallocation.py" "$RUNNER_TEMP/palmer.zip" "$RUNNER_TEMP/prey-allocation"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-prey-reallocation
+          path: ${{ runner.temp }}/prey-allocation/
+          retention-days: 90
