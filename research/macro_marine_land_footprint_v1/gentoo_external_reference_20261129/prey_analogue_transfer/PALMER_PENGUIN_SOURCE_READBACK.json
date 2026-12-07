@@ -1,0 +1,58 @@
+{
+  "run": 47762817342,
+  "job": 146441056055,
+  "source_inventory": {
+    "status": "PUBLIC_SOURCE_INVENTORY",
+    "source_article": "10.1038/s43247-025-02101-x",
+    "listing_receipts": [
+      {
+        "url": "https://modata.ceoe.udel.edu/public/Antarctica_2020/SWARM_Penguin_CSVs/",
+        "hold": "HTTPSConnectionPool(host='modata.ceoe.udel.edu', port=443): Max retries exceeded with url: /public/Antarctica_2020/SWARM_Penguin_CSVs/ (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostna"
+      },
+      {
+        "url": "http://modata.ceoe.udel.edu/public/Antarctica_2020/SWARM_Penguin_CSVs/",
+        "final_url": "http://modata.ceoe.udel.edu/public/Antarctica_2020/SWARM_Penguin_CSVs/",
+        "http_status": 200,
+        "content_type": "text/html;charset=ISO-8859-1",
+        "bytes": 993,
+        "sha256": "37b6cd8194e7cfbb3dd1ba075edf103478e2a16b5d5a03788698e3a8d1d01983"
+      }
+    ],
+    "files": [
+      {
+        "url": "http://modata.ceoe.udel.edu/public/Antarctica_2020/SWARM_Penguin_CSVs/2019-20_Palmer_penguins.csv",
+        "final_url": "http://modata.ceoe.udel.edu/public/Antarctica_2020/SWARM_Penguin_CSVs/2019-20_Palmer_penguins.csv",
+        "http_status": 200,
+        "content_type": "text/csv",
+        "bytes": 13744606,
+        "sha256": "31b39cb00e1ecf5b1299bf883bc3db8bf57ab0b38f7c3af5497adbe59ddfc031",
+        "name": "2019-20_Palmer_penguins.csv",
+        "status": "CSV_SCHEMA_READ",
+        "columns": [
+          "Species (ADPE = Adelie, GEPE = Gentoo)",
+          "Island (Nest Location)",
+          "Sex (M = Male, F = Female)",
+          "Tag ID",
+          "Date",
+          "Seconds since 01-01-1970",
+          "Latitude",
+          "Longitude",
+          "Dive Depth (m)"
+        ],
+        "rows": 164214,
+        "role": "observed_role_to_verify"
+      }
+    ],
+    "downloaded_bytes": 13744606,
+    "paired_support_verified": false,
+    "effect_estimates_computed": false
+  },
+  "artifacts": [
+    {
+      "id": 16034926814,
+      "name": "palmer-penguin-public-inventory",
+      "digest": "sha256:31740a0f3d8591cd8abb0313fb0da74f75e475c3f19cfed7d10897a69ba57602"
+    }
+  ],
+  "limitation": "Author-published HTTP source; no provider checksum. Observed role and timestamp/deployment semantics not yet independently verified. No paired support or effect estimates."
+}
