@@ -1,0 +1,24 @@
+name: South Georgia krill and fledging-mass original sources
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-south-georgia-source.yml']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/south_georgia_source.py" "$RUNNER_TEMP/south-georgia"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: south-georgia-original-source
+          path: ${{ runner.temp }}/south-georgia/
+          retention-days: 90
