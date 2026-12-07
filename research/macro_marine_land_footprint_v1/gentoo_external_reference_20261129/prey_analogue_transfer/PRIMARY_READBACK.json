@@ -1,0 +1,169 @@
+{
+  "source_run": 47754058240,
+  "job_id": 146413279741,
+  "artifact_id": 16031188592,
+  "artifact_sha256": "d53eb06e2c5f5096573b8e645896c7e40f043ecf6d699606b71d7a27b6aabeec",
+  "SOURCE_SCHEMA": {
+    "source_member": "krillbase_data.csv",
+    "encoding": "cp1252",
+    "headers": [
+      "STATION",
+      "RECORD_TYPE",
+      "NUMBER_OF_STATIONS",
+      "NUMBER_OF_NETS",
+      "LATITUDE",
+      "LONGITUDE",
+      "SEASON",
+      "DAYS_FROM_1ST_OCT",
+      "DATE",
+      "DATE_ACCURACY",
+      "NET_TIME",
+      "GMT_OR_LOCAL",
+      "DAY_NIGHT",
+      "DAY_NIGHT_METHOD",
+      "NET_TYPE",
+      "MOUTH_AREA_OF_NET_M2",
+      "TOP_SAMPLING_DEPTH_M",
+      "BOTTOM_SAMPLING_DEPTH_M",
+      "VOLUME_FILTERED_M3",
+      "N_OR_S_POLAR_FRONT",
+      "WATER_DEP_MEAN_WITHIN_10KM",
+      "WATER_DEPTH_RANGE_WITHIN_10KM",
+      "CLIMATOLOGICAL_TEMPERATURE",
+      "SD_OF_SURVEY_MEAN_KRILL",
+      "NUMBER_OF_KRILL_UNDER_1M2",
+      "STANDARDISED_KRILL_UNDER_1M2",
+      "CAVEATS",
+      "NUMBER_OF_SALPS_UNDER_1M2",
+      "SOURCE"
+    ],
+    "rows": 14543,
+    "date_parse": {
+      "numeric_orientation": "DMY",
+      "parsed": 14543,
+      "unparsed_examples": []
+    },
+    "exact_day_rows": 14032,
+    "exact_day_unparsed": 0,
+    "exact_day_season_mismatch": 0
+  },
+  "SUPPORT": {
+    "calendar_method_eligible_hauls": 4188,
+    "nearest_within25": 4010,
+    "common_support_hauls": 3999,
+    "excluded_invalid_nearest": 11,
+    "median_mapping_km": 10.314307170324529,
+    "n_all_cell_month_programme_net_queries": 1181,
+    "eligible_queries": 1137,
+    "eligible_blocks": 93,
+    "eligible_programmes": 8,
+    "sectors_with_two_blocks": 5,
+    "sector_block_counts": {
+      "1": 13,
+      "2": 39,
+      "3": 18,
+      "4": 16,
+      "5": 7
+    },
+    "query_counts_by_programme": {
+      "AML": 377,
+      "BAS": 226,
+      "VSI": 220,
+      "PAL": 165,
+      "EPA": 57,
+      "AUS": 41,
+      "FRU": 30,
+      "CHI": 21
+    },
+    "query_counts_by_sector": {
+      "1": 282,
+      "2": 751,
+      "3": 37,
+      "4": 43,
+      "5": 24
+    },
+    "scope": "CIRCUMPOLAR_HISTORICAL_SUPPORT",
+    "effect_estimates_computed": false
+  },
+  "RESULT": {
+    "status": "NO_STABLE_INCREMENTAL_TRANSFER",
+    "support": {
+      "calendar_method_eligible_hauls": 4188,
+      "nearest_within25": 4010,
+      "common_support_hauls": 3999,
+      "excluded_invalid_nearest": 11,
+      "median_mapping_km": 10.314307170324529,
+      "n_all_cell_month_programme_net_queries": 1181,
+      "eligible_queries": 1137,
+      "eligible_blocks": 93,
+      "eligible_programmes": 8,
+      "sectors_with_two_blocks": 5,
+      "sector_block_counts": {
+        "1": 13,
+        "2": 39,
+        "3": 18,
+        "4": 16,
+        "5": 7
+      },
+      "query_counts_by_programme": {
+        "AML": 377,
+        "BAS": 226,
+        "VSI": 220,
+        "PAL": 165,
+        "EPA": 57,
+        "AUS": 41,
+        "FRU": 30,
+        "CHI": 21
+      },
+      "query_counts_by_sector": {
+        "1": 282,
+        "2": 751,
+        "3": 37,
+        "4": 43,
+        "5": 24
+      },
+      "scope": "CIRCUMPOLAR_HISTORICAL_SUPPORT",
+      "effect_estimates_computed": false
+    },
+    "model_equal_block_equal": {
+      "geo_mae": 0.7672458802215799,
+      "ice_mae": 0.7592818098326691,
+      "full_mae": 0.7794651610738837,
+      "ice_minus_full": -0.0201833512412147,
+      "geo_minus_full": -0.012219280852304195,
+      "geo_minus_ice": 0.007964070388910501,
+      "ice_match": 0.9405850548840112,
+      "full_match": 0.35957747590835454,
+      "geo_distance": 187.0605136601071,
+      "ice_distance": 196.09402278056737,
+      "full_distance": 226.26038408551904
+    },
+    "institution_equal_block_equal": {
+      "geo_mae": 0.7672458802215798,
+      "ice_mae": 0.7609220350834481,
+      "full_mae": 0.7801415554975393,
+      "ice_minus_full": -0.019219520414091158,
+      "geo_minus_full": -0.012895675275959768,
+      "geo_minus_ice": 0.006323845138131388,
+      "ice_match": 0.9398145960213203,
+      "full_match": 0.37053286694233883,
+      "geo_distance": 187.06051366010712,
+      "ice_distance": 195.69656294298463,
+      "full_distance": 227.12707923424324
+    },
+    "full_match_query_equal": 0.5587478419492492,
+    "positive_model_means": 5,
+    "positive_block_means": 40,
+    "sector_omission_ice_minus_full": {
+      "1": -0.028851407998131913,
+      "2": -0.009694822050119399,
+      "3": -0.015157318963992387,
+      "4": -0.02382068481226899,
+      "5": -0.01983234858524099
+    },
+    "all_models": 27,
+    "all_institutions": 16,
+    "effect_estimates_computed": true,
+    "scope_limit": "Spatial transfer of historical log-density, not temporal response, independent replication, prey biomass or future penguin outcome. Shared training and climate models preclude independent replicate claims."
+  }
+}
