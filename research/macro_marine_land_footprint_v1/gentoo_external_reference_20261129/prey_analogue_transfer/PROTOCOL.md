@@ -47,7 +47,8 @@ within-site temporal response or validity of future projections.
 
 ## Prespecified transfer comparisons
 Spatial blocks: fixed EPSG:3031 250-km projected grid, floor(x/250000),
-floor(y/250000), aligned to CRS origin. Six longitude sectors with boundaries
+floor(y/250000), aligned to CRS origin. Assign the whole block by its projected
+centroid longitude (no split blocks). Six longitude sectors with boundaries
 -180,-120,-60,0,60,120,180. For a held-out query, training candidates must have
 identical calendar month, programme and net; different block, >=100 km and
 <=1000 km exact geodesic separation. Require >=3 such centres.
@@ -65,8 +66,7 @@ For 2/3, choose the three geographically nearest qualifying centres.
 If fewer than three qualifying centres, use the unchanged geography-only
 prediction. Thus all three methods are assessed on identical geographical
 queries; no selection by analogue coverage or biological outcome. Report
-match availability, fallback rate, training distances and matched-only
-diagnostics as descriptive. No extrapolating or fitting a new tolerance.
+match availability, fallback rate, training distances as descriptive. No extrapolating or fitting a new tolerance.
 
 Primary contrast: block-equal paired held-out MAE(ice-only)-MAE(three-axis)
 on identical queries. Also geography MAE minus each analogue method MAE.
