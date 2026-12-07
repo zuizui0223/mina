@@ -1,0 +1,126 @@
+{
+  "run": 47791210757,
+  "job": 146533618623,
+  "artifacts": [
+    {
+      "id": 16047590102,
+      "name": "fishery-krill-com-source",
+      "digest": "sha256:28f5845925457d4f862c75e4251cf9a29ffbda9e47e4464904503cd299a65265"
+    }
+  ],
+  "result": {
+    "status": "METADATA_ONLY",
+    "files": {
+      "behaviourData.csv": {
+        "url": "https://raw.githubusercontent.com/dbahlburg/krillBehaviour/a3b104d6a9eafdf32b9bb55f85cfa5dc73f7b246/data/behaviourData.csv",
+        "expected_git_blob_sha1": "d7ce519c353c7462cb99cc508c7593d53f12b2fa",
+        "expected_bytes": 23859244,
+        "http_status": 200,
+        "bytes": 23859244,
+        "git_blob_sha1": "d7ce519c353c7462cb99cc508c7593d53f12b2fa",
+        "sha256": "ca2d480ca790ba4017ab65d39a52ec1b120a6bba18656f1fb3f3bb41f3427533",
+        "rows": 116587,
+        "columns": [
+          "localTime",
+          "distanceToCoast_km",
+          "date",
+          "ibcsoDepth",
+          "surfaceChla",
+          "surfaceTemp",
+          "sunrise",
+          "sunset",
+          "sunAltitudeDeg",
+          "sunAltitudeRad",
+          "lat",
+          "long",
+          "COM"
+        ],
+        "nonmissing": {
+          "localTime": 116324,
+          "distanceToCoast_km": 116587,
+          "date": 116324,
+          "ibcsoDepth": 116587,
+          "surfaceChla": 69483,
+          "surfaceTemp": 115681,
+          "sunrise": 116587,
+          "sunset": 116587,
+          "sunAltitudeDeg": 116587,
+          "sunAltitudeRad": 116587,
+          "lat": 115798,
+          "long": 115798,
+          "COM": 62140
+        },
+        "time_coordinate_audit": {
+          "parsed": 116324,
+          "valid": 115798,
+          "date_field_matches_local": 116324,
+          "utc_min": "2020-12-01 03:03:00+00:00",
+          "utc_max": "2021-08-01 00:18:00+00:00",
+          "local_days": 243,
+          "distinct_time_position": 116325,
+          "finite_COM_on_valid_metadata": 62140,
+          "month_counts": {
+            "2020-12": 14789,
+            "2021-01": 14849,
+            "2021-02": 13412,
+            "2021-03": 14829,
+            "2021-04": 14370,
+            "2021-05": 14849,
+            "2021-06": 14370,
+            "2021-07": 14849,
+            "2021-08": 7
+          },
+          "time_zone_basis": "Original author force_tz(Etc/GMT+3), no overlap-optimized shift"
+        },
+        "status": "VERIFIED_SOURCE_METADATA"
+      },
+      "acousticsDepthInfo.csv": {
+        "url": "https://raw.githubusercontent.com/dbahlburg/krillBehaviour/a3b104d6a9eafdf32b9bb55f85cfa5dc73f7b246/data/acousticsDepthInfo.csv",
+        "expected_git_blob_sha1": "a96f2a18c353486073c7df7a043ca070d6e9be62",
+        "expected_bytes": 1086137,
+        "http_status": 200,
+        "bytes": 1086137,
+        "git_blob_sha1": "a96f2a18c353486073c7df7a043ca070d6e9be62",
+        "sha256": "6f69a840dd5c77ec23c25924b24d153a2744cab6f6e850626c8bd0bad96b63af",
+        "rows": 18959,
+        "columns": [
+          "fileName",
+          "maxDepth"
+        ],
+        "nonmissing": {
+          "fileName": 18959,
+          "maxDepth": 18959
+        },
+        "status": "VERIFIED_SOURCE_METADATA"
+      },
+      "cruiseLog.csv": {
+        "url": "https://raw.githubusercontent.com/dbahlburg/krillBehaviour/a3b104d6a9eafdf32b9bb55f85cfa5dc73f7b246/data/cruiseLog.csv",
+        "expected_git_blob_sha1": "6cd5dcbe968212941329dd44706b27bfdab31a36",
+        "expected_bytes": 1429,
+        "http_status": 200,
+        "bytes": 1429,
+        "git_blob_sha1": "6cd5dcbe968212941329dd44706b27bfdab31a36",
+        "sha256": "7cba1f4f21adf4aec2619c4fff349174630cf326612dfedd7f48b9f151289667",
+        "rows": 23,
+        "columns": [
+          "date",
+          "gap",
+          "action",
+          "from",
+          "to"
+        ],
+        "nonmissing": {
+          "date": 23,
+          "gap": 23,
+          "action": 23,
+          "from": 23,
+          "to": 23
+        },
+        "status": "VERIFIED_SOURCE_METADATA"
+      }
+    },
+    "all_verified": true,
+    "effect_estimates_computed": false,
+    "paired_support_verified": false
+  }
+}
