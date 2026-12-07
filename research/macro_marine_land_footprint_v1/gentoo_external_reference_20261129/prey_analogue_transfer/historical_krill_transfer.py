@@ -136,7 +136,10 @@ def map_centres(q,base,common):
     x,y=PROJ.transform(b.clon.to_numpy(),b.clat.to_numpy())
     ix=np.floor(x/250000).astype(int);iy=np.floor(y/250000).astype(int)
     b["block"]=[f"{a}:{c}" for a,c in zip(ix,iy)]
-    b["sector"]=(np.floor((b.clon+180)/60).astype(int)).clip(0,5)
+    # Assign each whole block to its projected centroid's longitude sector.
+    inverse=Transformer.from_crs("EPSG:3031","EPSG:4326",always_xy=True)
+    block_lon,_=inverse.transform((ix+.5)*250000,(iy+.5)*250000)
+    b["sector"]=(np.floor(((np.asarray(block_lon)+180)%360)/60).astype(int)).clip(0,5)
     return b,{"calendar_method_eligible_hauls":len(q),"nearest_within25":len(near),"common_support_hauls":len(b),
               "excluded_invalid_nearest":len(near)-len(b),"median_mapping_km":float(b.map_km.median()) if len(b) else None}
 
@@ -177,8 +180,9 @@ def main(archive,models,out):
     # Magnitudes used only after prespecified support gate. No raw outcomes exported.
     b["y"]=np.log1p(density[b.source_row.to_numpy(int)])
     y=b.groupby(keys+["year"],sort=True).y.mean().groupby(level=list(range(len(keys)))).mean().rename("y").reset_index()
+    original_keys=q[keys].copy()
     q=q.merge(y,on=keys,how="left",sort=False,validate="one_to_one")
-    require(len(q)==len(y) and q.y.notna().all(),"Outcome roster mismatch")
+    require(len(q)==len(y) and q.y.notna().all() and q[keys].equals(original_keys),"Outcome roster/order mismatch")
     yy=q.y.to_numpy(); idx=q.centre.to_numpy(int); rows=[]
     for m,past in data.items():
         for i,(c,ds) in cand.items():
