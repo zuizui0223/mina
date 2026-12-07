@@ -1,0 +1,29 @@
+name: South Georgia fixed cell spatial organization support
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-sg-fixed-cell-support.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5 pyproj==3.8.0
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16067827463/zip" > "$RUNNER_TEMP/sg.zip"
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/south_georgia_fixed_cell_support.py" "$RUNNER_TEMP/sg.zip" "$RUNNER_TEMP/sg-cell"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: south-georgia-fixed-cell-support
+          path: ${{ runner.temp }}/sg-cell/
+          retention-days: 90
