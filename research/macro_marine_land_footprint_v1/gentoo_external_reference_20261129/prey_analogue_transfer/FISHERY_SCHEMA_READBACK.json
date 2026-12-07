@@ -1,0 +1,628 @@
+{
+  "run": 47790680942,
+  "job": 146531847179,
+  "artifacts": [
+    {
+      "id": 16047710042,
+      "name": "fishery-acoustic-schema",
+      "digest": "sha256:0ba094bd6c7d8037b07189166f158fd93c8ee2f6aa831332cfdbf73ad3ad85ce"
+    }
+  ],
+  "selected_files": [
+    {
+      "name": "processedFilesProps20240502.csv",
+      "sha256": "4b6e63e0d0f6d42708d44c28d5003c24eb2a57cdf91a7e06f4c56f7a87f54218",
+      "bytes": 40825112
+    },
+    {
+      "name": "vesselPositionData.RDS",
+      "sha256": "f33d9f32d9e3b5b76c7cab8e7bdcfca7e2f216f2df6d3a7ad2093f17e482eedb",
+      "bytes": 33244264
+    },
+    {
+      "name": "krillFleetMovement.RDS",
+      "sha256": "ebb1329611e489da8a05a98b555f73486f5f40e2267f75b20e0bbbd1054dd095",
+      "bytes": 47034396
+    },
+    {
+      "name": "unetPredatorEncountersClean.RDS",
+      "sha256": "aa32d5df24c2d00d7fdbf9b610dcf69a720600ca4ee4e74536c5aaa60d617eeb",
+      "bytes": 12346639
+    }
+  ],
+  "schemas": [
+    {
+      "file": "unetPredatorEncountersClean.RDS",
+      "schema": {
+        "class": [
+          "grouped_df",
+          "tbl_df",
+          "tbl",
+          "data.frame"
+        ],
+        "length": 20,
+        "dim": [
+          24983,
+          20
+        ],
+        "names": [
+          "filePath",
+          "fileName",
+          "startTime_UTC",
+          "type",
+          "pred_id",
+          "xmin",
+          "xmax",
+          "xRangeSeconds",
+          "nPixelMask",
+          "controlPlotPath",
+          "whale",
+          "bubbleTrail",
+          "fileNameRoot",
+          "vessel",
+          "longitude",
+          "latitude",
+          "timeStart",
+          "timeStop",
+          "fileDurationMins",
+          "region"
+        ],
+        "columns": [
+          {
+            "name": "filePath",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "fileName",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "startTime_UTC",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": [
+              "tzone",
+              "class"
+            ]
+          },
+          {
+            "name": "type",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "pred_id",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "xmin",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": [
+              "tzone",
+              "class"
+            ]
+          },
+          {
+            "name": "xmax",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": [
+              "tzone",
+              "class"
+            ]
+          },
+          {
+            "name": "xRangeSeconds",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "nPixelMask",
+            "class": "integer",
+            "type": "integer",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "controlPlotPath",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "whale",
+            "class": "logical",
+            "type": "logical",
+            "nonmissing": 580,
+            "attribute_names": null
+          },
+          {
+            "name": "bubbleTrail",
+            "class": "logical",
+            "type": "logical",
+            "nonmissing": 24403,
+            "attribute_names": null
+          },
+          {
+            "name": "fileNameRoot",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 5154,
+            "attribute_names": null
+          },
+          {
+            "name": "vessel",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "longitude",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "latitude",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "timeStart",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": [
+              "tzone",
+              "class"
+            ]
+          },
+          {
+            "name": "timeStop",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": [
+              "tzone",
+              "class"
+            ]
+          },
+          {
+            "name": "fileDurationMins",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 24983,
+            "attribute_names": null
+          },
+          {
+            "name": "region",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 24983,
+            "attribute_names": null
+          }
+        ]
+      }
+    },
+    {
+      "file": "vesselPositionData.RDS",
+      "schema": {
+        "class": [
+          "tbl_df",
+          "tbl",
+          "data.frame"
+        ],
+        "length": 7,
+        "dim": [
+          246157,
+          7
+        ],
+        "names": [
+          "vessel",
+          "fileName",
+          "longitude",
+          "latitude",
+          "timeStart",
+          "timeStop",
+          "fileDurationMins"
+        ],
+        "columns": [
+          {
+            "name": "vessel",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 246157,
+            "attribute_names": null
+          },
+          {
+            "name": "fileName",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 246157,
+            "attribute_names": null
+          },
+          {
+            "name": "longitude",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 245248,
+            "attribute_names": null
+          },
+          {
+            "name": "latitude",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 245248,
+            "attribute_names": null
+          },
+          {
+            "name": "timeStart",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 246157,
+            "attribute_names": [
+              "tzone",
+              "class"
+            ]
+          },
+          {
+            "name": "timeStop",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 246157,
+            "attribute_names": [
+              "tzone",
+              "class"
+            ]
+          },
+          {
+            "name": "fileDurationMins",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 246157,
+            "attribute_names": null
+          }
+        ]
+      }
+    },
+    {
+      "file": "krillFleetMovement.RDS",
+      "schema": {
+        "class": [
+          "rowwise_df",
+          "tbl_df",
+          "tbl",
+          "data.frame"
+        ],
+        "length": 12,
+        "dim": [
+          32736,
+          12
+        ],
+        "names": [
+          "start",
+          "end",
+          "id",
+          "type",
+          "lat",
+          "lon",
+          "regions",
+          "boundingBox",
+          "distances",
+          "vessel",
+          "event_info",
+          "shipname"
+        ],
+        "columns": [
+          {
+            "name": "start",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 32736,
+            "attribute_names": [
+              "class",
+              "tzone"
+            ]
+          },
+          {
+            "name": "end",
+            "class": [
+              "POSIXct",
+              "POSIXt"
+            ],
+            "type": "double",
+            "nonmissing": 32736,
+            "attribute_names": [
+              "class",
+              "tzone"
+            ]
+          },
+          {
+            "name": "id",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "type",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "lat",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "lon",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "regions",
+            "class": "list",
+            "type": "list",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "boundingBox",
+            "class": "list",
+            "type": "list",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "distances",
+            "class": "list",
+            "type": "list",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "vessel",
+            "class": "list",
+            "type": "list",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "event_info",
+            "class": "list",
+            "type": "list",
+            "nonmissing": 32736,
+            "attribute_names": null
+          },
+          {
+            "name": "shipname",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 32736,
+            "attribute_names": "names"
+          }
+        ]
+      }
+    },
+    {
+      "file": "processedFilesProps20240502.csv",
+      "schema": {
+        "class": "data.frame",
+        "length": 14,
+        "dim": [
+          159397,
+          14
+        ],
+        "names": [
+          "...1",
+          "filePath",
+          "downloadStatus",
+          "timeMin",
+          "timeMax",
+          "fileDuration",
+          "minLon",
+          "minLat",
+          "maxLon",
+          "maxLat",
+          "minSv",
+          "maxSv",
+          "medianSv",
+          "meanSv"
+        ],
+        "columns": [
+          {
+            "name": "...1",
+            "class": "integer",
+            "type": "integer",
+            "nonmissing": 159397,
+            "attribute_names": null
+          },
+          {
+            "name": "filePath",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 159397,
+            "attribute_names": null
+          },
+          {
+            "name": "downloadStatus",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 159397,
+            "attribute_names": null
+          },
+          {
+            "name": "timeMin",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 159380,
+            "attribute_names": null
+          },
+          {
+            "name": "timeMax",
+            "class": "character",
+            "type": "character",
+            "nonmissing": 159380,
+            "attribute_names": null
+          },
+          {
+            "name": "fileDuration",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 159380,
+            "attribute_names": null
+          },
+          {
+            "name": "minLon",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 144912,
+            "attribute_names": null
+          },
+          {
+            "name": "minLat",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 144912,
+            "attribute_names": null
+          },
+          {
+            "name": "maxLon",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 144912,
+            "attribute_names": null
+          },
+          {
+            "name": "maxLat",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 144912,
+            "attribute_names": null
+          },
+          {
+            "name": "minSv",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 159379,
+            "attribute_names": null
+          },
+          {
+            "name": "maxSv",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 159379,
+            "attribute_names": null
+          },
+          {
+            "name": "medianSv",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 159379,
+            "attribute_names": null
+          },
+          {
+            "name": "meanSv",
+            "class": "numeric",
+            "type": "double",
+            "nonmissing": 159379,
+            "attribute_names": null
+          }
+        ]
+      }
+    }
+  ],
+  "qmd_extract": [
+    {
+      "name": "predatorEncountersWorkflowAndScripts/MappingEncountersDocumentation.qmd",
+      "relevant_lines": [
+        "2.  We trained a U-Net to segment echograms into pixels that belong to krill swarms, sea floor, bubble trails, mammal dives and background",
+        "1.  To visualise and analyze the temporal and spatial distribution of predator encounters, we calculated an interaction intensity by dividing the amount of time with predator presence (e.g. minutes of bubble trails underneath the vessels) by the hours of observations in specific time periods or in spatial grid cells.",
+        "akerFishing <- read_csv('data/processedFilesProps20240502.csv') %>%",
+        "ix_krill = np.where(profile==1)[0]",
+        "# 3 - bubble trail",
+        "# threshold probabilities for bubble trails and mammal dives:",
+        "# draw polygons around bubble trails and extract polygon coordinates",
+        "# The object predatorMask contains bounding boxes for each identified bubble trail.",
+        "# remove echograms that did not contain predators from list, attach bounding boxes of identified predators (whale blobs or bubble trails)",
+        "One problem with the model is that it sometimes misclassifies other strong signals, such as parts of the seafloor, as whale blobs and/or bubble trails. This can lead to high rates of false positives when analysing periods where features that the model tends to misclassify are frequent. To exclude false positives from our analysis, we saved the control plots for each vessel in a",
+        "# Removing bounding boxes of bubble trails and whale blobs that are false positives:",
+        "# This has to be done separately for each vessels, as their predator encounters are stored in separate files:",
+        "# repeat for bubble trails",
+        "The result of the previous steps are vessel-specific datasets that contain the bounding boxes of all correctly identified whale blobs and bubble trails. In addition, we have the complementary csv-files containing time and location of the vessels for each file that was analysed by the U-Net. These files are important, as they provide information of how many hours of observations",
+        "# define function to create spatial distribution maps of predator encounters",
+        "labs(x = '', y = '', title = paste('predator encounters', region,'(left: bubble trails, right: mammal dives)')) +",
+        "The following code produces the two subfigures of Figure 3 (temporal dynamics of predator encounters). For the manuscript, the two plots were edited with Affinity Designer and therefore their final layouts slightly differ from those shown here.",
+        "# # list and import files with extracted predator encounters",
+        "predEncounters <- readRDS('data/unetPredatorEncountersClean.RDS') %>%",
+        "# create bubble trail encounter figure (add 1 to encounterFrequency to make all encounter values positive after log10-transformation)",
+        "plot_grid(bubbleTrailsYears,whaleBlobsYears, cols = 2, labels = c('bubble trails','whale/seal blobs'))",
+        "The following code produces the spatial distribution patterns of predator encounters as shown in Figure 4.For the manuscript, the plots were edited and arranged with Affinity Designer (e.g. adding the legends, names of geographic features, and overview maps), and therefore the final layout slightly differs from the one shown here.",
+        "# Figure 4: Spatial distribution of predator encounters",
+        "#     rename(date = 3, fishingHours = 6) %>%",
+        "#     mutate(totalEffort = sum(fishingHours, na.rm = T)) %>%",
+        "#     summarize(effortProp = sum(fishingHours, na.rm=T)/totalEffort) %>%",
+        "# import predator encounter data",
+        "predEncounters <- readRDS('data/unetPredatorEncountersClean.RDS') %>%",
+        "# Panel 6 - Distance between encountered bubble trails and nearest penguin rookery",
+        "# filter bubble trail encounters to breedings season",
+        "# calculate distance between bubble trail and closest penguin rookery",
+        "# extract distance to closest rookery for each bubble trail",
+        "krillFleetData <- read_rds('data/krillFleetMovement.RDS')"
+      ]
+    }
+  ],
+  "effect_estimates_computed": false
+}
