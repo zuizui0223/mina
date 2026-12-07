@@ -1,0 +1,27 @@
+name: Palmer Deep observed swarm structure
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-palmer-swarm-structure.yml']
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas==2.2.3 numpy==2.3.5
+      - name: Read original source and fixed depth distribution
+        run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer
+          python "$D/palmer_swarm_structure.py" "$RUNNER_TEMP/palmer-swarm"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-swarm-structure
+          path: ${{ runner.temp }}/palmer-swarm/
+          retention-days: 90
