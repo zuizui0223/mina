@@ -1,0 +1,1298 @@
+{
+  "run": 47817206340,
+  "job": 146622296271,
+  "artifacts": [
+    {
+      "id": 16058805778,
+      "name": "palmer-prey-reallocation",
+      "digest": "sha256:4b35eb7c273e09b33fc5135a0dd482d5518304d456b99e93ece9a295fc002342",
+      "size": 21048,
+      "expired": false
+    }
+  ],
+  "metadata": [
+    {
+      "era": "historical",
+      "file": "ZooplanktonDensityHistorical.csv",
+      "rows": 955,
+      "sha256": "fd048d9d4394f9401dd296bf17b8653eeb1632d066ef952cba5ad2645a3facbe",
+      "units": {
+        "time": "UTC",
+        "latitude": "degrees_north",
+        "longitude": "degrees_east",
+        "grid_line": "",
+        "grid_station": "",
+        "cruise_name": "",
+        "depth_max": "meters",
+        "volume_filtered": "m3",
+        "net_id": "",
+        "tow_type": "",
+        "esuperba_density": "1000m-3",
+        "esuperba_biomass": "ml 1000m-3"
+      },
+      "metadata_exclusions": {
+        "calendar": 167,
+        "grid": 0,
+        "geo": 0,
+        "gear": 0,
+        "volume": 0,
+        "depth": 47
+      },
+      "raw_net_id": {
+        "2": 955
+      },
+      "raw_tow_type": {
+        "Standard": 937,
+        "Shallow": 18
+      },
+      "pre_response_tow_type": {
+        "Standard": 736,
+        "Shallow": 5
+      },
+      "pre_response_rows": 741,
+      "analysis_procedure": null,
+      "raw_exact_duplicate_extra_rows": 0,
+      "nonstandard_tow_excluded": 5,
+      "partial_or_unknown_analysis_excluded": 0,
+      "method_gate": true,
+      "standard_tow_pre_response_rows": 736
+    },
+    {
+      "era": "current",
+      "file": "ZooplanktonDensityCurrent.csv",
+      "rows": 402,
+      "sha256": "f7a0884ff127288c93f1f20c44dc8068f29f553eda53dd970431d4eff1601db5",
+      "units": {
+        "time": "UTC",
+        "latitude": "degrees_north",
+        "longitude": "degrees_east",
+        "grid_line": "",
+        "grid_station": "",
+        "cruise_name": "",
+        "depth_max": "meters",
+        "volume_filtered": "m3",
+        "net_id": "",
+        "tow_type": "",
+        "esuperba_density": "1000m-3",
+        "esuperba_biomass": "ml 1000m-3"
+      },
+      "metadata_exclusions": {
+        "calendar": 8,
+        "grid": 3,
+        "geo": 0,
+        "gear": 0,
+        "volume": 0,
+        "depth": 16
+      },
+      "raw_net_id": {
+        "2": 402
+      },
+      "raw_tow_type": {
+        "Standard": 382,
+        "Shallow": 20
+      },
+      "pre_response_tow_type": {
+        "Standard": 358,
+        "Shallow": 17
+      },
+      "pre_response_rows": 375,
+      "analysis_procedure": {
+        "Full": 382,
+        "ESAmLiP": 7,
+        "ESP": 3,
+        "ESAmCtP": 3,
+        "ESAmP": 3,
+        "ESTgP": 1,
+        "E": 1,
+        "ESAmTeP": 1,
+        "Es": 1
+      },
+      "raw_exact_duplicate_extra_rows": 0,
+      "nonstandard_tow_excluded": 17,
+      "partial_or_unknown_analysis_excluded": 15,
+      "method_gate": true,
+      "standard_tow_pre_response_rows": 343
+    }
+  ],
+  "support": {
+    "primary": {
+      "historical": {
+        "valid_station_years": 727,
+        "valid_tows": 730,
+        "n_geographically_eligible": 13,
+        "n_positive_totals": 13,
+        "transitions": [
+          {
+            "year0": 1993,
+            "year1": 1994,
+            "stations_before_geographic_gate": 13,
+            "stations": 13,
+            "lines": 3,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1994,
+            "year1": 1995,
+            "stations_before_geographic_gate": 20,
+            "stations": 20,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1995,
+            "year1": 1996,
+            "stations_before_geographic_gate": 41,
+            "stations": 41,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1996,
+            "year1": 1997,
+            "stations_before_geographic_gate": 36,
+            "stations": 36,
+            "lines": 4,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1997,
+            "year1": 1998,
+            "stations_before_geographic_gate": 9,
+            "stations": 9,
+            "lines": 1,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1998,
+            "year1": 1999,
+            "stations_before_geographic_gate": 9,
+            "stations": 9,
+            "lines": 1,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1999,
+            "year1": 2000,
+            "stations_before_geographic_gate": 34,
+            "stations": 34,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2000,
+            "year1": 2001,
+            "stations_before_geographic_gate": 39,
+            "stations": 39,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2001,
+            "year1": 2002,
+            "stations_before_geographic_gate": 43,
+            "stations": 43,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2002,
+            "year1": 2003,
+            "stations_before_geographic_gate": 45,
+            "stations": 45,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2003,
+            "year1": 2004,
+            "stations_before_geographic_gate": 43,
+            "stations": 43,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2004,
+            "year1": 2005,
+            "stations_before_geographic_gate": 44,
+            "stations": 44,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2005,
+            "year1": 2006,
+            "stations_before_geographic_gate": 49,
+            "stations": 49,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2006,
+            "year1": 2007,
+            "stations_before_geographic_gate": 49,
+            "stations": 49,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2007,
+            "year1": 2008,
+            "stations_before_geographic_gate": 50,
+            "stations": 50,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          }
+        ]
+      },
+      "current": {
+        "valid_station_years": 309,
+        "valid_tows": 342,
+        "n_geographically_eligible": 9,
+        "n_positive_totals": 9,
+        "transitions": [
+          {
+            "year0": 2009,
+            "year1": 2010,
+            "stations_before_geographic_gate": 10,
+            "stations": 10,
+            "lines": 6,
+            "geometry_gate": false
+          },
+          {
+            "year0": 2010,
+            "year1": 2011,
+            "stations_before_geographic_gate": 13,
+            "stations": 13,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2011,
+            "year1": 2012,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2012,
+            "year1": 2013,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2013,
+            "year1": 2014,
+            "stations_before_geographic_gate": 16,
+            "stations": 16,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2014,
+            "year1": 2015,
+            "stations_before_geographic_gate": 19,
+            "stations": 19,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2015,
+            "year1": 2016,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2016,
+            "year1": 2017,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2017,
+            "year1": 2018,
+            "stations_before_geographic_gate": 18,
+            "stations": 18,
+            "lines": 9,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2018,
+            "year1": 2019,
+            "stations_before_geographic_gate": 21,
+            "stations": 21,
+            "lines": 9,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          }
+        ]
+      }
+    },
+    "strict_depth": {
+      "historical": {
+        "valid_station_years": 686,
+        "valid_tows": 688,
+        "n_geographically_eligible": 11,
+        "n_positive_totals": 11,
+        "transitions": [
+          {
+            "year0": 1993,
+            "year1": 1994,
+            "stations_before_geographic_gate": 4,
+            "stations": 4,
+            "lines": 2,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1994,
+            "year1": 1995,
+            "stations_before_geographic_gate": 11,
+            "stations": 11,
+            "lines": 3,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1995,
+            "year1": 1996,
+            "stations_before_geographic_gate": 39,
+            "stations": 39,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1996,
+            "year1": 1997,
+            "stations_before_geographic_gate": 32,
+            "stations": 32,
+            "lines": 4,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1997,
+            "year1": 1998,
+            "stations_before_geographic_gate": 8,
+            "stations": 8,
+            "lines": 1,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1998,
+            "year1": 1999,
+            "stations_before_geographic_gate": 7,
+            "stations": 7,
+            "lines": 1,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1999,
+            "year1": 2000,
+            "stations_before_geographic_gate": 29,
+            "stations": 29,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2000,
+            "year1": 2001,
+            "stations_before_geographic_gate": 37,
+            "stations": 37,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2001,
+            "year1": 2002,
+            "stations_before_geographic_gate": 40,
+            "stations": 40,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2002,
+            "year1": 2003,
+            "stations_before_geographic_gate": 39,
+            "stations": 39,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2003,
+            "year1": 2004,
+            "stations_before_geographic_gate": 40,
+            "stations": 40,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2004,
+            "year1": 2005,
+            "stations_before_geographic_gate": 43,
+            "stations": 43,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2005,
+            "year1": 2006,
+            "stations_before_geographic_gate": 47,
+            "stations": 47,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2006,
+            "year1": 2007,
+            "stations_before_geographic_gate": 48,
+            "stations": 48,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2007,
+            "year1": 2008,
+            "stations_before_geographic_gate": 49,
+            "stations": 49,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          }
+        ]
+      },
+      "current": {
+        "valid_station_years": 308,
+        "valid_tows": 341,
+        "n_geographically_eligible": 9,
+        "n_positive_totals": 9,
+        "transitions": [
+          {
+            "year0": 2009,
+            "year1": 2010,
+            "stations_before_geographic_gate": 10,
+            "stations": 10,
+            "lines": 6,
+            "geometry_gate": false
+          },
+          {
+            "year0": 2010,
+            "year1": 2011,
+            "stations_before_geographic_gate": 12,
+            "stations": 12,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2011,
+            "year1": 2012,
+            "stations_before_geographic_gate": 13,
+            "stations": 13,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2012,
+            "year1": 2013,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2013,
+            "year1": 2014,
+            "stations_before_geographic_gate": 16,
+            "stations": 16,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2014,
+            "year1": 2015,
+            "stations_before_geographic_gate": 19,
+            "stations": 19,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2015,
+            "year1": 2016,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2016,
+            "year1": 2017,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2017,
+            "year1": 2018,
+            "stations_before_geographic_gate": 18,
+            "stations": 18,
+            "lines": 9,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2018,
+            "year1": 2019,
+            "stations_before_geographic_gate": 21,
+            "stations": 21,
+            "lines": 9,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          }
+        ]
+      }
+    },
+    "five_year": {
+      "historical": {
+        "valid_station_years": 727,
+        "valid_tows": 730,
+        "n_geographically_eligible": 9,
+        "n_positive_totals": 9,
+        "transitions": [
+          {
+            "year0": 1993,
+            "year1": 1998,
+            "stations_before_geographic_gate": 6,
+            "stations": 6,
+            "lines": 1,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1994,
+            "year1": 1999,
+            "stations_before_geographic_gate": 18,
+            "stations": 18,
+            "lines": 3,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1995,
+            "year1": 2000,
+            "stations_before_geographic_gate": 36,
+            "stations": 36,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1996,
+            "year1": 2001,
+            "stations_before_geographic_gate": 44,
+            "stations": 44,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1997,
+            "year1": 2002,
+            "stations_before_geographic_gate": 35,
+            "stations": 35,
+            "lines": 4,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 1998,
+            "year1": 2003,
+            "stations_before_geographic_gate": 8,
+            "stations": 8,
+            "lines": 1,
+            "geometry_gate": false
+          },
+          {
+            "year0": 1999,
+            "year1": 2004,
+            "stations_before_geographic_gate": 35,
+            "stations": 35,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2000,
+            "year1": 2005,
+            "stations_before_geographic_gate": 42,
+            "stations": 42,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2001,
+            "year1": 2006,
+            "stations_before_geographic_gate": 47,
+            "stations": 47,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2002,
+            "year1": 2007,
+            "stations_before_geographic_gate": 44,
+            "stations": 44,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2003,
+            "year1": 2008,
+            "stations_before_geographic_gate": 49,
+            "stations": 49,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          }
+        ]
+      },
+      "current": {
+        "valid_station_years": 309,
+        "valid_tows": 342,
+        "n_geographically_eligible": 4,
+        "n_positive_totals": 4,
+        "transitions": [
+          {
+            "year0": 2009,
+            "year1": 2014,
+            "stations_before_geographic_gate": 7,
+            "stations": 7,
+            "lines": 5,
+            "geometry_gate": false
+          },
+          {
+            "year0": 2010,
+            "year1": 2015,
+            "stations_before_geographic_gate": 12,
+            "stations": 12,
+            "lines": 6,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2011,
+            "year1": 2016,
+            "stations_before_geographic_gate": 11,
+            "stations": 11,
+            "lines": 5,
+            "geometry_gate": false
+          },
+          {
+            "year0": 2012,
+            "year1": 2017,
+            "stations_before_geographic_gate": 17,
+            "stations": 17,
+            "lines": 9,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2013,
+            "year1": 2018,
+            "stations_before_geographic_gate": 14,
+            "stations": 14,
+            "lines": 5,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          },
+          {
+            "year0": 2014,
+            "year1": 2019,
+            "stations_before_geographic_gate": 19,
+            "stations": 19,
+            "lines": 7,
+            "geometry_gate": true,
+            "both_endpoints_positive_totals": true
+          }
+        ]
+      }
+    }
+  },
+  "result": {
+    "status": "DESCRIPTIVE_REALLOCATION_COMPLETE",
+    "summary": {
+      "primary": {
+        "historical": {
+          "biovolume": {
+            "all": {
+              "n": 13,
+              "mixed": 13,
+              "concentrated": 7,
+              "median_C": 0.3425132179852275,
+              "mean_C": 0.3778838162860856,
+              "mean_delta_effective_fraction": -0.018361248689462234,
+              "median_TV": 0.6910405397694739,
+              "median_stations": 43
+            },
+            "decline": {
+              "n": 7,
+              "mixed": 7,
+              "concentrated": 4,
+              "median_C": 0.3248713619187658,
+              "mean_C": 0.359276928644742,
+              "mean_delta_effective_fraction": -0.009517129858649661,
+              "median_TV": 0.7107583390295956,
+              "median_stations": 39
+            },
+            "near_stable": {
+              "n": 0
+            },
+            "increase": {
+              "n": 6,
+              "mixed": 6,
+              "concentrated": 3,
+              "median_C": 0.44603787405396667,
+              "mean_C": 0.3995918518676531,
+              "mean_delta_effective_fraction": -0.028679387325410224,
+              "median_TV": 0.668394039616509,
+              "median_stations": 43.5
+            }
+          },
+          "density": {
+            "all": {
+              "n": 13,
+              "mixed": 13,
+              "concentrated": 7,
+              "median_C": 0.2880319645483618,
+              "mean_C": 0.32506218770447054,
+              "mean_delta_effective_fraction": -0.010559529586986305,
+              "median_TV": 0.7183170302322741,
+              "median_stations": 43
+            },
+            "decline": {
+              "n": 7,
+              "mixed": 7,
+              "concentrated": 3,
+              "median_C": 0.24923146795551832,
+              "mean_C": 0.29241205577818274,
+              "mean_delta_effective_fraction": 0.015631012506888194,
+              "median_TV": 0.7280501197135619,
+              "median_stations": 39
+            },
+            "near_stable": {
+              "n": 2,
+              "mixed": 2,
+              "concentrated": 1,
+              "median_C": 0.6885851475346406,
+              "mean_C": 0.6885851475346406,
+              "mean_delta_effective_fraction": 0.013590066473609524,
+              "median_TV": 0.6981688599361832,
+              "median_stations": 42.5
+            },
+            "increase": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 3,
+              "median_C": 0.18626876889380936,
+              "mean_C": 0.20043843866038893,
+              "mean_delta_effective_fraction": -0.06846777628156459,
+              "median_TV": 0.7523526422567355,
+              "median_stations": 46
+            }
+          }
+        },
+        "current": {
+          "biovolume": {
+            "all": {
+              "n": 9,
+              "mixed": 9,
+              "concentrated": 4,
+              "median_C": 0.4415065055219658,
+              "mean_C": 0.4932662426730762,
+              "mean_delta_effective_fraction": 0.026440966393100535,
+              "median_TV": 0.6297628131001647,
+              "median_stations": 14
+            },
+            "decline": {
+              "n": 3,
+              "mixed": 3,
+              "concentrated": 2,
+              "median_C": 0.29145367002653944,
+              "mean_C": 0.41051680696305826,
+              "mean_delta_effective_fraction": -0.023412985387074824,
+              "median_TV": 0.5753893320524383,
+              "median_stations": 16
+            },
+            "near_stable": {
+              "n": 2,
+              "mixed": 2,
+              "concentrated": 1,
+              "median_C": 0.6246400678819752,
+              "mean_C": 0.6246400678819752,
+              "mean_delta_effective_fraction": 0.053755533034081746,
+              "median_TV": 0.641394263833474,
+              "median_stations": 17.5
+            },
+            "increase": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 1,
+              "median_C": 0.5040732875614808,
+              "mean_C": 0.48964140685114005,
+              "mean_delta_effective_fraction": 0.05017414690774144,
+              "median_TV": 0.6620722199013485,
+              "median_stations": 14
+            }
+          },
+          "density": {
+            "all": {
+              "n": 9,
+              "mixed": 9,
+              "concentrated": 3,
+              "median_C": 0.2050304081351613,
+              "mean_C": 0.22193962448498938,
+              "mean_delta_effective_fraction": 0.027441027687702072,
+              "median_TV": 0.7463381668788888,
+              "median_stations": 14
+            },
+            "decline": {
+              "n": 5,
+              "mixed": 5,
+              "concentrated": 2,
+              "median_C": 0.2050304081351613,
+              "mean_C": 0.27062376674598687,
+              "mean_delta_effective_fraction": 0.05430822240689681,
+              "median_TV": 0.7374214249360213,
+              "median_stations": 16
+            },
+            "near_stable": {
+              "n": 0
+            },
+            "increase": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 1,
+              "median_C": 0.18090869049041733,
+              "mean_C": 0.16108444665874258,
+              "mean_delta_effective_fraction": -0.006142965711291359,
+              "median_TV": 0.7509828765604818,
+              "median_stations": 14
+            }
+          }
+        }
+      },
+      "strict_depth": {
+        "historical": {
+          "biovolume": {
+            "all": {
+              "n": 11,
+              "mixed": 11,
+              "concentrated": 6,
+              "median_C": 0.44689463574505955,
+              "mean_C": 0.413681204727344,
+              "mean_delta_effective_fraction": -0.024110452985949552,
+              "median_TV": 0.6675443720777019,
+              "median_stations": 40
+            },
+            "decline": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 2,
+              "median_C": 0.33419558700428936,
+              "mean_C": 0.36261387411675516,
+              "mean_delta_effective_fraction": 0.026035542013194815,
+              "median_TV": 0.6305132378394704,
+              "median_stations": 38
+            },
+            "near_stable": {
+              "n": 0
+            },
+            "increase": {
+              "n": 7,
+              "mixed": 7,
+              "concentrated": 4,
+              "median_C": 0.4892229221566057,
+              "mean_C": 0.44286253650482343,
+              "mean_delta_effective_fraction": -0.0527653072711749,
+              "median_TV": 0.6675443720777019,
+              "median_stations": 43
+            }
+          },
+          "density": {
+            "all": {
+              "n": 11,
+              "mixed": 11,
+              "concentrated": 6,
+              "median_C": 0.2520855391842376,
+              "mean_C": 0.3182420202878227,
+              "mean_delta_effective_fraction": -0.02603894605330782,
+              "median_TV": 0.7167255468762762,
+              "median_stations": 40
+            },
+            "decline": {
+              "n": 6,
+              "mixed": 6,
+              "concentrated": 2,
+              "median_C": 0.26390788689107475,
+              "mean_C": 0.36428007383241967,
+              "mean_delta_effective_fraction": 0.0816468332115496,
+              "median_TV": 0.7223671147835573,
+              "median_stations": 38
+            },
+            "near_stable": {
+              "n": 1,
+              "mixed": 1,
+              "concentrated": 1,
+              "median_C": 0.6923447178062216,
+              "mean_C": 0.6923447178062216,
+              "mean_delta_effective_fraction": -0.2345918028618713,
+              "median_TV": 0.7018353282446969,
+              "median_stations": 47
+            },
+            "increase": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 3,
+              "median_C": 0.12726475205061663,
+              "mean_C": 0.15565926559132753,
+              "mean_delta_effective_fraction": -0.13542940074845308,
+              "median_TV": 0.7127494762807887,
+              "median_stations": 44
+            }
+          }
+        },
+        "current": {
+          "biovolume": {
+            "all": {
+              "n": 9,
+              "mixed": 9,
+              "concentrated": 4,
+              "median_C": 0.4360294866504766,
+              "mean_C": 0.45724339618134113,
+              "mean_delta_effective_fraction": 0.010411650097087864,
+              "median_TV": 0.6209630529608684,
+              "median_stations": 14
+            },
+            "decline": {
+              "n": 3,
+              "mixed": 3,
+              "concentrated": 2,
+              "median_C": 0.29145367002653944,
+              "mean_C": 0.41051680696305826,
+              "mean_delta_effective_fraction": -0.023412985387074824,
+              "median_TV": 0.5753893320524383,
+              "median_stations": 16
+            },
+            "near_stable": {
+              "n": 2,
+              "mixed": 2,
+              "concentrated": 1,
+              "median_C": 0.6246400678819752,
+              "mean_C": 0.6246400678819752,
+              "mean_delta_effective_fraction": 0.053755533034081746,
+              "median_TV": 0.641394263833474,
+              "median_stations": 17.5
+            },
+            "increase": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 1,
+              "median_C": 0.41484378374739184,
+              "mean_C": 0.4085900022447362,
+              "mean_delta_effective_fraction": 0.014108185241712937,
+              "median_TV": 0.6578470908650377,
+              "median_stations": 13.5
+            }
+          },
+          "density": {
+            "all": {
+              "n": 9,
+              "mixed": 9,
+              "concentrated": 4,
+              "median_C": 0.12346971909012266,
+              "mean_C": 0.1998058842981415,
+              "mean_delta_effective_fraction": 0.008907419026917881,
+              "median_TV": 0.7463381668788888,
+              "median_stations": 14
+            },
+            "decline": {
+              "n": 5,
+              "mixed": 5,
+              "concentrated": 2,
+              "median_C": 0.2050304081351613,
+              "mean_C": 0.27062376674598687,
+              "mean_delta_effective_fraction": 0.05430822240689681,
+              "median_TV": 0.7374214249360213,
+              "median_stations": 16
+            },
+            "near_stable": {
+              "n": 0
+            },
+            "increase": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 2,
+              "median_C": 0.09323641467617658,
+              "mean_C": 0.11128353123833483,
+              "mean_delta_effective_fraction": -0.04784358519805578,
+              "median_TV": 0.7475333146217459,
+              "median_stations": 13.5
+            }
+          }
+        }
+      },
+      "five_year": {
+        "historical": {
+          "biovolume": {
+            "all": {
+              "n": 9,
+              "mixed": 9,
+              "concentrated": 4,
+              "median_C": 0.41469655064636757,
+              "mean_C": 0.4090541158054455,
+              "mean_delta_effective_fraction": -0.02072657001348081,
+              "median_TV": 0.6524809391477927,
+              "median_stations": 42
+            },
+            "decline": {
+              "n": 3,
+              "mixed": 3,
+              "concentrated": 1,
+              "median_C": 0.2744548003579282,
+              "mean_C": 0.28726720229962993,
+              "mean_delta_effective_fraction": 0.06657384088214945,
+              "median_TV": 0.5418039142619844,
+              "median_stations": 35
+            },
+            "near_stable": {
+              "n": 1,
+              "mixed": 1,
+              "concentrated": 0,
+              "median_C": 0.4817076490922017,
+              "mean_C": 0.4817076490922017,
+              "mean_delta_effective_fraction": 0.022665215883481915,
+              "median_TV": 0.5093801598357554,
+              "median_stations": 49
+            },
+            "increase": {
+              "n": 5,
+              "mixed": 5,
+              "concentrated": 3,
+              "median_C": 0.5001591480408218,
+              "mean_C": 0.4675955572515836,
+              "mean_delta_effective_fraction": -0.0817851737302515,
+              "median_TV": 0.6899526238215455,
+              "median_stations": 42
+            }
+          },
+          "density": {
+            "all": {
+              "n": 9,
+              "mixed": 9,
+              "concentrated": 4,
+              "median_C": 0.4079538236411148,
+              "mean_C": 0.4023823267921143,
+              "mean_delta_effective_fraction": -0.023597192002316563,
+              "median_TV": 0.6767407733783166,
+              "median_stations": 42
+            },
+            "decline": {
+              "n": 3,
+              "mixed": 3,
+              "concentrated": 0,
+              "median_C": 0.26956329654078415,
+              "mean_C": 0.2696788463522745,
+              "mean_delta_effective_fraction": 0.10073172760236422,
+              "median_TV": 0.6437987262231002,
+              "median_stations": 35
+            },
+            "near_stable": {
+              "n": 1,
+              "mixed": 1,
+              "concentrated": 1,
+              "median_C": 0.7389890809574792,
+              "mean_C": 0.7389890809574792,
+              "mean_delta_effective_fraction": -0.13772299873471816,
+              "median_TV": 0.7572846771047994,
+              "median_stations": 44
+            },
+            "increase": {
+              "n": 5,
+              "mixed": 5,
+              "concentrated": 3,
+              "median_C": 0.4079538236411148,
+              "mean_C": 0.41468306422294515,
+              "mean_delta_effective_fraction": -0.07536938241864471,
+              "median_TV": 0.6767407733783166,
+              "median_stations": 42
+            }
+          }
+        },
+        "current": {
+          "biovolume": {
+            "all": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 2,
+              "median_C": 0.3911625718459785,
+              "mean_C": 0.3939214342527533,
+              "mean_delta_effective_fraction": -0.016541314066040362,
+              "median_TV": 0.7842597600410637,
+              "median_stations": 15.5
+            },
+            "decline": {
+              "n": 3,
+              "mixed": 3,
+              "concentrated": 1,
+              "median_C": 0.173408270321735,
+              "mean_C": 0.3222562878802637,
+              "mean_delta_effective_fraction": -0.0038383855509324014,
+              "median_TV": 0.683784209496591,
+              "median_stations": 17
+            },
+            "near_stable": {
+              "n": 0
+            },
+            "increase": {
+              "n": 1,
+              "mixed": 1,
+              "concentrated": 1,
+              "median_C": 0.608916873370222,
+              "mean_C": 0.608916873370222,
+              "mean_delta_effective_fraction": -0.054650099611364245,
+              "median_TV": 0.8847353105855363,
+              "median_stations": 12
+            }
+          },
+          "density": {
+            "all": {
+              "n": 4,
+              "mixed": 4,
+              "concentrated": 2,
+              "median_C": 0.22506030255039602,
+              "mean_C": 0.21656855485424092,
+              "mean_delta_effective_fraction": -0.010305664440688114,
+              "median_TV": 0.820809423772344,
+              "median_stations": 15.5
+            },
+            "decline": {
+              "n": 3,
+              "mixed": 3,
+              "concentrated": 1,
+              "median_C": 0.2508791296196086,
+              "mean_C": 0.22234424797859345,
+              "mean_delta_effective_fraction": 0.05513292712755998,
+              "median_TV": 0.7923238848476125,
+              "median_stations": 17
+            },
+            "near_stable": {
+              "n": 0
+            },
+            "increase": {
+              "n": 1,
+              "mixed": 1,
+              "concentrated": 1,
+              "median_C": 0.19924147548118343,
+              "mean_C": 0.19924147548118343,
+              "mean_delta_effective_fraction": -0.20662143914543238,
+              "median_TV": 0.8492949626970754,
+              "median_stations": 12
+            }
+          }
+        }
+      }
+    },
+    "primary_equal_era": {
+      "biovolume": {
+        "all": {
+          "n_transitions": 22,
+          "mixed_fraction": 1,
+          "concentrated_fraction": 0.49145299145299143,
+          "mean_C": 0.43557502947958093,
+          "mean_delta_effective_fraction": 0.00403985885181915
+        },
+        "decline": {
+          "n_transitions": 10,
+          "mixed_fraction": 1,
+          "concentrated_fraction": 0.6190476190476191,
+          "mean_C": 0.3848968678039001,
+          "mean_delta_effective_fraction": -0.016465057622862243
+        },
+        "increase": {
+          "n_transitions": 10,
+          "mixed_fraction": 1,
+          "concentrated_fraction": 0.375,
+          "mean_C": 0.4446166293593966,
+          "mean_delta_effective_fraction": 0.010747379791165608
+        }
+      },
+      "density": {
+        "all": {
+          "n_transitions": 22,
+          "mixed_fraction": 1,
+          "concentrated_fraction": 0.4358974358974359,
+          "mean_C": 0.27350090609473,
+          "mean_delta_effective_fraction": 0.008440749050357884
+        },
+        "decline": {
+          "n_transitions": 12,
+          "mixed_fraction": 1,
+          "concentrated_fraction": 0.41428571428571426,
+          "mean_C": 0.2815179112620848,
+          "mean_delta_effective_fraction": 0.034969617456892504
+        },
+        "increase": {
+          "n_transitions": 8,
+          "mixed_fraction": 1,
+          "concentrated_fraction": 0.5,
+          "mean_C": 0.18076144265956576,
+          "mean_delta_effective_fraction": -0.03730537099642797
+        }
+      }
+    },
+    "model_fits": 0
+  }
+}
