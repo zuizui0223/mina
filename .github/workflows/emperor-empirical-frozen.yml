@@ -1,0 +1,187 @@
+name: Emperor frozen empirical attendance analysis
+on:
+  push:
+    branches:
+      - analysis/emperor-environment-support-20261206
+    paths:
+      - .github/workflows/emperor-empirical-frozen.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: emperor-empirical-frozen-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install metadata-only dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-openpyxl
+      - name: Verify original frozen design without reading responses
+        run: |
+          set -euo pipefail
+          root=research/emperor_environment_support_20261206/model
+          /usr/bin/python3 "$root/power/prepare_empirical_portable.py" --verify-only --work "$RUNNER_TEMP/emperor-preflight-private" --receipt "$RUNNER_TEMP/emperor-preflight-report/prepare_receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emperor-empirical-preflight
+          path: ${{ runner.temp }}/emperor-preflight-report/
+          if-no-files-found: warn
+  fit:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {id: full, kind: full, omit: ""}
+          - {id: ice, kind: ice, omit: ""}
+          - {id: omit_amundsen, kind: full, omit: "Amundsen Sea"}
+          - {id: omit_australia, kind: full, omit: "Australia"}
+          - {id: omit_bellingshausen, kind: full, omit: "Bellingshausen Sea"}
+          - {id: omit_dronning_maud, kind: full, omit: "Dronning Maud Land"}
+          - {id: omit_east_indian, kind: full, omit: "East Indian Ocean"}
+          - {id: omit_victoria_oates, kind: full, omit: "Victoria Oates Land"}
+          - {id: omit_weddell, kind: full, omit: "Weddell Sea"}
+          - {id: omit_west_indian, kind: full, omit: "West Indian Ocean"}
+    env:
+      FIT_ID: ${{ matrix.id }}
+      FIT_KIND: ${{ matrix.kind }}
+      OMIT_REGION: ${{ matrix.omit }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install unchanged runner and preparation dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-openpyxl r-base-core jags r-cran-rjags r-cran-coda r-cran-jsonlite
+      - name: Verify frozen pins and prepare source-exact empirical input
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=research/emperor_environment_support_20261206/model
+          mkdir -p "$RUNNER_TEMP/emperor-fit-results" "$RUNNER_TEMP/emperor-fit-summary"
+          /usr/bin/python3 "$root/power/prepare_empirical_portable.py" --work "$RUNNER_TEMP/emperor-fit-private" --receipt "$RUNNER_TEMP/emperor-fit-summary/prepare_receipt.json"
+      - name: Fit one predeclared model with long fixed computation
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=research/emperor_environment_support_20261206/model
+          args=()
+          if [[ -n "$OMIT_REGION" ]]; then args+=(--omit-region "$OMIT_REGION"); fi
+          set +e
+          Rscript "$root/run_model.R" --input "$RUNNER_TEMP/emperor-fit-private/empirical_fit_input.json" --output "$RUNNER_TEMP/emperor-fit-results" --model "$FIT_KIND" --fit --seed 20261206 --chains 3 --adapt 10000 --burnin 30000 --iterations 200000 --thin 20 "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/emperor-fit-summary/runner.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/emperor-fit-summary/runner_exit_code.txt"
+          exit "$rc"
+      - name: Preserve fit status, complete diagnostics, and explicit failures
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/emperor-fit-summary" "$RUNNER_TEMP/emperor-fit-results"
+          python3 - <<'PY'
+          import csv, json, os, shutil
+          from pathlib import Path
+          base=Path(os.environ["RUNNER_TEMP"])
+          src=base/"emperor-fit-results"
+          dst=base/"emperor-fit-summary"
+          design=json.loads(Path("research/emperor_environment_support_20261206/model/design/design.json").read_text())
+          for name in ("fit_status.json","coefficients.csv","summary.csv","ppc.csv","session_info.txt"):
+              if (src/name).is_file(): shutil.copy2(src/name,dst/name)
+          if not (dst/"fit_status.json").is_file():
+              p=dst/"prepare_receipt.json"
+              rec=json.loads(p.read_text()) if p.is_file() else {}
+              status={"status":rec.get("status","FIT_OR_RUNTIME_NOT_COMPLETED"),
+                      "inferential_ready":False,"model":os.environ["FIT_KIND"],
+                      "omitted_region":os.environ["OMIT_REGION"] or None,
+                      "region_labels":design["region_labels"],"terms":design["environmental_terms"] if os.environ["FIT_KIND"]=="full" else design["environmental_terms"][:3],
+                      "reason":"No fit status was produced; consult preparation or runner logs",
+                      "response_access_started":rec.get("response_access_started",None)}
+              (dst/"fit_status.json").write_text(json.dumps(status,indent=2)+"\n")
+          status=json.loads((dst/"fit_status.json").read_text())
+          def table(name):
+              p=dst/name
+              if not p.is_file(): return []
+              with p.open(newline="") as f: return list(csv.DictReader(f))
+          payload={"fit_id":os.environ["FIT_ID"],"model":os.environ["FIT_KIND"],"omitted_region":os.environ["OMIT_REGION"] or None,
+                   "status":status["status"],"input_status":status.get("input_status"),
+                   "inferential_ready":status.get("inferential_ready",False),
+                   "max_Rhat":status.get("maximum_nonconstant_Rhat"),"min_key_ESS":status.get("minimum_key_parameter_ESS"),
+                   "nonfinite_Rhat_nodes":status.get("nonfinite_Rhat_nodes",[]),
+                   "diagnostic_errors":status.get("diagnostic_errors",[]),
+                   "coefficients":table("coefficients.csv"),"ppc":table("ppc.csv")}
+          (dst/"readback.json").write_text(json.dumps(payload,indent=2)+"\n")
+          print("EMPEROR_FIT_READBACK "+json.dumps(payload,separators=(",",":")))
+          PY
+      - name: Upload compact summaries and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emperor-empirical-summary-${{ matrix.id }}
+          path: ${{ runner.temp }}/emperor-fit-summary/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve joint posterior separately (no raw inputs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emperor-empirical-posterior-${{ matrix.id }}
+          path: ${{ runner.temp }}/emperor-fit-results/joint_posterior.rds
+          if-no-files-found: warn
+          retention-days: 90
+  aggregate:
+    needs: [preflight, fit]
+    if: always() && needs.preflight.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: emperor-empirical-summary-*
+          path: ${{ runner.temp }}/emperor-summaries
+      - name: Install original aggregation dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y r-base-core r-cran-jsonlite
+      - name: Record completeness and aggregate all predeclared fits
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=research/emperor_environment_support_20261206/model
+          mkdir -p "$RUNNER_TEMP/emperor-aggregate"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          expected={"full","ice","omit_amundsen","omit_australia","omit_bellingshausen","omit_dronning_maud","omit_east_indian","omit_victoria_oates","omit_weddell","omit_west_indian"}
+          observed={}
+          for p in sorted((root/"emperor-summaries").glob("*/readback.json")):
+              d=json.loads(p.read_text())
+              if d["fit_id"] in observed: raise ValueError("Duplicate fit")
+              observed[d["fit_id"]]=d
+          result={"expected_fits":sorted(expected),"missing_fits":sorted(expected-observed.keys()),"unexpected_fits":sorted(observed.keys()-expected),
+                  "numerical_passes":sorted(k for k,v in observed.items() if v["inferential_ready"]),
+                  "observed_fits":observed}
+          (root/"emperor-aggregate"/"all_fit_readbacks.json").write_text(json.dumps(result,indent=2)+"\n")
+          print("EMPEROR_AGGREGATE_STATUS "+json.dumps({k:v for k,v in result.items() if k!="observed_fits"}))
+          if result["missing_fits"] or result["unexpected_fits"]: raise SystemExit(1)
+          PY
+          Rscript "$root/run_model.R" --input "$RUNNER_TEMP/emperor-summaries" --output "$RUNNER_TEMP/emperor-aggregate" --aggregate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emperor-empirical-aggregate
+          path: ${{ runner.temp }}/emperor-aggregate/
+          if-no-files-found: warn
+          retention-days: 90
