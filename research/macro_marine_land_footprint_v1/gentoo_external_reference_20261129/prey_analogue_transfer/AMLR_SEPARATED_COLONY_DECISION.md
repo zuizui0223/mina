@@ -1,0 +1,15 @@
+# Separated-colony AMLR support and acoustic regional allocation — disposition
+2026-12-07. Frozen source and scope in ACOUSTIC_REGIONAL_REALLOCATION_AND_AMLR_GATE.md. All existing biological fits remain unchanged. 
+## Executed metadata gate
+Run [47826155463](https://github.com/zuizui0223/mina/actions/runs/47826155463), job 146652903104, success. Exact original KRILLBASE inner and outer SHA256 verified; original 14543 rows and unique source keys; all dates parsed. Eligible 2686 AML hauls (2351 exact-day, 335 month-known), 2564 Isaac Kidd and 122 0.6m Bongo. Anchors from Hinke et al. (2017) separated by 125.931 km WGS84. The radii 25 and 50km are disjoint geometric circles, not validated foraging distributions. 
+| Isaac Kidd; day/month-known | Cape Shirreff hauls | Admiralty Bay hauls | Maximum matched cells Cape / Bay | Number of adjacent year pairs meeting >=3 cells at each site individually | Pairs jointly meeting >=3 at both |
+|---|---:|---:|---:|---:|---:|
+|Jan 25km|0|21|0 / 2|0 / 0|0|
+|Feb 25km|0|8|0 / 0|0 / 0|0|
+|Jan 50km|36|62|3 / 7|5 / 4|0|
+|Feb 50km|24|32|3 / 3|3 / 1|0|
+All 16 fixed net/month/radius/date-precision panels fail. Bongo likewise inadequate. No standardized-density magnitudes or demographic effect evaluated. This is a statement about the specific historical archive, sampling method/depth/calendar filters and matched-cell design; not absence of actual krill or proof of no predator association. Broader NOAA AMLR source metadata (InPort 11426) explicitly describe dedicated micro-scale studies at both sites, but raw local survey files are provided upon request. Do not infer the full source's support from the KRILLBASE subset. No request sent.
+## Independent acoustic comparison completed
+ACOUSTIC_REGIONAL_REALLOCATION_READBACK.json preserves all seven strata, all-hour sensitivity, all four island-labelled strata and the post-outcome three-decreasing-strata example. Two-epoch day-only sum +9.96% despite four decreasing strata; replacement accounts for 81.05% of observed BC. All-hour sum +3.84%, same 3/4 direction pattern. This is independent acoustic measurement context relative to Palmer net tows, but a descriptive reanalysis of published estimates, not a novel discovery of regional changes or a statistical climate trend. South Orkney repeated within-region support is mixed in only 1/3 strict adjacent year pairs; keep contrary cases. No aggregation of incompatible units or claim that broad survey strata represent colony foraging ranges. 
+## Next actionable input
+Request only the original nearshore, station-/transect-resolved AMLR surveys and paired site-season predator monitoring, rather than attempt further rescue with larger radii, pooled years or different nets. Watanabe Dryad403, Riaz original pair on request, BROKE-West identity-gated downloads, all prior source and support holds remain. The present synthesis is independent of frozen manuscript submission; retain in the research branch. No actual biological link between resource redistribution and breeding change is established.
