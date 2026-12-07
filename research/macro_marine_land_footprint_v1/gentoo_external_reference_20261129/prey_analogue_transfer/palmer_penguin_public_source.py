@@ -36,7 +36,7 @@ if listing is not None:
     p=Links();p.feed(listing.decode("utf-8",errors="replace"))
     urls=[]
     for x in p.urls:
-        u=urljoin(base,x);v=urlsplit(u)
+        u=urljoin(receipts[-1]["final_url"],x);v=urlsplit(u)
         if v.hostname!="modata.ceoe.udel.edu" or not unquote(v.path).startswith(prefix):continue
         name=PurePosixPath(unquote(v.path)).name
         if not name or not re.search(r"\.(csv|txt|md|pdf|xlsx)$",name,re.I):continue
