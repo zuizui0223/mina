@@ -1,0 +1,565 @@
+{
+  "run": 47856155535,
+  "job": 146757548112,
+  "artifacts": [
+    {
+      "id": 16075443341,
+      "name": "schoombie2024-label-source",
+      "digest": "sha256:e0c6d7b76c5c3899f7714f1c363f621afbd17042af31dee38f40a02b60232668",
+      "size": 3632
+    }
+  ],
+  "files": [
+    {
+      "name": "pred_df_cnn.csv",
+      "file_id": 45033709,
+      "url": "https://ndownloader.figshare.com/files/45033709",
+      "http_status": 200,
+      "bytes": 3264506,
+      "sha256": "c24cebc7a2ea85b5b95f8d4f6383b618a90b8f2e7fbc99677c4ee4c50b10af7f",
+      "rows": 29167,
+      "header": [
+        "TagID",
+        "vid",
+        "dset",
+        "PCE_exp",
+        "PCE_pred",
+        "error_",
+        "dive_id",
+        "dive_dur",
+        "dive_max_depth",
+        "tp_",
+        "tpr_",
+        "tn_",
+        "tnr_",
+        "sens_",
+        "spec_",
+        "prev_",
+        "acc_",
+        "pp_val_",
+        "np_val_",
+        "acc2_",
+        "val_acc_"
+      ],
+      "badwidth": 0,
+      "nonmissing": {
+        "TagID": 29167,
+        "vid": 29167,
+        "dset": 29167,
+        "PCE_exp": 29167,
+        "PCE_pred": 29167,
+        "error_": 29167,
+        "dive_id": 29167,
+        "dive_dur": 29167,
+        "dive_max_depth": 29167,
+        "tp_": 29167,
+        "tpr_": 1696,
+        "tn_": 29167,
+        "tnr_": 29160,
+        "sens_": 1696,
+        "spec_": 27721,
+        "prev_": 27728,
+        "acc_": 27728,
+        "pp_val_": 10645,
+        "np_val_": 27721,
+        "acc2_": 27728,
+        "val_acc_": 1691
+      },
+      "identity_distinct": {},
+      "sequence_candidates": [
+        "dive_id",
+        "dive_dur",
+        "dive_max_depth"
+      ],
+      "status": "VERIFIED_SOURCE"
+    },
+    {
+      "name": "pred_df_vnet.csv",
+      "file_id": 45033715,
+      "url": "https://ndownloader.figshare.com/files/45033715",
+      "http_status": 200,
+      "bytes": 2943852,
+      "sha256": "4351782e65bba444590816c5c5d5320c328bafa03af4e1d00ad0c38003b73562",
+      "rows": 29175,
+      "header": [
+        "TagID",
+        "vid",
+        "dset",
+        "PCE_exp",
+        "PCE_pred",
+        "error_",
+        "dive_id",
+        "dive_dur",
+        "dive_max_depth",
+        "tp_",
+        "tpr_",
+        "tn_",
+        "tnr_",
+        "sens_",
+        "spec_",
+        "prev_",
+        "acc_",
+        "pp_val_",
+        "np_val_",
+        "acc2_",
+        "val_acc_"
+      ],
+      "badwidth": 0,
+      "nonmissing": {
+        "TagID": 29175,
+        "vid": 29175,
+        "dset": 29175,
+        "PCE_exp": 29175,
+        "PCE_pred": 29175,
+        "error_": 29175,
+        "dive_id": 29175,
+        "dive_dur": 29175,
+        "dive_max_depth": 29175,
+        "tp_": 29175,
+        "tpr_": 1696,
+        "tn_": 29175,
+        "tnr_": 29168,
+        "sens_": 1696,
+        "spec_": 29104,
+        "prev_": 29111,
+        "acc_": 29111,
+        "pp_val_": 2246,
+        "np_val_": 29106,
+        "acc2_": 29111,
+        "val_acc_": 1691
+      },
+      "identity_distinct": {},
+      "sequence_candidates": [
+        "dive_id",
+        "dive_dur",
+        "dive_max_depth"
+      ],
+      "status": "VERIFIED_SOURCE"
+    },
+    {
+      "name": "PenguinML_Functions_PAPER.py",
+      "file_id": 45033736,
+      "url": "https://ndownloader.figshare.com/files/45033736",
+      "http_status": 200,
+      "bytes": 21808,
+      "sha256": "04743781d75c7158f1518d11ed15c7dfeb0b0b90aacd6038130d6fa636863831",
+      "code_excerpts": [
+        {
+          "line": 31,
+          "text": "#Here we try various combinations of timestamp formats until one works"
+        },
+        {
+          "line": 33,
+          "text": "x[\"Timestamp\"] = pd.to_datetime( x[\"Timestamp\"], format=\"%Y/%m/%d %H:%M:%S.%f\",utc=True)"
+        },
+        {
+          "line": 36,
+          "text": "x[\"Timestamp\"] = pd.to_datetime( x[\"Timestamp\"], format=\"%Y-%m-%d %H:%M:%S.%f\",utc=True)"
+        },
+        {
+          "line": 39,
+          "text": "x[\"Timestamp\"] = pd.to_datetime( x[\"Timestamp\"], format=\"%d/%m/%Y %H:%M:%S.%f\",utc=True)"
+        },
+        {
+          "line": 42,
+          "text": "x[\"Timestamp\"] = pd.to_datetime( x[\"Timestamp\"], format=\"%d.%m.%Y %H:%M:%S.%f\",utc=True)"
+        },
+        {
+          "line": 44,
+          "text": "x[\"Timestamp\"] = pd.to_datetime( x[\"Timestamp\"], format = \"mixed\",utc=True)"
+        },
+        {
+          "line": 104,
+          "text": "#Get the unique dive IDs"
+        },
+        {
+          "line": 105,
+          "text": "x.loc[~np.isnan(x['dive_num']), 'dive_id'] = x.loc[~np.isnan(x['dive_num']), 'TagID'] + '_' + x.loc[~np.isnan(x['dive_num']), 'dive_num'].astype(int).astype(str)"
+        },
+        {
+          "line": 154,
+          "text": "dive_ss['dss'].iloc[range(1, dive_ss.shape[0], 2)] = (dive_ss['Timestamp'].iloc[range(1, dive_ss.shape[0], 2)].values - dive_ss['Timestamp'].iloc[range(0, (dive_ss.shape[0]-1), 2)].values).astype('timedelta64[s]').astype(float)"
+        },
+        {
+          "line": 156,
+          "text": "dive_ss['dss'].iloc[range(0, (dive_ss.shape[0]-1), 2)] = (dive_ss['Timestamp'].iloc[range(1, dive_ss.shape[0], 2)].values - dive_ss['Timestamp'].iloc[range(0, (dive_ss.shape[0]-1), 2)].values).astype('timedelta64[s]').astype(float)"
+        },
+        {
+          "line": 164,
+          "text": "data = data.assign(dive_num = np.nan,"
+        },
+        {
+          "line": 170,
+          "text": "dive_num = 0 #Reset the dive counter"
+        },
+        {
+          "line": 175,
+          "text": "#Increment the dive number"
+        },
+        {
+          "line": 176,
+          "text": "dive_num += 1"
+        },
+        {
+          "line": 178,
+          "text": "#Starting row and Timestamp of the dive"
+        },
+        {
+          "line": 180,
+          "text": "dive_start_time = data.at[rstart, \"Timestamp\"]"
+        },
+        {
+          "line": 182,
+          "text": "#End row and Timestamp of the dive"
+        },
+        {
+          "line": 193,
+          "text": "#Timestamp"
+        },
+        {
+          "line": 194,
+          "text": "dive_end_time = data.at[rend, \"Timestamp\"]"
+        },
+        {
+          "line": 208,
+          "text": "temp_data = temp_data.assign(dive_num= int(dive_num),"
+        },
+        {
+          "line": 224,
+          "text": "temp_data.at[i, \"dt\"] = (temp_data.at[i+1, \"Timestamp\"] - temp_data.at[i, \"Timestamp\"]).total_seconds()"
+        },
+        {
+          "line": 242,
+          "text": "bottom_end = temp_data.loc[(temp_data['depth_scale'] < 0.5) & (temp_data['Timestamp'] > temp_data.iloc[bottom_start]['Timestamp'])].index[0]"
+        },
+        {
+          "line": 256,
+          "text": "col_select = [\"dive\", \"dpoint\",\"d_rate\", \"dive_num\",\"dive_pitch_sd\",\"dive_max_depth\", \"dive_dur\",\"dive_behav\"]"
+        },
+        {
+          "line": 285,
+          "text": "df.dive_id = df.dive_id.astype(str)"
+        },
+        {
+          "line": 286,
+          "text": "for d in np.unique(df['dive_id']):"
+        },
+        {
+          "line": 287,
+          "text": "# d =  np.unique(df['dive_id'])[0]"
+        },
+        {
+          "line": 288,
+          "text": "new_rows = df['dive_id'] == d"
+        },
+        {
+          "line": 382,
+          "text": "df = df.assign(Depth_norm = normalize_col(df.Depth))    #Create empty PCE_exp column"
+        },
+        {
+          "line": 424,
+          "text": "df_all = df_all.assign(PCE_vnet = np.nan)"
+        },
+        {
+          "line": 425,
+          "text": "df_all.loc[0:all_pred[NAMES_ALL[0]].shape[0]-1,'PCE_vnet'] = all_pred[NAMES_ALL[0]]"
+        },
+        {
+          "line": 480,
+          "text": "#Melt the timestamps of predictions"
+        },
+        {
+          "line": 481,
+          "text": "pred_times = pd.to_datetime(to_series(windows=x_all[:,:,[par['segment_columns'].index(item) for item in ['Timestamp']]],steps=step),format = 'mixed',utc = True)"
+        },
+        {
+          "line": 487,
+          "text": "df_all = df_all.drop(columns='PCE_pred')"
+        },
+        {
+          "line": 492,
+          "text": "pred = pd.DataFrame({'PCE_cnn':pred_values,"
+        },
+        {
+          "line": 493,
+          "text": "'Timestamp':pred_times,"
+        },
+        {
+          "line": 496,
+          "text": "#Make sure df time are datetime64 objects"
+        },
+        {
+          "line": 497,
+          "text": "df_all[\"Timestamp\"] = pd.to_datetime( df_all[\"Timestamp\"],format = 'mixed',utc=True)"
+        },
+        {
+          "line": 499,
+          "text": "#Find rows matching TagID and Timestamp"
+        },
+        {
+          "line": 500,
+          "text": "df = pd.merge(df_all,pred, on = ['TagID','Timestamp'],how = 'left')"
+        }
+      ],
+      "status": "VERIFIED_SOURCE"
+    },
+    {
+      "name": "PenguinML_Workflow_PAPER.py",
+      "file_id": 45033739,
+      "url": "https://ndownloader.figshare.com/files/45033739",
+      "http_status": 200,
+      "bytes": 10577,
+      "sha256": "384946cf0324207cad629b10befe290b6062f1de4cb2eadc69bfb3544822db6e",
+      "code_excerpts": [
+        {
+          "line": 7,
+          "text": "This is a workflow of the analysis performed to model prey capture events (PCE) from accelerometer data"
+        },
+        {
+          "line": 8,
+          "text": "The input is a raw dataset of accelerometer data from free ranging penguins with annotations from video data"
+        },
+        {
+          "line": 38,
+          "text": "raw_data = pd.read_csv(wd+file,low_memory=False)   #Read the data into memory"
+        },
+        {
+          "line": 41,
+          "text": "raw_data = pd.read_csv(wd+file,low_memory=False, sep='\\t')   #Read the data into memory"
+        },
+        {
+          "line": 64,
+          "text": "\"Timestamp\""
+        },
+        {
+          "line": 79,
+          "text": "par.update({\"window\" : 8}) #The window that is used to expand the single PCE points"
+        },
+        {
+          "line": 127,
+          "text": "data_pred[\"PCE_cnn\"] = data_pred_CNN.PCE_cnn"
+        },
+        {
+          "line": 136,
+          "text": "data_pred.to_csv(wd_out+file,index = False)"
+        },
+        {
+          "line": 146,
+          "text": "# #Expand PCE to the selected window"
+        },
+        {
+          "line": 147,
+          "text": "rows = tempx[tempx.PCE != 0].index #Find row numbers where PCE is 1"
+        },
+        {
+          "line": 148,
+          "text": "tempx = tempx.assign(PCE_exp = 0)    #Create empty PCE_exp column"
+        },
+        {
+          "line": 149,
+          "text": "exp_window = par['window']                #Set the window to expand accross PCE events"
+        },
+        {
+          "line": 151,
+          "text": "#Loop through all PCE events and extend according to set window"
+        },
+        {
+          "line": 153,
+          "text": "tempx.loc[int(r-np.trunc(exp_window/2)):(r + np.round(exp_window/2)-1),'PCE_exp'] = tempx.loc[r,'PCE']"
+        },
+        {
+          "line": 156,
+          "text": "pred_df = pd.DataFrame()"
+        },
+        {
+          "line": 158,
+          "text": "#Loop through all the dives and count the number of observed and predicted PCE"
+        },
+        {
+          "line": 159,
+          "text": "for diveid in np.unique(tempx.dive_id[(~tempx['dive_id'].isnull()) & (tempx.dive_id != 'nan')]):"
+        },
+        {
+          "line": 161,
+          "text": "tdf2 = tempx[tempx.dive_id == diveid] #Subset to dive"
+        },
+        {
+          "line": 163,
+          "text": "trow = len(pred_df)"
+        },
+        {
+          "line": 165,
+          "text": "pred_df.loc[trow,:] = 0"
+        },
+        {
+          "line": 166,
+          "text": "pred_df.loc[trow,'row'] = trow"
+        },
+        {
+          "line": 167,
+          "text": "#Save the dive number"
+        },
+        {
+          "line": 168,
+          "text": "pred_df.loc[trow,'dive_id'] = diveid"
+        },
+        {
+          "line": 170,
+          "text": "#Get the totals for each column, PCE_exp and predictions"
+        },
+        {
+          "line": 171,
+          "text": "pred_df.loc[trow,\"PCE_exp\"] =    np.sum(tdf2.loc[:,\"PCE_exp\"])/par['window']   #Video observed"
+        },
+        {
+          "line": 172,
+          "text": "pred_df.loc[trow,\"PCE_cnn\"] =    np.sum(tdf2.loc[:,\"PCE_cnn\"])/par['window']   #CNN prediction"
+        },
+        {
+          "line": 173,
+          "text": "pred_df.loc[trow,\"PCE_vnet\"] =    np.sum(tdf2.loc[:,\"PCE_vnet\"])/par['window'] #V-Net prediction"
+        },
+        {
+          "line": 178,
+          "text": "#Then plot the annotations and the predicted values"
+        },
+        {
+          "line": 181,
+          "text": "#Add annotated and predicted points"
+        },
+        {
+          "line": 182,
+          "text": "ax1.plot(pred_df.PCE_exp,pred_df.PCE_cnn,\"o\")"
+        },
+        {
+          "line": 183,
+          "text": "ax1.plot(pred_df.PCE_exp,pred_df.PCE_vnet,\"o\",color = 'purple')"
+        },
+        {
+          "line": 186,
+          "text": "x = np.array(pred_df.PCE_exp).reshape(-1, 1)"
+        },
+        {
+          "line": 187,
+          "text": "y = np.array(pred_df.PCE_cnn).reshape(-1, 1)"
+        },
+        {
+          "line": 201,
+          "text": "ax1.plot( pred_df.PCE_exp, lg.predict(x), linestyle = 'dotted',color = 'blue',label = 'lm')"
+        },
+        {
+          "line": 204,
+          "text": "x = np.array(pred_df.PCE_exp).reshape(-1, 1)"
+        },
+        {
+          "line": 205,
+          "text": "y = np.array(pred_df.PCE_vnet).reshape(-1, 1)"
+        },
+        {
+          "line": 219,
+          "text": "ax1.plot( pred_df.PCE_exp, lg.predict(x), linestyle = 'dashed',color = 'purple',label = 'lm')"
+        },
+        {
+          "line": 221,
+          "text": "# ax1.plot( tval.PCE_exp, lme_out, linestyle = 'dotted',color = 'blue',label = 'lme')"
+        },
+        {
+          "line": 223,
+          "text": "ax1.plot(range(0,int(np.max([pred_df.PCE_exp,pred_df.PCE_cnn])),1),range(0,int(np.max([pred_df.PCE_exp,pred_df.PCE_cnn])),1),\"-r\",label = '1:1')"
+        },
+        {
+          "line": 227,
+          "text": "ax1.plot(range(0,int(np.max([pred_df.PCE_exp,pred_df.PCE_cnn])),1),range(0,int(np.max([pred_df.PCE_exp,pred_df.PCE_cnn])),1),\"-r\",label = '1:1')"
+        },
+        {
+          "line": 230,
+          "text": "ax1.set_xlabel('Annotated')"
+        },
+        {
+          "line": 237,
+          "text": "cnn_file = \"pred_df_cnn.csv\""
+        },
+        {
+          "line": 238,
+          "text": "cnn_pred = pd.read_csv(wd + cnn_file)"
+        },
+        {
+          "line": 240,
+          "text": "vnet_file = \"pred_df_vnet.csv\""
+        },
+        {
+          "line": 241,
+          "text": "vnet_pred = pd.read_csv(wd + vnet_file)"
+        },
+        {
+          "line": 244,
+          "text": "pred_df = cnn_pred #cnn_pred"
+        },
+        {
+          "line": 247,
+          "text": "pred_df = pred_df[pred_df.dset == \"val\"]"
+        },
+        {
+          "line": 249,
+          "text": "#Divide totals by 8 to get to individual PCE"
+        },
+        {
+          "line": 250,
+          "text": "pred_df.PCE_exp = pred_df.PCE_exp/8"
+        },
+        {
+          "line": 251,
+          "text": "pred_df.PCE_pred = pred_df.PCE_pred/8"
+        },
+        {
+          "line": 255,
+          "text": "#Then plot the annotations and the predicted values"
+        },
+        {
+          "line": 258,
+          "text": "#Add annotated and predicted points"
+        },
+        {
+          "line": 259,
+          "text": "ax1.plot(pred_df.PCE_exp,pred_df.PCE_pred,\"o\")"
+        },
+        {
+          "line": 260,
+          "text": "# ax1.plot(pred_df.PCE_exp,pred_df.PCE_vnet,\"o\",color = 'purple')"
+        },
+        {
+          "line": 263,
+          "text": "x = np.array(pred_df.PCE_exp).reshape(-1, 1)"
+        },
+        {
+          "line": 264,
+          "text": "y = np.array(pred_df.PCE_pred).reshape(-1, 1)"
+        },
+        {
+          "line": 278,
+          "text": "ax1.plot( pred_df.PCE_exp, lg.predict(x), linestyle = 'dotted',color = 'blue',label = 'lm')"
+        },
+        {
+          "line": 281,
+          "text": "ax1.plot(range(0,int(np.max([pred_df.PCE_exp,pred_df.PCE_pred])),1),range(0,int(np.max([pred_df.PCE_exp,pred_df.PCE_pred])),1),\"-r\",label = '1:1')"
+        },
+        {
+          "line": 284,
+          "text": "ax1.set_xlabel('Annotated')"
+        }
+      ],
+      "status": "VERIFIED_SOURCE"
+    }
+  ],
+  "gate": {
+    "source": "https://api.figshare.com/v2/articles/25231640/versions/1",
+    "effects_computed": false,
+    "license": {
+      "value": null,
+      "name": null,
+      "url": null
+    },
+    "status": "SOURCE_METADATA_ONLY",
+    "all_verified": true
+  }
+}
