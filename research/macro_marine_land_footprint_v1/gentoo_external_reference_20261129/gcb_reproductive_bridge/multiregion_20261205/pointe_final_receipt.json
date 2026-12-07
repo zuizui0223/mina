@@ -1,0 +1,79 @@
+{
+  "doi": "10.5281/zenodo.10953627",
+  "record_url": "https://zenodo.org/api/records/10953627",
+  "license": "cc-by-4.0",
+  "file": "count_adelie.csv",
+  "bytes": 718,
+  "provider_checksum": "md5:89b9d4a1eb0ec25cd69c9ab8611b71d6",
+  "sha256": "91a60dba2d5da9db8b2870edd098245972cda849aa63b6e12f8cc09fd14b1988",
+  "preprint_source": "https://raw.githubusercontent.com/ViollatLise/MultispeciesIPM_skua_adelie/8f173a94e5c7bcc898d937ebe28d864452da3464/Data/count_adelie.csv",
+  "byte_identical": true,
+  "fields": [
+    "Year",
+    "Nrb_breeder",
+    "Chicks"
+  ],
+  "qc": {
+    "source_blob": "39cf32d6d743233024ba8f9857e5bb5bf56981d8",
+    "source_rows": 31,
+    "unique_years": 31,
+    "first_year": 1988,
+    "last_year": 2018,
+    "window_rows": 14,
+    "paired_fields_present": 14,
+    "numeric_qc_pass": 14,
+    "qc_failures": {
+      "missing_or_nonfinite": 0,
+      "denominator_nonpositive": 0,
+      "numerator_negative": 0,
+      "numerator_exceeds_two_per_pair": 0
+    },
+    "supported_years": [
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "adjacent_contrasts": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "target_year_presence": [
+      {
+        "year": 2013,
+        "pair_field_present": true,
+        "chick_field_present": true,
+        "numeric_qc_pass": true
+      },
+      {
+        "year": 2016,
+        "pair_field_present": true,
+        "chick_field_present": true,
+        "numeric_qc_pass": true
+      }
+    ],
+    "raw_count_magnitudes_exported": false,
+    "models_fitted": false
+  }
+}

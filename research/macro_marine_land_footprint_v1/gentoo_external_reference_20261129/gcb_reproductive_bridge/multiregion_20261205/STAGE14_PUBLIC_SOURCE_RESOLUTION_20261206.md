@@ -1,5 +1,7 @@
 # Stage 14 — remaining public-source resolution and acquisition handoff
 
+Update, 7 December: [the final Pointe count file was retrieved and verified](POINTE_FINAL_RELEASE_20261207.md). Count timing and geographic coverage still require clarification.
+
 **Current state (2026-12-06 JST): PUBLIC_SOURCE_CHECK_CLOSED; EXTERNAL_INPUT_REQUIRED.** Stage 13 physical M1/M2/M3 inputs and its verified result at `0105334efe1691b9812e53879f8c68d4d0ffe3f9` remain the latest completed analysis. This bounded source check clears **zero** additional biological rows or regions. The next actionable step is a consolidated availability/method inquiry to the CCAMLR Secretariat, followed by the relevant data custodians. A complete initial inquiry is prepared but **unsent**.
 
 ## Scope and result
