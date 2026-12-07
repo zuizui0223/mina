@@ -34,7 +34,7 @@ def fetch(url, path):
     if not path.exists():
         for attempt in range(3):
             try:
-                res = requests.get(url, timeout=(12, 45))
+                res = requests.get(url, timeout=(15, 90), headers={"User-Agent": "mina-climate-research/1.0"})
                 res.raise_for_status()
                 path.write_bytes(res.content)
                 break
@@ -67,7 +67,7 @@ def run(repo, scratch, out):
             frac = x.astype(float)*float(np.ravel(ice.attrs["scale_factor"])[0])/100
             good = (x!=int(np.ravel(ice.attrs["_FillValue"])[0])) & (q!=int(np.ravel(flag.attrs["_FillValue"])[0])) & ((q&3)==0) & (frac>=0) & (frac<=1)
             return int(rec["url"].split("/")[-2]),lat,lon,frac,good
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(3) as pool:
         layers = sorted(pool.map(load_ice,receipt["source_receipt"]["files"]),key=lambda a:a[0])
     assert np.array_equal([a[0] for a in layers],YEARS)
     _,lat,lon,_,_ = layers[0]

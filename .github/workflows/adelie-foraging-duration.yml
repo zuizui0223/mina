@@ -1,16 +1,30 @@
 name: Adelie chick-provisioning climate check
 on:
+  workflow_dispatch:
   push:
     branches: [analysis/adelie-reproduction-multiregion-20261205]
     paths:
       - '.github/workflows/adelie-foraging-duration.yml'
       - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/build_climate.py'
       - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/assess_duration.py'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/validate_aggregates.py'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/*.csv'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/scores.json'
 permissions:
   contents: read
   actions: read
 jobs:
+  verify-recorded-seasons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - run: python 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/validate_aggregates.py' 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/foraging_duration_20261207/'
   compare:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
@@ -19,13 +33,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 12
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install 'numpy<2.1' 'pandas>=2.1,<3' scipy h5py 'numcodecs<0.16' pyproj requests lxml beautifulsoup4
       - run: python -u "${SCRIPTS}build_climate.py" . scratch results
       - run: python "${SCRIPTS}assess_duration.py" scratch results
+      - run: python "${SCRIPTS}verify_control.py" . scratch results
+      - run: python "${SCRIPTS}january_check.py" scratch results
       - uses: actions/upload-artifact@v4
         with:
           name: adelie-duration-aggregate
