@@ -1,0 +1,158 @@
+{
+  "run": 47822846071,
+  "job": 146641501716,
+  "artifacts": [
+    {
+      "id": 16061736554,
+      "name": "palmer-colony-resource-support",
+      "digest": "sha256:083758c7d665f632126131ed58af463fabab7a64964165706e8bb65ecb64bf68",
+      "size": 5820,
+      "expired": false
+    }
+  ],
+  "support": {
+    "status": "SUPPORT_AUDITED",
+    "prior_roster_replay": {
+      "historical": {
+        "valid_station_years": 727,
+        "valid_tows": 730,
+        "n_geographically_eligible": 13,
+        "n_positive_totals": 13
+      },
+      "current": {
+        "valid_station_years": 309,
+        "valid_tows": 342,
+        "n_geographically_eligible": 9,
+        "n_positive_totals": 9
+      }
+    },
+    "census_metadata": {
+      "status": "DATED_CENSUS_METADATA_ONLY",
+      "source_member": "adelie_census.csv",
+      "valid_rows": 1489,
+      "calendar_years_complete_five_islands": [
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "late_calendar_years_complete_five_islands": [
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "month_counts": {
+        "11": 1362,
+        "12": 127
+      },
+      "study_year_count": 27,
+      "late_census_year_pairs_after_january_prey_pairs": 20,
+      "limits": "Dates only; no counts or effect fitted."
+    },
+    "island_distance_range_km": [
+      0.7115831545505944,
+      6.603950153385947
+    ],
+    "radii": {
+      "25": {
+        "eligible_year_pairs": 0,
+        "eligible_by_era": {},
+        "gate_pass": false,
+        "max_local_stations": 2,
+        "min_nearest_station_km": 7.216669845610311,
+        "median_local_stations": 1,
+        "total_boundary_ambiguous_station_pairs": 2,
+        "n_island_pairs_passing": 0
+      },
+      "50": {
+        "eligible_year_pairs": 11,
+        "eligible_by_era": {
+          "historical": 11
+        },
+        "gate_pass": false,
+        "max_local_stations": 4,
+        "min_nearest_station_km": 7.216669845610311,
+        "median_local_stations": 2.5,
+        "total_boundary_ambiguous_station_pairs": 0,
+        "n_island_pairs_passing": 0
+      },
+      "100": {
+        "eligible_year_pairs": 13,
+        "eligible_by_era": {
+          "historical": 12,
+          "current": 1
+        },
+        "gate_pass": false,
+        "max_local_stations": 7,
+        "min_nearest_station_km": 7.216669845610311,
+        "median_local_stations": 4,
+        "total_boundary_ambiguous_station_pairs": 0,
+        "n_island_pairs_passing": 0
+      }
+    },
+    "demography_effect_fitted": false
+  },
+  "result": {
+    "status": "COLONY_RESOURCE_CHECK_COMPLETE",
+    "summaries": {
+      "25": {
+        "status": "SUPPORT_HOLD"
+      },
+      "50": {
+        "status": "SUPPORT_HOLD"
+      },
+      "100": {
+        "status": "SUPPORT_HOLD"
+      }
+    },
+    "model_fits": 0,
+    "demography_effect_fitted": false
+  }
+}
