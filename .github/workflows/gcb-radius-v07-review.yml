@@ -1,0 +1,85 @@
+name: GCB radius v0.7 internal review
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-v07-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archived inputs
+        run: |
+          set -euo pipefail
+          mkdir -p verified review
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir -p "verified/$name"
+            unzip -q tmp.zip -d "verified/$name"
+          done <<'EOF'
+          prior 15737584797 36325cd853d72b07cba2b8ebb92f31dc4ac0a494a604e7bb1283f08afaccf2db
+          full 16022091736 9be612c95bb1cf2141ab47d01b46e367befd1e1d165ee26f032fd4aa0c8539bf
+          ice 16021199631 43ddda9884f97635123946fdbdf019dc8e39dc9a4e3e935cc754fb7d1d7ae771
+          EOF
+          (cd verified/prior; sha256sum -c SHA256SUMS)
+      - name: Assemble revised internal package without refitting
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv, hashlib, json, shutil
+          from pathlib import Path
+          src=Path("research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01")
+          prior=Path("verified/prior")
+          out=Path("review")
+          shutil.copytree(prior,out,dirs_exist_ok=True)
+          old=(prior/"GCB_MAIN_TEXT_RADIUS_v06.md").read_text()
+          assert "\n## References\n" in old
+          ref_tail=old.split("\n## References\n",1)[1]
+          citation="LaRue, M., et al. (2024). Advances in remote sensing of emperor penguins: first multi-year time series documenting trends in the global population. Proceedings of the Royal Society B. https://doi.org/10.1098/rspb.2023.2067"
+          assert "10.1098/rspb.2023.2067" not in ref_tail
+          ref_tail=ref_tail.replace("\n## Dataset references\n","\n"+citation+"\n\n## Dataset references\n",1)
+          text=(src/"GCB_MAIN_TEXT_RADIUS_v07.md").read_text()
+          assert "author-review candidate v0.7" in text
+          assert "27 colonies in eight regions" in text
+          assert "−0.143 to 0.036" in text
+          (out/"GCB_MAIN_TEXT_RADIUS_v07.md").write_text(text.rstrip()+"\n\n## References\n"+ref_tail)
+          for n in ["GCB_EMPEROR_SUPPLEMENT_v07.md","GCB_EMPEROR_COEFFICIENTS_v07.csv","GCB_DECISION_RADIUS_v07.md"]:
+              shutil.copy2(src/n,out/n)
+          process={}
+          for kind in ["full","ice"]:
+              files=list((Path("verified")/kind).rglob("summary.csv"))
+              assert len(files)==1,(kind,files)
+              with files[0].open() as f: rows=list(csv.DictReader(f))
+              sigma=[r for r in rows if r["parameter"]=="r_sigma"]
+              assert len(sigma)==1
+              process[kind]={k:float(sigma[0][k]) for k in ["mean","q025","median","q975","Rhat","ESS"]}
+          (out/"emperor_process_sd_readback.json").write_text(json.dumps(process,indent=2)+"\n")
+          sup=out/"GCB_EMPEROR_SUPPLEMENT_v07.md"
+          lines=["\n## Archived process-SD readback (descriptive)\n","| Model | Posterior mean process SD | 95% CrI |","|---|---:|---:|"]
+          for kind,r in process.items():
+              lines.append(f'| {kind} | {r["mean"]:.4f} | [{r["q025"]:.4f}, {r["q975"]:.4f}] |')
+          lines.append("\nThese are separate posterior marginal summaries of r_sigma from the existing fits, not a paired contrast, predictive test, or equivalence assessment. No model was rerun.")
+          sup.write_text(sup.read_text()+"\n".join(lines)+"\n")
+          def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          figs=sorted((prior/"figures").iterdir())
+          assert len(figs)==8
+          assert all(digest(p)==digest(out/"figures"/p.name) for p in figs)
+          assert digest(prior/"aggregate_replay/result/aggregate_replay_receipt.json")==digest(out/"aggregate_replay/result/aggregate_replay_receipt.json")
+          qa={"status":"INTERNAL_AUTHOR_REVIEW_HOLD","physical_figures_unchanged":8,"physical_replay_receipt_unchanged":True,"emperor_empirical_fits_recomputed":0,"prior_bibliography_retained":True,"source_rights":"HOLD","author_approval":"HOLD","submission":False,"process_sd":process}
+          (out/"review_v07_qa.json").write_text(json.dumps(qa,indent=2)+"\n")
+          print("V07_REVIEW_QA",json.dumps(qa),flush=True)
+          PY
+          rm review/SHA256SUMS
+          (cd review; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/review-v07-sha; cp /tmp/review-v07-sha SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-radius-v07-internal-author-review
+          path: review/
+          retention-days: 30
