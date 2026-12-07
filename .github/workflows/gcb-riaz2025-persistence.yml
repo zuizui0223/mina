@@ -1,0 +1,37 @@
+name: Riaz recorded adjacent dive persistence
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-riaz2025-persistence.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: pip install pandas==2.2.3 numpy==2.3.5 scipy
+      - name: Verify exact source and evaluate frozen behavioral endpoint
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer
+          curl --fail --silent --show-error --max-time 90 'https://raw.githubusercontent.com/Javedmoves/Riaz-et-al-2025_Animal-Behaviour_Bout-time-for-krill/ae349da71218c501d185de9b26789f8c16aa91a2/Penguin%20data/DiveALL_A_Hunt.RData' -o "$RUNNER_TEMP/dives.RData"
+          echo "38762b97718da9603b9a171d1bc5c4f2d5c8b1c4f28a9716a15cab4c76d2d639  $RUNNER_TEMP/dives.RData" | sha256sum -c -
+          Rscript "$D/riaz2025_export.R" "$RUNNER_TEMP/dives.RData" "$RUNNER_TEMP/dives.csv"
+          python "$D/riaz2025_hunt_persistence.py" "$RUNNER_TEMP/dives.csv" "$RUNNER_TEMP/riaz-persistence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riaz2025-hunt-persistence
+          path: ${{ runner.temp }}/riaz-persistence/
+          retention-days: 90
