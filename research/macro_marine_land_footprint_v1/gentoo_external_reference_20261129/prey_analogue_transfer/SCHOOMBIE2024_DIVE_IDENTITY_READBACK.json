@@ -1,0 +1,155 @@
+{
+  "run": 47858084628,
+  "job": 146764388546,
+  "artifacts": [
+    {
+      "id": 16077645575,
+      "name": "schoombie2024-dive-identity",
+      "digest": "sha256:cb555a13100ec13ceaeb8daba04f5a9824e6e0e28eb29fa72a5ddbbd1f4d898c",
+      "size": 7461
+    }
+  ],
+  "identity": [
+    {
+      "architecture": "cnn",
+      "rows": 29167,
+      "n_tags": 41,
+      "n_vid": 298,
+      "dset_row_counts": {
+        "train": 14495,
+        "val": 10416,
+        "test": 4256
+      },
+      "n_unique_tag_dive": 29167,
+      "n_unique_tag_vid_dive": 29167,
+      "n_unique_tag_vid_dset_dive": 29167,
+      "n_duplicate_extra_tag_vid_dset_dive": 0,
+      "n_source_keys_multiple_vid": 0,
+      "n_source_keys_multiple_dset": 0,
+      "n_source_keys_label_conflict": 0,
+      "n_source_keys_duration_conflict": 0,
+      "n_source_keys_depth_conflict": 0,
+      "source_key_multiplicity_histogram": {
+        "1": 29167
+      },
+      "n_rows_exact_tag_prefix_integer_suffix": 29167,
+      "invalid_label_rows": 0,
+      "nonpositive_duration_rows": 0,
+      "negative_depth_rows": 0,
+      "candidate_suffix_pairs_within_tag_vid": 28373,
+      "candidate_tag_vid_groups_ge20": 450,
+      "candidate_suffix_pairs_within_tag": 29019,
+      "candidate_tags_ge20": 41,
+      "per_tag_unique_dive_range": [
+        80,
+        1632
+      ],
+      "dset_support": {
+        "test": {
+          "tags": 7,
+          "unique_tag_dive": 4256,
+          "unique_tag_vid_dive": 4256
+        },
+        "train": {
+          "tags": 19,
+          "unique_tag_dive": 14495,
+          "unique_tag_vid_dive": 14495
+        },
+        "val": {
+          "tags": 15,
+          "unique_tag_dive": 10416,
+          "unique_tag_vid_dive": 10416
+        }
+      },
+      "vid_count_metadata": {
+        "n_distinct": 298,
+        "min": 1,
+        "max": 1795
+      }
+    },
+    {
+      "architecture": "vnet",
+      "rows": 29175,
+      "n_tags": 41,
+      "n_vid": 298,
+      "dset_row_counts": {
+        "train": 14503,
+        "val": 10416,
+        "test": 4256
+      },
+      "n_unique_tag_dive": 29175,
+      "n_unique_tag_vid_dive": 29175,
+      "n_unique_tag_vid_dset_dive": 29175,
+      "n_duplicate_extra_tag_vid_dset_dive": 0,
+      "n_source_keys_multiple_vid": 0,
+      "n_source_keys_multiple_dset": 0,
+      "n_source_keys_label_conflict": 0,
+      "n_source_keys_duration_conflict": 0,
+      "n_source_keys_depth_conflict": 0,
+      "source_key_multiplicity_histogram": {
+        "1": 29175
+      },
+      "n_rows_exact_tag_prefix_integer_suffix": 29175,
+      "invalid_label_rows": 0,
+      "nonpositive_duration_rows": 0,
+      "negative_depth_rows": 0,
+      "candidate_suffix_pairs_within_tag_vid": 28382,
+      "candidate_tag_vid_groups_ge20": 450,
+      "candidate_suffix_pairs_within_tag": 29028,
+      "candidate_tags_ge20": 41,
+      "per_tag_unique_dive_range": [
+        80,
+        1632
+      ],
+      "dset_support": {
+        "test": {
+          "tags": 7,
+          "unique_tag_dive": 4256,
+          "unique_tag_vid_dive": 4256
+        },
+        "train": {
+          "tags": 19,
+          "unique_tag_dive": 14503,
+          "unique_tag_vid_dive": 14503
+        },
+        "val": {
+          "tags": 15,
+          "unique_tag_dive": 10416,
+          "unique_tag_vid_dive": 10416
+        }
+      },
+      "vid_count_metadata": {
+        "n_distinct": 298,
+        "min": 1,
+        "max": 1795
+      }
+    }
+  ],
+  "overlap": {
+    "key_overlap": {
+      "both": 29167,
+      "right_only": 8,
+      "left_only": 0
+    },
+    "common_keys_consistent_within_each": 29167,
+    "common_keys_label_disagreement": 64,
+    "common_keys_duration_disagreement": 0,
+    "common_keys_depth_disagreement": 0
+  },
+  "gate": {
+    "status": "IDENTITY_METADATA_ONLY",
+    "overlap": {
+      "key_overlap": {
+        "both": 29167,
+        "right_only": 8,
+        "left_only": 0
+      },
+      "common_keys_consistent_within_each": 29167,
+      "common_keys_label_disagreement": 64,
+      "common_keys_duration_disagreement": 0,
+      "common_keys_depth_disagreement": 0
+    },
+    "original_full_video_coverage_verified": false,
+    "effects_computed": false
+  }
+}
