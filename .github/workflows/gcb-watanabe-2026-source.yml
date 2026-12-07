@@ -1,0 +1,24 @@
+name: Watanabe 2026 feeding source gate
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-watanabe-2026-source.yml']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 requests
+      - run: python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/watanabe2026_source.py" "${{ runner.temp }}/watanabe-source"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watanabe-2026-source-receipt
+          path: ${{ runner.temp }}/watanabe-source/
+          retention-days: 90
