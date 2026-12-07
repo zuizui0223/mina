@@ -1,0 +1,26 @@
+name: Fishery co-observed krill and predator source inventory
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-fishery-acoustic-source.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Verify original processed archive and inventory units
+        run: |
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/fishery_acoustic_source.py" "$RUNNER_TEMP/fishery-inventory" "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishery-acoustic-source-inventory
+          path: ${{ runner.temp }}/fishery-inventory/
+          retention-days: 90
