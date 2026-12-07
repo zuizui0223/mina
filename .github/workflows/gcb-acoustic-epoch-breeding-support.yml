@@ -1,0 +1,33 @@
+name: Exact acoustic epoch regional breeding support
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-acoustic-epoch-breeding-support.yml']
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Verify pinned original APBP tables
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/apbp"
+          base='https://raw.githubusercontent.com/CCheCastaldo/mapppdr/88c73a507e0921b2541c218c71eaf16721bc6502/data'
+          curl --fail --silent --show-error --max-time 60 "$base/sites.rda" -o "$RUNNER_TEMP/apbp/sites.rda"
+          curl --fail --silent --show-error --max-time 60 "$base/penguin_obs.rda" -o "$RUNNER_TEMP/apbp/penguin_obs.rda"
+          test "$(git hash-object "$RUNNER_TEMP/apbp/sites.rda")" = cf844c77521b5436dd1e6e7083311501c120d937
+          test "$(git hash-object "$RUNNER_TEMP/apbp/penguin_obs.rda")" = 852cbf729bf03a5ab01bc0b008f0f18e05867cb6
+          Rscript -e 'install.packages("jsonlite", repos="https://cloud.r-project.org")'
+      - run: Rscript "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/acoustic_epoch_breeding_support.R" "$RUNNER_TEMP/apbp" "$RUNNER_TEMP/regional-support"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acoustic-epoch-breeding-support
+          path: ${{ runner.temp }}/regional-support/
+          retention-days: 90
