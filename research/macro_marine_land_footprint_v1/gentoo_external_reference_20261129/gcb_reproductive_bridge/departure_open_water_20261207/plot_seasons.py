@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullFormatter
 import pandas as pd
 
 p = Path(__file__).resolve().parent
@@ -19,12 +20,13 @@ ax.plot([summary.approx_ci_low,summary.approx_ci_high],[i,i],color='#244460',lw=
 ax.scatter(summary.far_near_ratio,i,marker='D',color='#244460',s=48,zorder=3)
 ax.axvline(1,color='#737c82',lw=1,ls='--')
 ax.set_xscale('log')
+ax.xaxis.set_minor_formatter(NullFormatter())
 ticks=[.4,.5,.75,1,1.25,1.5,2]
 ax.set_xticks(ticks,[str(x) for x in ticks])
 ax.set_yticks(list(range(len(s)))+[i],labels+['Crozier, equal-season estimate'])
 ax.set_ylim(i+.7,-.7)
 ax.set_xlim(.37,2.1)
-ax.set_title('Time away from the colony on far versus near opening days',loc='left',fontsize=13)
+ax.set_title('Trip duration and distance to open water',loc='left',fontsize=12)
 ax.set_xlabel('Trip duration ratio (far / near), logarithmic scale')
 ax.grid(axis='x',alpha=.15)
 ax.spines[['top','right','left']].set_visible(False)
