@@ -1,0 +1,35 @@
+name: Same-vessel krill and predator common observation support
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-fishery-same-vessel-support.yml']
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: |
+          pip install requests numpy==2.3.5 pandas==2.2.3 pyproj==3.8.0
+          Rscript -e 'install.packages("jsonlite", repos="https://cloud.r-project.org")'
+      - name: Read exact source archives and audit common temporal-spatial support
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer
+          python "$D/fishery_acoustic_schema.py" "$RUNNER_TEMP/fishery-src" "$RUNNER_TEMP/fishery-support"
+          Rscript "$D/fishery_same_vessel_export.R" "$RUNNER_TEMP/fishery-src" "$RUNNER_TEMP/fishery-support"
+          python "$D/fishery_same_vessel_support.py" "$RUNNER_TEMP/fishery-src" "$RUNNER_TEMP/fishery-support"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishery-same-vessel-support
+          path: ${{ runner.temp }}/fishery-support/
+          retention-days: 90
