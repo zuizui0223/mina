@@ -1,0 +1,176 @@
+{
+  "run": 47762345990,
+  "job": 146439511199,
+  "artifact_id": 16033634189,
+  "artifact_sha256": "19bc59f2ba4e7864c921e80e1e10944aff69247e73ebe7a5768b32451625919c",
+  "source": {
+    "url": "https://datadocs.bco-dmo.org/dataset/949922/file/6YNZ87mholJX8K/949922_v1_ek80krill.csv",
+    "expected_md5": "cd207e24b097bfd1277bbc2cb0b5c6af",
+    "http_status": 200,
+    "content_type": "binary/octet-stream",
+    "bytes": 675405,
+    "md5": "cd207e24b097bfd1277bbc2cb0b5c6af",
+    "sha256": "18a1baaa95776638850605c5ec718acc18fd2948e7c55839b5cead2953598c36",
+    "status": "VERIFIED_ORIGINAL_BYTES"
+  },
+  "result": {
+    "status": "LOCAL_SUPPORT_HOLD",
+    "source_verified": true,
+    "support": {
+      "headers": [
+        "Date_M",
+        "Time_M",
+        "iso8601",
+        "Lon_M",
+        "Lat_M",
+        "Depth_mean",
+        "Sv_mean",
+        "NASC",
+        "Height_mean",
+        "Thickness_mean",
+        "Length",
+        "mld",
+        "surface"
+      ],
+      "source_rows": 4529,
+      "valid_rows": 4529,
+      "exact_duplicate_extra_rows": 1,
+      "exclusions": {
+        "date": 0,
+        "coordinates_after_date": 0,
+        "depth_after_geo": 0,
+        "nasc_after_depth": 0
+      },
+      "valid_dates": 15,
+      "eligible_dates": 4,
+      "primary_support_pass": false,
+      "dates": [
+        {
+          "date": "2020-01-15",
+          "n": 347,
+          "upper50": 266,
+          "deeper": 81,
+          "positive_sum": true,
+          "eligible": true
+        },
+        {
+          "date": "2020-01-18",
+          "n": 88,
+          "upper50": 88,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-01-21",
+          "n": 56,
+          "upper50": 56,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-01-24",
+          "n": 88,
+          "upper50": 88,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-01-28",
+          "n": 56,
+          "upper50": 56,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-02-05",
+          "n": 144,
+          "upper50": 58,
+          "deeper": 86,
+          "positive_sum": true,
+          "eligible": true
+        },
+        {
+          "date": "2020-02-12",
+          "n": 163,
+          "upper50": 163,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-02-14",
+          "n": 55,
+          "upper50": 55,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-02-18",
+          "n": 2669,
+          "upper50": 2194,
+          "deeper": 475,
+          "positive_sum": true,
+          "eligible": true
+        },
+        {
+          "date": "2020-02-21",
+          "n": 34,
+          "upper50": 34,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-02-25",
+          "n": 178,
+          "upper50": 178,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-02-28",
+          "n": 130,
+          "upper50": 130,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-03-03",
+          "n": 236,
+          "upper50": 236,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-03-06",
+          "n": 174,
+          "upper50": 174,
+          "deeper": 0,
+          "positive_sum": true,
+          "eligible": false
+        },
+        {
+          "date": "2020-03-10",
+          "n": 111,
+          "upper50": 78,
+          "deeper": 33,
+          "positive_sum": true,
+          "eligible": true
+        }
+      ]
+    }
+  },
+  "derived_metadata_counts": {
+    "upper50": 3854,
+    "deeper": 675,
+    "all_upper50_dates": 11
+  }
+}
