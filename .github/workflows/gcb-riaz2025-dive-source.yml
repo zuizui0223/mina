@@ -1,0 +1,36 @@
+name: Riaz 2025 original dive source admission
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-riaz2025-dive-source.yml']
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Verify immutable author data blobs
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/riaz-source" "$RUNNER_TEMP/riaz-metadata"
+          base='https://raw.githubusercontent.com/Javedmoves/Riaz-et-al-2025_Animal-Behaviour_Bout-time-for-krill/ae349da71218c501d185de9b26789f8c16aa91a2/Penguin%20data'
+          curl --fail --silent --show-error --max-time 90 "$base/DiveALL_A_Hunt.RData" -o "$RUNNER_TEMP/riaz-source/DiveALL_A_Hunt.RData"
+          curl --fail --silent --show-error --max-time 60 "$base/sum_water.RData" -o "$RUNNER_TEMP/riaz-source/sum_water.RData"
+          test "$(git hash-object "$RUNNER_TEMP/riaz-source/DiveALL_A_Hunt.RData")" = d3f58d7caa2d27fa59e4e98b9f63ab379e1149f8
+          test "$(git hash-object "$RUNNER_TEMP/riaz-source/sum_water.RData")" = d33f211640c59fcc26c48d273cf656002cab16a8
+          wc -c "$RUNNER_TEMP"/riaz-source/*.RData
+          sha256sum "$RUNNER_TEMP"/riaz-source/*.RData | tee "$RUNNER_TEMP/riaz-metadata/source_sha256.txt"
+          Rscript -e 'install.packages("jsonlite", repos="https://cloud.r-project.org")'
+      - name: Audit source observation schema and season metadata
+        run: Rscript "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/riaz2025_dive_source.R" "$RUNNER_TEMP/riaz-source" "$RUNNER_TEMP/riaz-metadata"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riaz2025-dive-source-metadata
+          path: ${{ runner.temp }}/riaz-metadata/
+          retention-days: 90
