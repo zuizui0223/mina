@@ -1,0 +1,26 @@
+name: Palmer three-clock metadata support
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-palmer-clock-support.yml']
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests numpy==2.3.5 pandas==2.2.3 scipy pyproj==3.8.0
+      - run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer
+          python "$D/palmer_clock_support.py" "$RUNNER_TEMP/palmer-clock-support"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-clock-support
+          path: ${{ runner.temp }}/palmer-clock-support/
+          retention-days: 90
