@@ -1,0 +1,120 @@
+{
+  "first_catalogue_run": 47836756028,
+  "diagnosis_run": 47836986504,
+  "successful_run": 47837169935,
+  "job": 146691027262,
+  "artifacts": [
+    {
+      "id": 16067827463,
+      "name": "south-georgia-public-original-files",
+      "digest": "sha256:9537a2e1a390f05302acd915dfb0058df65df94e1347c802113bfa930faf0f53",
+      "size": 649960,
+      "expired": false
+    }
+  ],
+  "files": [
+    {
+      "source": "wcb",
+      "file": "cruises_data.csv",
+      "catalogue_entry_id": "synth:e85a9312-8531-4261-a2f6-1c58f40cfc71:L2NydWlzZXNfZGF0YS5jc3Y=",
+      "catalogue_bytes": 4792,
+      "url": "https://ramadda.data.bas.ac.uk/repository/entry/get/cruises_data.csv?entryid=synth%3Ae85a9312-8531-4261-a2f6-1c58f40cfc71%3AL2NydWlzZXNfZGF0YS5jc3Y%3D",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 4792,
+      "sha256": "56e337c5f75b46cd9fdbc993224f1a08c19665eb408943920b39a05d3b827518",
+      "status": "VERIFIED_LENGTH_AND_SCHEMA",
+      "header": [
+        "Dates of acoustic surveys undertaken in the Western Core Box"
+      ],
+      "rows": 31
+    },
+    {
+      "source": "wcb",
+      "file": "density_data.csv",
+      "catalogue_entry_id": "synth:e85a9312-8531-4261-a2f6-1c58f40cfc71:L2RlbnNpdHlfZGF0YS5jc3Y=",
+      "catalogue_bytes": 2001363,
+      "url": "https://ramadda.data.bas.ac.uk/repository/entry/get/density_data.csv?entryid=synth%3Ae85a9312-8531-4261-a2f6-1c58f40cfc71%3AL2RlbnNpdHlfZGF0YS5jc3Y%3D",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 2001363,
+      "sha256": "40f62988dceca57b5ee5825ef45a9fd4c0abe7dc1c12306a9dfd29f4786ba015",
+      "status": "VERIFIED_LENGTH_AND_SCHEMA",
+      "header": [
+        "Record",
+        "GMT Year",
+        "GMT Month",
+        "GMT Day",
+        "GMT Hour",
+        "GMT Minute",
+        "GMT Second",
+        "Latitude (decimal degrees)",
+        "Longitude (decimal degrees)",
+        "Distance (m)",
+        "Density (g m^-2)",
+        "Cruise"
+      ],
+      "rows": 26593
+    },
+    {
+      "source": "wcb",
+      "file": "readme_fields.csv",
+      "catalogue_entry_id": "synth:e85a9312-8531-4261-a2f6-1c58f40cfc71:L3JlYWRtZV9maWVsZHMuY3N2",
+      "catalogue_bytes": 2388,
+      "url": "https://ramadda.data.bas.ac.uk/repository/entry/get/readme_fields.csv?entryid=synth%3Ae85a9312-8531-4261-a2f6-1c58f40cfc71%3AL3JlYWRtZV9maWVsZHMuY3N2",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 2388,
+      "sha256": "3e4d163b10cefa50f0762f53659788d8bd9644e47ffc39222e99faf7e71892ff",
+      "status": "VERIFIED_LENGTH_AND_SCHEMA",
+      "header": [
+        "Field",
+        "Format",
+        "Units",
+        "Used by Trathan et al., 2022",
+        "Description"
+      ],
+      "rows": 18,
+      "field_documentation": "Field,Format,Units,\"Used by Trathan et al., 2022\",Description\r\nRecord,Numerical,,N,Identification number for each acoustic sampling interval\r\nYear,Numerical,Date is GMT,Y,Year of acoustic sampling interval\r\nMonth,Numerical,Date is GMT,Y,Month of acoustic sampling interval\r\nDay,Numerical,Date is GMT,Y,Day of acoustic sampling interval\r\nHour,Numerical,Time is GMT,Y,Hour of acoustic sampling interval\r\nMinute,Numerical,Time is GMT,Y,Minute of acoustic sampling interva\r\nSecond,Numerical,Time is GMT,Y,Second of acoustic sampling interval\r\nLatitude,Numerical,Decimal degrees,Y,Latitude of acoustic sampling interval\r\nLongitude,Numerical,Decimal degrees,Y,Longitude of acoustic sampling interval\r\nDistance,Numerical,Metre,Y,Horizontal (along track) integration distance for acoustic sampling interval\r\nDensity,Numerical,g m^-2,Y,\"Estimate of krill density in each acoustic sampling interval, using the 3 frequency identification model and the ASAM TS model (Fielding et al., 2011; 2014; 2016)\"\r\nCruise,Character,,Y,Cruise identification code\r\n\r\nReferences\r\n\"Fielding, S., Cossio, A., Cox, M., Reiss, C., Skaret, G., Demer, D., Watkins, J. and Zhao, X. (2016) A condensed history and document of the method used by CCAMLR to estimate krill biomass (B0) in 2010. Working Paper WG-EMM-16/38 submitted to the Working Group on Ecosystem Monitoring and Management, CCAMLR, Hobart.\"\r\n\"Fielding, S., Watkins, J.L., Cossio, A., Reiss, C., Watters, G., Calise, L., Skaret, G., Takao, Y., Zhao, X., Agnew, D., Ramm, D. and Reid, K. (2011) The ASAM 2010 assessment of krill biomass for Area 48 from the Scotia Sea CCAMLR 2000 synoptic survey. Working Paper WG-EMM-11/20 submitted to the Working Group on Ecosystem Monitoring and Management, CCAMLR, Hobart.\"\r\n\"Fielding, S., Watkins, J.L., Trathan, P.N., Enderlein, P., Waluda, C.M., Stowasser, G., Tarling, G.A. and Murphy, E.J. (2014) Interannual variability in Antarctic krill (Euphausia superba) density at South Georgia, Southern Ocean: 1997-2013. ICES Journal of Marine Science 71(9), 2578-2588.\"\r\n\"Trathan, P.N., Fielding, S., Warwick-Evans, V., Freer, J., Perry, F (2022) Seabird and seal responses to the physical environment and to spatio-temporal variation in the distribution and abundance of Antarctic krill at South Georgia, with implications for local fisheries management. ICES Journal of Marine Science. doi: 10.1093/icesjms/fsac168.\"\r\n"
+    },
+    {
+      "source": "macaroni_mass",
+      "file": "bi_mac_fledging_weight.csv",
+      "catalogue_entry_id": "synth:694d1d07-da51-42b7-94b0-4404e50bdf99:L2JpX21hY19mbGVkZ2luZ193ZWlnaHQuY3N2",
+      "catalogue_bytes": 125828,
+      "url": "https://ramadda.data.bas.ac.uk/repository/entry/get/bi_mac_fledging_weight.csv?entryid=synth%3A694d1d07-da51-42b7-94b0-4404e50bdf99%3AL2JpX21hY19mbGVkZ2luZ193ZWlnaHQuY3N2",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 125828,
+      "sha256": "e2c86d07e1132005ef77dd47c5bf4590e80d722ea9acc44b30292c9c9446e6be",
+      "status": "VERIFIED_LENGTH_AND_SCHEMA",
+      "header": [
+        "# id: https://doi.org/10.5285/694d1d07-da51-42b7-94b0-4404e50bdf99"
+      ],
+      "rows": 3797
+    },
+    {
+      "source": "gentoo_mass",
+      "file": "gentoo_fledging_weights_2025.csv",
+      "catalogue_entry_id": "synth:41c6b474-241a-494d-83a0-e4e6c4a846da:L2dlbnRvb19mbGVkZ2luZ193ZWlnaHRzXzIwMjUuY3N2",
+      "catalogue_bytes": 103783,
+      "url": "https://ramadda.data.bas.ac.uk/repository/entry/get/gentoo_fledging_weights_2025.csv?entryid=synth%3A41c6b474-241a-494d-83a0-e4e6c4a846da%3AL2dlbnRvb19mbGVkZ2luZ193ZWlnaHRzXzIwMjUuY3N2",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 103783,
+      "sha256": "0540414b1962532c86a8a432397bc4169e95354764449605c864db19cca6e684",
+      "status": "VERIFIED_LENGTH_AND_SCHEMA",
+      "header": [
+        "# id: 10.5285/41c6b474-241a-494d-83a0-e4e6c4a846da",
+        ""
+      ],
+      "rows": 3272
+    }
+  ],
+  "gate": {
+    "status": "SOURCE_ONLY",
+    "all_five_files_acquired": true,
+    "response_effects_computed": false
+  },
+  "limitations": "The initial catalogue HTML uses a JavaScript-rendered public file list; official file IDs were present in the saved HTML. Public file sizes matched catalogue, SHA256 locally recorded; provider checksum not separately supplied. Header counts for chick weight files include comment/metadata lines, not independent observations."
+}
