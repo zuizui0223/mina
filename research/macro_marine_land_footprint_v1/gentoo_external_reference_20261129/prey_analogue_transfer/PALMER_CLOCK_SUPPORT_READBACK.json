@@ -1,0 +1,278 @@
+{
+  "run": 47764659943,
+  "job": 146446938209,
+  "artifacts": [
+    {
+      "id": 16035756561,
+      "name": "palmer-clock-support",
+      "digest": "sha256:e06a0c936c19029a783472c4b705aff3b345cb794dcc144821a74db7cfb27484",
+      "size": 1993
+    }
+  ],
+  "result": {
+    "status": "CLOCK_AMBIGUITY_SUPPORT_AUDIT_COMPLETE",
+    "source": {
+      "raw_rows": 164214,
+      "epoch_valid": 164214,
+      "printed_date_agreement_month_first": 126380,
+      "printed_date_agreement_day_first": 126380,
+      "selected_date_parse": "month_first_or_ISO",
+      "otherwise_valid_rows": 13936,
+      "otherwise_valid_date_disagreement": 2269,
+      "species_tag_valid": 164214,
+      "coordinate_valid": 164214,
+      "depth_nonnegative_finite": 13936,
+      "acoustic_distinct_time_coordinate_records": 4074,
+      "acoustic_dates": 15
+    },
+    "exact_clock_delta_seconds": -18000,
+    "mixed_species_tag_labels": 0,
+    "multiple_island_tag_labels": 0,
+    "duplicate_species_tag_timestamp_extra_rows": 0,
+    "positive_time_gap_seconds_median": 94,
+    "clock_scenarios": {
+      "EPOCH_UTC": {
+        "offset_seconds_relative_to_epoch": 0,
+        "overlap_date_rows": 2032,
+        "overlap_dates": 4,
+        "panels": {
+          "strict": {
+            "radius_km": 0.5,
+            "seconds": 1800,
+            "one_or_more_rows": 0,
+            "three_or_more_rows": 0,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              },
+              "GEPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          },
+          "primary": {
+            "radius_km": 1,
+            "seconds": 3600,
+            "one_or_more_rows": 24,
+            "three_or_more_rows": 8,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              },
+              "GEPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          },
+          "wide": {
+            "radius_km": 2,
+            "seconds": 7200,
+            "one_or_more_rows": 213,
+            "three_or_more_rows": 162,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 2,
+                "tag_labels": 2,
+                "dates": 1,
+                "per_date_tag_days": {
+                  "2020-01-18": 2
+                }
+              },
+              "GEPE": {
+                "eligible_tag_days": 3,
+                "tag_labels": 3,
+                "dates": 2,
+                "per_date_tag_days": {
+                  "2020-01-15": 2,
+                  "2020-01-24": 1
+                }
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          }
+        }
+      },
+      "PRINTED_UTC": {
+        "offset_seconds_relative_to_epoch": -18000,
+        "overlap_date_rows": 1980,
+        "overlap_dates": 4,
+        "panels": {
+          "strict": {
+            "radius_km": 0.5,
+            "seconds": 1800,
+            "one_or_more_rows": 0,
+            "three_or_more_rows": 0,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              },
+              "GEPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          },
+          "primary": {
+            "radius_km": 1,
+            "seconds": 3600,
+            "one_or_more_rows": 0,
+            "three_or_more_rows": 0,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              },
+              "GEPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          },
+          "wide": {
+            "radius_km": 2,
+            "seconds": 7200,
+            "one_or_more_rows": 70,
+            "three_or_more_rows": 55,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              },
+              "GEPE": {
+                "eligible_tag_days": 3,
+                "tag_labels": 3,
+                "dates": 2,
+                "per_date_tag_days": {
+                  "2020-01-15": 1,
+                  "2020-01-24": 2
+                }
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          }
+        }
+      },
+      "PRINTED_PALMER_LOCAL": {
+        "offset_seconds_relative_to_epoch": -7200,
+        "overlap_date_rows": 2044,
+        "overlap_dates": 4,
+        "panels": {
+          "strict": {
+            "radius_km": 0.5,
+            "seconds": 1800,
+            "one_or_more_rows": 40,
+            "three_or_more_rows": 2,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              },
+              "GEPE": {
+                "eligible_tag_days": 0,
+                "tag_labels": 0,
+                "dates": 0,
+                "per_date_tag_days": {}
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          },
+          "primary": {
+            "radius_km": 1,
+            "seconds": 3600,
+            "one_or_more_rows": 108,
+            "three_or_more_rows": 54,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 1,
+                "tag_labels": 1,
+                "dates": 1,
+                "per_date_tag_days": {
+                  "2020-01-18": 1
+                }
+              },
+              "GEPE": {
+                "eligible_tag_days": 2,
+                "tag_labels": 2,
+                "dates": 2,
+                "per_date_tag_days": {
+                  "2020-01-15": 1,
+                  "2020-01-24": 1
+                }
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          },
+          "wide": {
+            "radius_km": 2,
+            "seconds": 7200,
+            "one_or_more_rows": 250,
+            "three_or_more_rows": 211,
+            "by_species": {
+              "ADPE": {
+                "eligible_tag_days": 1,
+                "tag_labels": 1,
+                "dates": 1,
+                "per_date_tag_days": {
+                  "2020-01-18": 1
+                }
+              },
+              "GEPE": {
+                "eligible_tag_days": 3,
+                "tag_labels": 3,
+                "dates": 2,
+                "per_date_tag_days": {
+                  "2020-01-15": 1,
+                  "2020-01-24": 2
+                }
+              }
+            },
+            "both_species_dates": 0,
+            "support_gate_pass": false
+          }
+        }
+      }
+    },
+    "all_clock_primary_row_intersection": 0,
+    "intersection_by_species": {},
+    "clock_choice": null,
+    "effect_estimates_computed": false,
+    "limits": "Hypothetical clock interpretations only. No raw timestamps, tag labels or coordinates exported. Matches need not involve the same acoustic records; no actual encounters or biological effect."
+  }
+}
