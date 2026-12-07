@@ -1,0 +1,222 @@
+{
+  "run": 47853504370,
+  "job": 146748141864,
+  "protocol_commit": "5562c395d820fe78bacca47648b73e7fc6d3a701",
+  "code_commit": "0ea8f96bea44a67710fc8358b07736e4bc21de1e",
+  "artifacts": [
+    {
+      "id": 16075161247,
+      "name": "riaz2025-hunt-persistence",
+      "digest": "sha256:bf301fb9b26ed4af6238f71dc075a3b1fee105cf27cd12d1fbaf401d1a0b62b8",
+      "size": 14574,
+      "expired": false
+    }
+  ],
+  "readback_checks": {
+    "gate_checks": [
+      {
+        "season": "2019/20",
+        "gate_pass": true
+      },
+      {
+        "season": "2021/22",
+        "gate_pass": true
+      }
+    ],
+    "max_score_arithmetic_error": 1.8735013540549517e-16,
+    "temporal_relative_logloss_reduction": 0.04873477726065341,
+    "scope": "Aggregate arithmetic only; not an independent refit or fold-level reproduction."
+  },
+  "result": {
+    "status": "BEHAVIORAL_PERSISTENCE_EXECUTED",
+    "support": {
+      "2019/20": {
+        "source_rows": 20342,
+        "raw_pairs": 19940,
+        "initial_six_per_trip_excluded": 402,
+        "negative_gap_excluded": 0,
+        "invalid_flags_excluded": 0,
+        "ids_before": 19,
+        "admitted_ids": 19,
+        "admitted_trips": 67,
+        "admitted_pairs": 19940,
+        "pairs_gap_le90": 19567,
+        "pairs_gap_gt90": 373,
+        "gate_pass": true
+      },
+      "2021/22": {
+        "source_rows": 49021,
+        "raw_pairs": 48547,
+        "initial_six_per_trip_excluded": 474,
+        "negative_gap_excluded": 0,
+        "invalid_flags_excluded": 0,
+        "ids_before": 22,
+        "admitted_ids": 22,
+        "admitted_trips": 79,
+        "admitted_pairs": 48547,
+        "pairs_gap_le90": 46622,
+        "pairs_gap_gt90": 1925,
+        "gate_pass": true
+      }
+    },
+    "panels": {
+      "2019/20": {
+        "0.03": {
+          "birds": 19,
+          "B_logloss": 0.5644725180345578,
+          "BH_logloss": 0.5213591019368887,
+          "mean_gain": 0.043113416097669076,
+          "relative_reduction": 0.07637823759389756,
+          "positive_birds": 19,
+          "omission_range": [
+            0.04166548864007542,
+            0.04536108918214525
+          ],
+          "positive_H_slopes": 19,
+          "H_slope_range": [
+            0.9943094640276778,
+            1.0461099666489997
+          ],
+          "mean_model_probability_difference": 0.21823414624683113,
+          "mean_observed_trip_equal_difference": 0.5063493222673907,
+          "n_birds_observed_contrast": 19,
+          "max_optimizer_gradient": 3.122502256758253e-17
+        },
+        "0.1": {
+          "birds": 19,
+          "B_logloss": 0.572308765449202,
+          "BH_logloss": 0.5446105539703869,
+          "mean_gain": 0.027698211478814905,
+          "relative_reduction": 0.04839732177974722,
+          "positive_birds": 19,
+          "omission_range": [
+            0.026863934322250663,
+            0.029177497490334412
+          ],
+          "positive_H_slopes": 19,
+          "H_slope_range": [
+            0.5153602644748361,
+            0.5445115223375343
+          ],
+          "mean_model_probability_difference": 0.11544882324522049,
+          "mean_observed_trip_equal_difference": 0.5063493222673907,
+          "n_birds_observed_contrast": 19,
+          "max_optimizer_gradient": 1.0023627761146514e-11
+        },
+        "0.3": {
+          "birds": 19,
+          "B_logloss": 0.5917109235206698,
+          "BH_logloss": 0.5749404126795389,
+          "mean_gain": 0.016770510841130962,
+          "relative_reduction": 0.02834240534439809,
+          "positive_birds": 19,
+          "omission_range": [
+            0.0163135961886307,
+            0.017629079131568203
+          ],
+          "positive_H_slopes": 19,
+          "H_slope_range": [
+            0.24899139138525384,
+            0.2626085052668263
+          ],
+          "mean_model_probability_difference": 0.05835571044588556,
+          "mean_observed_trip_equal_difference": 0.5063493222673907,
+          "n_birds_observed_contrast": 19,
+          "max_optimizer_gradient": 7.077671781985373e-16
+        }
+      },
+      "2021/22": {
+        "0.03": {
+          "birds": 22,
+          "B_logloss": 0.5028723070634746,
+          "BH_logloss": 0.469529176591087,
+          "mean_gain": 0.03334313047238762,
+          "relative_reduction": 0.06630536222424933,
+          "positive_birds": 22,
+          "omission_range": [
+            0.03245277011720183,
+            0.03430040690560614
+          ],
+          "positive_H_slopes": 22,
+          "H_slope_range": [
+            0.9317964963678377,
+            0.9649108068343234
+          ],
+          "mean_model_probability_difference": 0.1869489137055519,
+          "mean_observed_trip_equal_difference": 0.5689055154901754,
+          "n_birds_observed_contrast": 22,
+          "max_optimizer_gradient": 2.323662096070933e-15
+        },
+        "0.1": {
+          "birds": 22,
+          "B_logloss": 0.51392347766967,
+          "BH_logloss": 0.4915451948704117,
+          "mean_gain": 0.02237828279925834,
+          "relative_reduction": 0.04354399783549533,
+          "positive_birds": 22,
+          "omission_range": [
+            0.021810540952171713,
+            0.022998468158567063
+          ],
+          "positive_H_slopes": 22,
+          "H_slope_range": [
+            0.4929809025823796,
+            0.5114346440231347
+          ],
+          "mean_model_probability_difference": 0.10224782008929809,
+          "mean_observed_trip_equal_difference": 0.5689055154901754,
+          "n_birds_observed_contrast": 22,
+          "max_optimizer_gradient": 9.2553971431375e-11
+        },
+        "0.3": {
+          "birds": 22,
+          "B_logloss": 0.5415410696816901,
+          "BH_logloss": 0.5260654251599396,
+          "mean_gain": 0.015475644521750355,
+          "relative_reduction": 0.02857704685416881,
+          "positive_birds": 22,
+          "omission_range": [
+            0.015120158236138529,
+            0.01586647635667397
+          ],
+          "positive_H_slopes": 22,
+          "H_slope_range": [
+            0.25234513011196735,
+            0.2613478268258886
+          ],
+          "mean_model_probability_difference": 0.05658828069567112,
+          "mean_observed_trip_equal_difference": 0.5689055154901754,
+          "n_birds_observed_contrast": 22,
+          "max_optimizer_gradient": 1.2184697695261093e-14
+        }
+      }
+    },
+    "gates": {
+      "2019/20": true,
+      "2021/22": true
+    },
+    "both_seasons_pass": true,
+    "temporal_transfer_2019_20_to_2021_22": {
+      "mse_B": 0.5262126343838834,
+      "mse_BH": 0.5005677788554431,
+      "gain": 0.02564485552844021,
+      "H_slope": 0.5261957145042877,
+      "model_probability_difference": 0.11103481421175525,
+      "observed_trip_equal_difference": 0.5689055154901754,
+      "n_trips_both_previous_states": 79,
+      "optimizer_max_gradient": 5.630398924871827e-12,
+      "gap_descriptive": {
+        "le90": {
+          "pairs": 46622,
+          "gain": 0.02575709718083659
+        },
+        "gt90": {
+          "pairs": 1925,
+          "gain": 0.02301532518977862
+        }
+      }
+    },
+    "effect_estimates_computed": true,
+    "limits": "Past-only recorded hunting attempt state; no confirmed prey captures, prey observation, causal abundance contrast or climate response. 2020/21 excluded."
+  }
+}
