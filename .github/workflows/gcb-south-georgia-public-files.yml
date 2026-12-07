@@ -1,0 +1,29 @@
+name: South Georgia catalogue-advertised public files
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-south-georgia-public-files.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16066512401/zip" > "$RUNNER_TEMP/catalogue.zip"
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/south_georgia_public_files.py" "$RUNNER_TEMP/catalogue.zip" "$RUNNER_TEMP/sg-original"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: south-georgia-public-original-files
+          path: ${{ runner.temp }}/sg-original/
+          retention-days: 90
