@@ -1,0 +1,252 @@
+{
+  "run": 47960005662,
+  "job": 147119630385,
+  "protocol_commit": "5711f6cca62fdebfe8706bf84b579d946d6b85c6",
+  "pair_code_commit": "e1e8fc6c1703796140e32042ce3ad095157bfc30",
+  "model_code_commit": "5d323f5dc9a9eded6bfb3fbdf1280e3a262b59be",
+  "artifacts": [
+    {
+      "id": 16122339879,
+      "name": "oosthuizen2025-video-rate",
+      "digest": "sha256:917577f14d7539d853aa23a9359419e4a1f42b9a080fc850de21f9d2b408a092",
+      "size": 8232,
+      "expired": false
+    }
+  ],
+  "arithmetic_check": {
+    "checks": 29,
+    "max_absolute_error": 8.881784197001252e-16,
+    "gates": {
+      "pooled_all_penalties_positive": true,
+      "pooled_two_thirds_positive": true,
+      "pooled_omissions_positive": true,
+      "pooled_all_slopes_positive": true,
+      "both_year_means_positive": true
+    },
+    "scope": "Aggregate arithmetic and decision checks only; not independent refit or verification of each fold."
+  },
+  "result": {
+    "status": "VIDEO_RATE_EXECUTED",
+    "support": {
+      "raw_pairs": 1955,
+      "raw_ids": 37,
+      "candidate_ge20": 29,
+      "eligible_ids": 28,
+      "eligible_pairs": 1827,
+      "by_year": {
+        "2022": {
+          "pairs": 1362,
+          "birds": 20
+        },
+        "2023": {
+          "pairs": 465,
+          "birds": 8
+        }
+      }
+    },
+    "panels": {
+      "0.03": {
+        "pooled": {
+          "birds": 28,
+          "score_B": 3.5602333862954008,
+          "score_BL": 2.5341034331111487,
+          "mean_gain": 1.0261299531842516,
+          "relative_reduction": 0.288219855792092,
+          "positive_birds": 23,
+          "omission_range": [
+            0.8927145172262833,
+            1.0830008297506974
+          ],
+          "positive_lag_slopes": 28,
+          "lag_slope_range": [
+            0.7117251383584692,
+            0.7879969038128027
+          ],
+          "median_multiplier_per_training_sd": 2.1328524279941883,
+          "max_optimizer_gradient": 4.5955819011345156e-11
+        },
+        "by_year": {
+          "2022": {
+            "birds": 20,
+            "score_B": 3.9981826378694434,
+            "score_BL": 2.7276459494542182,
+            "mean_gain": 1.270536688415225,
+            "relative_reduction": 0.3177785517802834,
+            "positive_birds": 16,
+            "omission_range": [
+              1.093809844434479,
+              1.364216709600752
+            ],
+            "positive_lag_slopes": 20,
+            "lag_slope_range": [
+              0.7117251383584692,
+              0.7879969038128027
+            ],
+            "median_multiplier_per_training_sd": 2.1307976504549355,
+            "max_optimizer_gradient": 4.5955819011345156e-11
+          },
+          "2023": {
+            "birds": 8,
+            "score_B": 2.4653602573602953,
+            "score_BL": 2.0502471422534763,
+            "mean_gain": 0.41511311510681903,
+            "relative_reduction": 0.1683782781309568,
+            "positive_birds": 7,
+            "omission_range": [
+              0.3041079547231943,
+              0.4917659139787949
+            ],
+            "positive_lag_slopes": 8,
+            "lag_slope_range": [
+              0.7425195769284489,
+              0.7768301428041635
+            ],
+            "median_multiplier_per_training_sd": 2.1402507246939315,
+            "max_optimizer_gradient": 1.6555819215557932e-11
+          }
+        }
+      },
+      "0.1": {
+        "pooled": {
+          "birds": 28,
+          "score_B": 3.564905187840524,
+          "score_BL": 2.5434028289078676,
+          "mean_gain": 1.0215023589326573,
+          "relative_reduction": 0.28654404678612005,
+          "positive_birds": 23,
+          "omission_range": [
+            0.887134302627257,
+            1.0774766822091042
+          ],
+          "positive_lag_slopes": 28,
+          "lag_slope_range": [
+            0.6984022685124547,
+            0.7664364364685522
+          ],
+          "median_multiplier_per_training_sd": 2.095838190639303,
+          "max_optimizer_gradient": 4.6459822100608505e-11
+        },
+        "by_year": {
+          "2022": {
+            "birds": 20,
+            "score_B": 3.999782647147905,
+            "score_BL": 2.734938799956331,
+            "mean_gain": 1.2648438471915742,
+            "relative_reduction": 0.31622814507020447,
+            "positive_birds": 16,
+            "omission_range": [
+              1.0867072139291063,
+              1.357193753334889
+            ],
+            "positive_lag_slopes": 20,
+            "lag_slope_range": [
+              0.6984022685124547,
+              0.7664364364685522
+            ],
+            "median_multiplier_per_training_sd": 2.0935244359175122,
+            "max_optimizer_gradient": 4.6459822100608505e-11
+          },
+          "2023": {
+            "birds": 8,
+            "score_B": 2.4777115395720735,
+            "score_BL": 2.0645629012867093,
+            "mean_gain": 0.4131486382853644,
+            "relative_reduction": 0.1667460605025553,
+            "positive_birds": 7,
+            "omission_range": [
+              0.3216707838076193,
+              0.48803241126522134
+            ],
+            "positive_lag_slopes": 8,
+            "lag_slope_range": [
+              0.7278377791486674,
+              0.7586203281181144
+            ],
+            "median_multiplier_per_training_sd": 2.1029044844899643,
+            "max_optimizer_gradient": 1.469435684242626e-12
+          }
+        }
+      },
+      "0.3": {
+        "pooled": {
+          "birds": 28,
+          "score_B": 3.540463077200737,
+          "score_BL": 2.5573513248902535,
+          "mean_gain": 0.9831117523104839,
+          "relative_reduction": 0.2776788603280055,
+          "positive_birds": 24,
+          "omission_range": [
+            0.8541620480337926,
+            1.0342067639882822
+          ],
+          "positive_lag_slopes": 28,
+          "lag_slope_range": [
+            0.6519211672954385,
+            0.7163388953798311
+          ],
+          "median_multiplier_per_training_sd": 1.9996872549099394,
+          "max_optimizer_gradient": 3.6586567109253565e-12
+        },
+        "by_year": {
+          "2022": {
+            "birds": 20,
+            "score_B": 3.9654131302182796,
+            "score_BL": 2.7477485033550857,
+            "mean_gain": 1.2176646268631939,
+            "relative_reduction": 0.3070713156175398,
+            "positive_birds": 17,
+            "omission_range": [
+              1.0467651983938278,
+              1.3026182158028394
+            ],
+            "positive_lag_slopes": 20,
+            "lag_slope_range": [
+              0.6519211672954385,
+              0.7163388953798311
+            ],
+            "median_multiplier_per_training_sd": 1.9977889200804393,
+            "max_optimizer_gradient": 3.6586567109253565e-12
+          },
+          "2023": {
+            "birds": 8,
+            "score_B": 2.47808794465688,
+            "score_BL": 2.0813583787281718,
+            "mean_gain": 0.3967295659287087,
+            "relative_reduction": 0.1600950308418697,
+            "positive_birds": 7,
+            "omission_range": [
+              0.32046173079040935,
+              0.46726174087703537
+            ],
+            "positive_lag_slopes": 8,
+            "lag_slope_range": [
+              0.6873025154049524,
+              0.711318993255685
+            ],
+            "median_multiplier_per_training_sd": 2.009191709645629,
+            "max_optimizer_gradient": 1.0219602941674566e-13
+          }
+        }
+      }
+    },
+    "gates": {
+      "pooled_all_penalties_positive": true,
+      "pooled_two_thirds_positive": true,
+      "pooled_omissions_positive": true,
+      "pooled_all_slopes_positive": true,
+      "both_year_means_positive": true
+    },
+    "all_gates_pass": true,
+    "forward_2022_to_2023": {
+      "score_B": 2.7320233768244098,
+      "score_BL": 2.0701115229716764,
+      "gain": 0.6619118538527338,
+      "lag_rate_standardized_slope": 0.7862165087690457,
+      "lag_rate_multiplier_per_training_sd": 2.1950756459244514,
+      "max_optimizer_gradient": 1.1264600363602995e-12,
+      "relative_reduction": 0.24227898614180693,
+      "status": "EXECUTED"
+    },
+    "limits": "Observed annotated events include head strikes, not confirmed ingestion; current effort conditioning retrospective; not swarm, independent prey field, climate or demographic effect. Potential overlap with Schoombie data, distinct measurement from Riaz."
+  }
+}
