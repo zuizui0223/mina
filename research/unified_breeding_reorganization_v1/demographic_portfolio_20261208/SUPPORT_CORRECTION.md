@@ -1,0 +1,2 @@
+# Support count correction, 8 Dec 2026
+First run stopped at hard-coded support-count assertion. Recount of the original fixed positive-start year keys gives Palmer COR/HUM/LIT 7/6/3, Signy ADPE 17 (1998–2008, 2011–2016), CHPE 16 (1998–2008, 2011–2015), not 15/14 as miscounted in DESIGN.md. No result emitted by failed run. Eligibility threshold >=10, all exact calendar pairs, original zero handling, weights, and estimands unchanged. Correct only asserted counts; rerun same calculation.
