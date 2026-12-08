@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+function makeFigure(g){
+const W=1100,H=680,esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"),t=(x,y,s,size=14,weight=400,anchor="start")=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="#233649">${esc(s)}</text>`,ln=(x1,y1,x2,y2,col="#d8e1e6",w=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}"/>`,dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`,names=["Long 23","Long 17","Short 15","Short 9"];
+let s=t(32,35,"Site identity, geographic distance and sea-ice exposure",24,700)+t(32,62,"Same fixed historical SIC midpoint; early and recent nest-count median shares",15)+dot(874,85,"#8195a7")+t(885,90,"Early",13)+dot(960,85,"#007f86")+t(971,90,"Recent",13);
+function panel(x,y,title,key,max,ticks,unit){let a=t(x,y,title,17,700),l=x+125,r=x+480,xx=v=>l+(r-l)*v/max,top=y+38,bottom=top+4*37-12;for(let k of ticks){a+=ln(xx(k),top-12,xx(k),bottom)+t(xx(k),bottom+19,k,12,400,"middle")}g.cohorts.forEach((c,i)=>{let z=c.result,yy=top+37*i,u=xx(z.early[key]),v=xx(z.late[key]);a+=t(x,yy+4,names[i],13)+ln(u,yy,v,yy,"#233649",2)+dot(u,yy,"#8195a7")+dot(v,yy,"#007f86")});a+=t((l+r)/2,bottom+42,unit,12,400,"middle");return a}
+s+=panel(35,120,"A  Effective site identities","N_eff",8,[0,2,4,6,8],"Effective number (not distance)");
+s+=panel(565,120,"B  Geographic separation","mean_pair_distance_km",1500,[0,500,1000,1500],"Expected pair distance (km)");
+s+=panel(35,368,"C  Historical sea-ice dispersion","sic_sd",24,[0,6,12,18,24],"Weighted spatial SD (percentage points)");
+s+=panel(565,368,"D  Distinct-site physical divergence","conditional_sic_rms",36,[0,9,18,27,36],"Conditional SIC RMS difference (pp)");
+s+=ln(32,626,1068,626)+t(32,648,"All unconditional geographic-distance and SIC-SD changes negative under each region omission.",12)+t(32,665,"Conditional SIC differences are region-sensitive; repeated draws concern site IDs, not individual penguins.",12);
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif" role="img"><title>Site identity, geographic separation and physical exposure</title><rect width="${W}" height="${H}" fill="white"/>${s}</svg>\n`}
+const g=JSON.parse(readFileSync(new URL('GEOMETRY_RESULT.json',import.meta.url),'utf8'));writeFileSync(new URL('figure1_geometry_v02.svg',import.meta.url),makeFigure(g));
