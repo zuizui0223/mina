@@ -1,0 +1,117 @@
+# Metadata and observation support only; never source authors' scripts.
+args<-commandArgs(trailingOnly=TRUE)
+src<-args[1];out<-args[2]
+dir.create(out,recursive=TRUE,showWarnings=FALSE)
+suppressPackageStartupMessages(library(jsonlite))
+files<-c("dive_stats.rds","divedat.rds","result_all_3m_JEMBErevision.rds")
+D<-lapply(files,function(f)as.data.frame(readRDS(file.path(src,f))))
+names(D)<-files
+schema<-lapply(D,function(x)list(rows=nrow(x),columns=lapply(names(x),function(k)list(name=k,class=class(x[[k]]),nonmissing=sum(!is.na(x[[k]])),tzone=attr(x[[k]],"tzone")))))
+cat("OW_SCHEMA ",toJSON(schema,auto_unbox=TRUE,null="null"),"\n",sep="")
+s<-D[[1]];d<-D[[2]];r<-D[[3]]
+stopifnot(all(c("id","dive.nr","begdesc","enddive","divetim","maxdep")%in%names(s)),all(c("id","date.time","depth","vid","vid_time","PCE_1hz","darkvid","InDive")%in%names(d)),all(c("id","dive.nr","video_pce_IN","light.level","video.level")%in%names(r)))
+num<-function(x)suppressWarnings(as.numeric(as.character(x)))
+for(x in c("begdesc","enddive"))stopifnot(inherits(s[[x]],"POSIXct"))
+stopifnot(inherits(d$date.time,"POSIXct"))
+exclude<-c("2022_01_13_AC2109_DIM07","2022_01_13_AC2115_KIM01","2023_01_14_KI16","2022_01_10_AC2107_DI04","2023_01_14_DI10")
+rawmeta<-list(dive_stats_ids=length(unique(s$id)),second_ids=length(unique(d$id)),result_ids=length(unique(r$id)),result_rows=nrow(r),
+  result_light=as.list(table(r$light.level,useNA="always")),result_video=as.list(table(r$video.level,useNA="always")),phase_labels=as.list(table(d$InDive,useNA="always")),
+  exclude_present_stats=sum(exclude%in%s$id),exclude_present_seconds=sum(exclude%in%d$id),exclude_present_results=sum(exclude%in%r$id))
+s<-s[!s$id%in%exclude,];d<-d[!d$id%in%exclude,];r<-r[!r$id%in%exclude,]
+stopifnot(!anyDuplicated(s[c("id","dive.nr")]),!anyDuplicated(r[c("id","dive.nr")]))
+a<-merge(s[,c("id","dive.nr","begdesc","enddive","divetim","maxdep")],r[,c("id","dive.nr","video_pce_IN","light.level","video.level")],by=c("id","dive.nr"),all=TRUE)
+a$matched<-!is.na(a$begdesc)&!is.na(a$enddive)&!is.na(a$light.level)&!is.na(a$video.level)
+rawmeta$matched_rows<-sum(a$matched);rawmeta$all_merged_rows<-nrow(a)
+a$source_valid<-FALSE;a$clock_valid<-FALSE;a$complete<-FALSE;a$video<-FALSE;a$author_light<-FALSE;a$strict_light<-FALSE;a$pce_valid<-FALSE;a$label_consistent<-FALSE;a$phase_complete<-FALSE
+a$sample_n<-0L;a$observed_n<-0L;a$dark_n<-0L
+per<-list();flags<-list();pair_rows<-list()
+for(id in sort(unique(a$id))){
+  ii<-which(a$id==id);ii<-ii[order(a$dive.nr[ii])]
+  b<-d[d$id==id,,drop=FALSE]
+  b<-b[order(b$date.time),,drop=FALSE]
+  t<-as.numeric(b$date.time)
+  stopifnot(all(is.finite(t)),!anyDuplicated(t))
+  sec_ok<-is.finite(b$depth)&is.finite(b$darkvid)&b$darkvid>=0&b$darkvid==floor(b$darkvid)&is.finite(b$PCE_1hz)&b$PCE_1hz>=0&b$PCE_1hz==floor(b$PCE_1hz)
+  vid_ok<-!is.na(b$vid)&nzchar(as.character(b$vid))&!is.na(b$vid_time)
+  for(j in ii){
+    if(!a$matched[j])next
+    l<-as.numeric(a$begdesc[j]);u<-as.numeric(a$enddive[j])
+    a$clock_valid[j]<-is.finite(l)&&is.finite(u)&&u>l&&abs(l-round(l))<1e-6&&abs(u-round(u))<1e-6
+    if(!a$clock_valid[j])next
+    h<-which(t>=l&t<=u)
+    a$sample_n[j]<-length(h)
+    a$complete[j]<-length(h)==u-l+1&&length(h)>0&&all(t[h]==seq(l,u,by=1))
+    if(!length(h))next
+    a$observed_n[j]<-sum(vid_ok[h]);a$dark_n[j]<-sum(b$darkvid[h]>0,na.rm=TRUE)
+    a$video[j]<-all(vid_ok[h])
+    a$author_light[j]<-all(!is.na(b$darkvid[h])&b$darkvid[h]<=12)
+    a$strict_light[j]<-all(!is.na(b$darkvid[h])&b$darkvid[h]==0)
+    a$pce_valid[j]<-all(sec_ok[h])
+    a$phase_complete[j]<-all(!is.na(b$InDive[h]))
+    # Original in-dive count excludes phase X. Report only agreement flag, never count.
+    if(a$pce_valid[j]&&a$phase_complete[j]&&is.finite(a$video_pce_IN[j])){
+      reconstructed<-sum(b$PCE_1hz[h][as.character(b$InDive[h])!="X"])
+      a$label_consistent[j]<-abs(reconstructed-a$video_pce_IN[j])<1e-9
+    }
+    a$source_valid[j]<-a$maxdep[j]>=3&&a$divetim[j]>0&&a$video.level[j]=="video"&&a$light.level[j]=="light"
+  }
+  l_ok<-a$matched&a$clock_valid&a$complete&a$source_valid&a$video&a$author_light&a$pce_valid&a$phase_complete&a$label_consistent
+  st_ok<-l_ok&a$strict_light
+  p<-c(author=0L,strict=0L,strict_visible_gap=0L,strict_history=0L)
+  if(length(ii)>1){
+    for(k in 2:length(ii)){
+      j<-ii[k];prev<-ii[k-1]
+      if(!a$matched[j]||!a$matched[prev]||a$dive.nr[j]-a$dive.nr[prev]!=1)next
+      l<-as.numeric(a$enddive[prev]);u<-as.numeric(a$begdesc[j])
+      if(!is.finite(l)||!is.finite(u)||u<l||abs(l-round(l))>1e-6||abs(u-round(u))>1e-6)next
+      h<-which(t>=l&t<=u)
+      if(length(h)!=u-l+1||!all(t[h]==seq(l,u,by=1)))next
+      if(l_ok[j]&&l_ok[prev])p["author"]<-p["author"]+1L
+      if(st_ok[j]&&st_ok[prev]){
+        p["strict"]<-p["strict"]+1L
+        if(all(vid_ok[h])&&all(!is.na(b$darkvid[h])&b$darkvid[h]==0))p["strict_visible_gap"]<-p["strict_visible_gap"]+1L
+        if(k>=7&&sum(st_ok[ii[seq_len(k-2)]])>=5){
+          p["strict_history"]<-p["strict_history"]+1L
+          earlier<-ii[seq_len(k-2)]
+          earlier<-earlier[st_ok[earlier]]
+          stopifnot(length(earlier)>=5,all(a$divetim[c(earlier,prev,j)]>0))
+          u0<-a$video_pce_IN[c(earlier,prev,j)]
+          stopifnot(all(is.finite(u0)),all(u0>=0),all(u0==floor(u0)))
+          dt<-a$divetim[c(earlier,prev,j)]
+          actual_dt<-as.numeric(a$enddive[c(earlier,prev,j)])-as.numeric(a$begdesc[c(earlier,prev,j)])
+          stopifnot(all(abs(dt-actual_dt)<1e-6))
+          tnow<-as.numeric(a$begdesc[j]);t0<-as.numeric(a$begdesc[ii[1]])
+          stopifnot(is.finite(t0),tnow>=t0,u>=l)
+          angle<-2*pi*((tnow%%86400)/86400)
+          pair_rows[[length(pair_rows)+1L]]<-data.frame(ID=id,Trip=id,Year=substr(id,1,4),
+            count=a$video_pce_IN[j],prior_count=a$video_pce_IN[prev],exposure=a$divetim[j]/60,
+            gap=log1p(u-l),elapsed=log1p(tnow-t0),prior_dur=log1p(a$divetim[prev]),
+            prior_dep=log1p(a$maxdep[prev]),utc_sin=sin(angle),utc_cos=cos(angle),
+            past_fraction=(1+sum(a$video_pce_IN[earlier]>0))/(2+length(earlier)),
+            current_dur=log1p(a$divetim[j]),current_dep=log1p(a$maxdep[j]),
+            current_dur2=log1p(a$divetim[j])^2,current_dep2=log1p(a$maxdep[j])^2,
+            earlier_rate=log1p(60*sum(a$video_pce_IN[earlier])/sum(a$divetim[earlier])),
+            lag_rate=log1p(60*a$video_pce_IN[prev]/a$divetim[prev]))
+        }
+      }
+    }
+  }
+  per[[length(per)+1]]<-list(year=substr(id,1,4),n_merged=length(ii),n_seconds=nrow(b),second_gaps=sum(diff(t)!=1),author_valid=sum(l_ok[ii]),strict_valid=sum(st_ok[ii]),pairs=as.list(p))
+}
+matched<-a[a$matched,,drop=FALSE]
+audit<-list(status="METADATA_SUPPORT_ONLY",schema=schema,source=rawmeta,filtered_ids=length(unique(a$id)),matched_rows=nrow(matched),
+ clock_valid=sum(matched$clock_valid),complete=sum(matched$complete),video_flag_disagreement=sum(matched$video!=(matched$video.level=="video")),
+ light_flag_disagreement=sum(matched$author_light!=(matched$light.level=="light")),
+ label_agreements=sum(matched$label_consistent),phase_complete=sum(matched$phase_complete),
+ author_valid=sum(vapply(per,function(x)x$author_valid,integer(1))),strict_valid=sum(vapply(per,function(x)x$strict_valid,integer(1))),
+ pair_support=lapply(c("author","strict","strict_visible_gap","strict_history"),function(k){v<-vapply(per,function(x)x$pairs[[k]],integer(1));list(panel=k,pairs=sum(v),ids_ge20=sum(v>=20),ids_with_any=sum(v>0))}),
+ by_year=lapply(sort(unique(vapply(per,function(x)x$year,character(1)))),function(y){z<-Filter(function(x)x$year==y,per);list(year=y,ids=length(z),strict_pairs=sum(vapply(z,function(x)x$pairs$strict,integer(1))),strict_history_pairs=sum(vapply(z,function(x)x$pairs$strict_history,integer(1))),ids_ge20_history=sum(vapply(z,function(x)x$pairs$strict_history,integer(1))>=20))}),
+ per_deployment_anonymous=per,effects_computed=FALSE)
+write_json(audit,file.path(out,"receipt.json"),auto_unbox=TRUE,pretty=TRUE,null="null")
+audit$schema<-NULL;audit$per_deployment_anonymous<-NULL
+cat("OW_SUPPORT ",toJSON(audit,auto_unbox=TRUE,null="null"),"\n",sep="")
+
+# No raw observations in artifact. Export derived pairs only to private runner-local path.
+pairs<-do.call(rbind,pair_rows)
+stopifnot(nrow(pairs)==1955,length(unique(pairs$ID))==37,sum(pairs$Year=="2022")==1449,sum(pairs$Year=="2023")==506)
+write.csv(pairs,args[3],row.names=FALSE)
