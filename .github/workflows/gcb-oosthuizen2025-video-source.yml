@@ -1,0 +1,37 @@
+name: Oosthuizen timestamped video prey event support
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-oosthuizen2025-video-source.yml']
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Verify three original author objects
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ow-source" "$RUNNER_TEMP/ow-support"
+          base='https://raw.githubusercontent.com/ChrisOosthuizen/PenguinWiggles/54d33724231ad45ab8a0eed0ed41f274935690f3/output'
+          curl --fail --silent --show-error --max-time 60 "$base/dive_stats.rds" -o "$RUNNER_TEMP/ow-source/dive_stats.rds"
+          curl --fail --silent --show-error --max-time 60 "$base/divedat.rds" -o "$RUNNER_TEMP/ow-source/divedat.rds"
+          curl --fail --silent --show-error --max-time 60 "$base/result_all_3m_JEMBErevision.rds" -o "$RUNNER_TEMP/ow-source/result_all_3m_JEMBErevision.rds"
+          test "$(git hash-object "$RUNNER_TEMP/ow-source/dive_stats.rds")" = fddf1c2dc34f21eec5438ae273ee2ee63f0e1ce7
+          test "$(git hash-object "$RUNNER_TEMP/ow-source/divedat.rds")" = 504342fac4a2c2e5758bfde778c410c05533df98
+          test "$(git hash-object "$RUNNER_TEMP/ow-source/result_all_3m_JEMBErevision.rds")" = 67dc10968e2cb38d8068ed7f4db61759eb01cf80
+          sha256sum "$RUNNER_TEMP"/ow-source/*.rds | tee "$RUNNER_TEMP/ow-support/source_sha256.txt"
+          Rscript -e 'install.packages("jsonlite", repos="https://cloud.r-project.org")'
+      - name: Audit actual time and fully visible dive pairs
+        run: Rscript "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer/oosthuizen2025_video_source.R" "$RUNNER_TEMP/ow-source" "$RUNNER_TEMP/ow-support"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oosthuizen2025-video-support
+          path: ${{ runner.temp }}/ow-support/
+          retention-days: 90
