@@ -1,0 +1,45 @@
+name: Oosthuizen observed video intensity persistence
+on:
+  push:
+    branches: [analysis/gcb-prey-analogue-transfer-20261207]
+    paths: ['.github/workflows/gcb-oosthuizen2025-video-rate.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: |
+          pip install pandas==2.2.3 numpy==2.3.5 scipy
+          Rscript -e 'install.packages("jsonlite", repos="https://cloud.r-project.org")'
+      - name: Verify source, replay observation flags, execute distinct rate test
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/prey_analogue_transfer
+          mkdir -p "$RUNNER_TEMP/ow-source" "$RUNNER_TEMP/ow-support"
+          base='https://raw.githubusercontent.com/ChrisOosthuizen/PenguinWiggles/54d33724231ad45ab8a0eed0ed41f274935690f3/output'
+          for file in dive_stats.rds divedat.rds result_all_3m_JEMBErevision.rds; do
+            curl --fail --silent --show-error --max-time 60 "$base/$file" -o "$RUNNER_TEMP/ow-source/$file"
+          done
+          echo "384ed2640eb17d77c4a5cde6482cffac7f704879897e6f21191defcde7cd3b93  $RUNNER_TEMP/ow-source/dive_stats.rds" | sha256sum -c -
+          echo "8fd32e8e003a14b84d7656266144b7a80eb260473631d3f572e9c9e72ae293fe  $RUNNER_TEMP/ow-source/divedat.rds" | sha256sum -c -
+          echo "595266d266b6b731afb98e78dfc631e468db3d6b3ee6f93077bd1bed139307f6  $RUNNER_TEMP/ow-source/result_all_3m_JEMBErevision.rds" | sha256sum -c -
+          Rscript "$D/oosthuizen2025_video_pairs.R" "$RUNNER_TEMP/ow-source" "$RUNNER_TEMP/ow-support" "$RUNNER_TEMP/ow-pairs.csv"
+          python "$D/oosthuizen2025_video_rate.py" "$RUNNER_TEMP/ow-pairs.csv" "$RUNNER_TEMP/ow-rate"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oosthuizen2025-video-rate
+          path: ${{ runner.temp }}/ow-rate/
+          retention-days: 90
