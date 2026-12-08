@@ -1,0 +1,192 @@
+{
+  "run": 47958694781,
+  "job": 147115158887,
+  "protocol_commit": "176e40c9472e21e26f0623802a799c1902cc1730",
+  "code_commit": "72f7f87a58e726edcc70912b242743ea74641f18",
+  "artifacts": [
+    {
+      "id": 16122906492,
+      "name": "riaz2025-effort-rate",
+      "digest": "sha256:9a2eb9ac048cd6d2c25637f52cf477c22b2acc874380724a825a95c3e817e570",
+      "size": 10223,
+      "expired": false
+    }
+  ],
+  "arithmetic_check": {
+    "checks": 14,
+    "max_absolute_error": 3.3306690738754696e-15,
+    "gatechecks": {
+      "2019/20": true,
+      "2021/22": true
+    },
+    "scope": "aggregate readback only, not independent refit"
+  },
+  "result": {
+    "status": "EFFORT_CONDITIONAL_COUNT_EXECUTED",
+    "support": {
+      "2019/20": {
+        "source_rows": 20342,
+        "raw_pairs": 19940,
+        "initial_six_per_trip_excluded": 402,
+        "negative_gap_excluded": 0,
+        "invalid_flags_excluded": 0,
+        "ids_before": 19,
+        "admitted_ids": 19,
+        "admitted_trips": 67,
+        "admitted_pairs": 19940,
+        "pairs_gap_le90": 19567,
+        "pairs_gap_gt90": 373,
+        "gate_pass": true
+      },
+      "2021/22": {
+        "source_rows": 49021,
+        "raw_pairs": 48547,
+        "initial_six_per_trip_excluded": 474,
+        "negative_gap_excluded": 0,
+        "invalid_flags_excluded": 0,
+        "ids_before": 22,
+        "admitted_ids": 22,
+        "admitted_trips": 79,
+        "admitted_pairs": 48547,
+        "pairs_gap_le90": 46622,
+        "pairs_gap_gt90": 1925,
+        "gate_pass": true
+      }
+    },
+    "panels": {
+      "2019/20": {
+        "0.03": {
+          "birds": 19,
+          "score_B": 4.717987528036201,
+          "score_BL": 2.7739859845644963,
+          "mean_gain": 1.9440015434717046,
+          "relative_reduction": 0.41204041594422547,
+          "positive_birds": 19,
+          "omission_range": [
+            1.6726839591263254,
+            2.027494154388732
+          ],
+          "positive_lag_slopes": 19,
+          "lag_slope_range": [
+            0.8630024757379043,
+            0.9074603005003733
+          ],
+          "median_lag_rate_multiplier_per_training_sd": 2.438812663347036,
+          "max_optimizer_gradient": 3.83395004866245e-11
+        },
+        "0.1": {
+          "birds": 19,
+          "score_B": 4.775075004890803,
+          "score_BL": 2.7942683675145163,
+          "mean_gain": 1.9808066373762856,
+          "relative_reduction": 0.41482209920210106,
+          "positive_birds": 19,
+          "omission_range": [
+            1.709396245138245,
+            2.0646762146206927
+          ],
+          "positive_lag_slopes": 19,
+          "lag_slope_range": [
+            0.8509901538915551,
+            0.8958009987566206
+          ],
+          "median_lag_rate_multiplier_per_training_sd": 2.410279670027771,
+          "max_optimizer_gradient": 5.149429000949322e-13
+        },
+        "0.3": {
+          "birds": 19,
+          "score_B": 4.830380929954825,
+          "score_BL": 2.825129394432903,
+          "mean_gain": 2.0052515355219227,
+          "relative_reduction": 0.41513320887110167,
+          "positive_birds": 19,
+          "omission_range": [
+            1.7428156645414465,
+            2.088348033813606
+          ],
+          "positive_lag_slopes": 19,
+          "lag_slope_range": [
+            0.8074185968313499,
+            0.8521737913577851
+          ],
+          "median_lag_rate_multiplier_per_training_sd": 2.310814650430756,
+          "max_optimizer_gradient": 3.7761460625063137e-14
+        }
+      },
+      "2021/22": {
+        "0.03": {
+          "birds": 22,
+          "score_B": 4.305399810137105,
+          "score_BL": 2.751881895995705,
+          "mean_gain": 1.5535179141414,
+          "relative_reduction": 0.36083011628412,
+          "positive_birds": 22,
+          "omission_range": [
+            1.4937428755466042,
+            1.6174165136627674
+          ],
+          "positive_lag_slopes": 22,
+          "lag_slope_range": [
+            0.8368627676464556,
+            0.8675178838661101
+          ],
+          "median_lag_rate_multiplier_per_training_sd": 2.3508127870747755,
+          "max_optimizer_gradient": 6.404387315069558e-15
+        },
+        "0.1": {
+          "birds": 22,
+          "score_B": 4.454600649454954,
+          "score_BL": 2.78804575276787,
+          "mean_gain": 1.666554896687085,
+          "relative_reduction": 0.3741199330384414,
+          "positive_birds": 22,
+          "omission_range": [
+            1.6028738774553963,
+            1.7310706157016689
+          ],
+          "positive_lag_slopes": 22,
+          "lag_slope_range": [
+            0.8380835842343263,
+            0.8680111145085934
+          ],
+          "median_lag_rate_multiplier_per_training_sd": 2.3535476287524277,
+          "max_optimizer_gradient": 3.130168878002354e-11
+        },
+        "0.3": {
+          "birds": 22,
+          "score_B": 4.620550815076895,
+          "score_BL": 2.833308098979377,
+          "mean_gain": 1.787242716097517,
+          "relative_reduction": 0.3868029565362055,
+          "positive_birds": 22,
+          "omission_range": [
+            1.707666601760255,
+            1.850912070313418
+          ],
+          "positive_lag_slopes": 22,
+          "lag_slope_range": [
+            0.807215146695701,
+            0.8350661930935186
+          ],
+          "median_lag_rate_multiplier_per_training_sd": 2.2775167687312106,
+          "max_optimizer_gradient": 5.893607813150376e-13
+        }
+      }
+    },
+    "gates": {
+      "2019/20": true,
+      "2021/22": true
+    },
+    "both_seasons_pass": true,
+    "forward_transfer": {
+      "score_B": 4.56185577198103,
+      "score_BL": 2.809496134730471,
+      "gain": 1.752359637250562,
+      "lag_rate_standardized_slope": 0.8797481499664224,
+      "lag_rate_multiplier_per_training_sd": 2.410292597698581,
+      "max_optimizer_gradient": 2.5280472160105205e-13,
+      "relative_reduction": 0.38413306444574047
+    },
+    "limits": "Retrospective conditional association of attempt count per total underwater time with realized current effort; not capture success, bottom-time rate, swarm persistence, prospective prediction, causal effort control, climate effect, or independent replication."
+  }
+}
