@@ -1,0 +1,356 @@
+{
+  "run": 47959542027,
+  "job": 147118029588,
+  "artifacts": [
+    {
+      "id": 16123052364,
+      "name": "oosthuizen2025-video-support",
+      "digest": "sha256:7f64a413b12a70eae4418bd32672b091b96cfc953d11546afa67561a9451ab07",
+      "size": 2588,
+      "expired": false
+    }
+  ],
+  "file_sha256": {
+    "dive_stats.rds": "384ed2640eb17d77c4a5cde6482cffac7f704879897e6f21191defcde7cd3b93",
+    "divedat.rds": "8fd32e8e003a14b84d7656266144b7a80eb260473631d3f572e9c9e72ae293fe",
+    "result_all_3m_JEMBErevision.rds": "595266d266b6b731afb98e78dfc631e468db3d6b3ee6f93077bd1bed139307f6"
+  },
+  "schema": {
+    "dive_stats.rds": {
+      "rows": 3039,
+      "columns": [
+        {
+          "name": "id",
+          "class": "character",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "diveN",
+          "class": "numeric",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "dive.nr",
+          "class": "integer",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "begdesc",
+          "class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "nonmissing": 3039,
+          "tzone": ""
+        },
+        {
+          "name": "enddesc",
+          "class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "nonmissing": 3039,
+          "tzone": ""
+        },
+        {
+          "name": "begasc",
+          "class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "nonmissing": 3039,
+          "tzone": ""
+        },
+        {
+          "name": "enddive",
+          "class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "nonmissing": 3039,
+          "tzone": "GMT"
+        },
+        {
+          "name": "desctim",
+          "class": "numeric",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "asctim",
+          "class": "numeric",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "botttim",
+          "class": "numeric",
+          "nonmissing": 2780,
+          "tzone": null
+        },
+        {
+          "name": "divetim",
+          "class": "numeric",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "maxdep",
+          "class": "numeric",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "begasc_dep",
+          "class": "numeric",
+          "nonmissing": 3039,
+          "tzone": null
+        },
+        {
+          "name": "bottdist",
+          "class": "numeric",
+          "nonmissing": 2780,
+          "tzone": null
+        },
+        {
+          "name": "bottdep.sd",
+          "class": "numeric",
+          "nonmissing": 2780,
+          "tzone": null
+        },
+        {
+          "name": "totalPCE",
+          "class": "numeric",
+          "nonmissing": 3039,
+          "tzone": null
+        }
+      ]
+    },
+    "divedat.rds": {
+      "rows": 573752,
+      "columns": [
+        {
+          "name": "id",
+          "class": "character",
+          "nonmissing": 573752,
+          "tzone": null
+        },
+        {
+          "name": "date.time",
+          "class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "nonmissing": 573752,
+          "tzone": ""
+        },
+        {
+          "name": "depth",
+          "class": "numeric",
+          "nonmissing": 573752,
+          "tzone": null
+        },
+        {
+          "name": "vid",
+          "class": "character",
+          "nonmissing": 571786,
+          "tzone": null
+        },
+        {
+          "name": "vid_time",
+          "class": [
+            "POSIXct",
+            "POSIXt"
+          ],
+          "nonmissing": 545515,
+          "tzone": "UTC"
+        },
+        {
+          "name": "PCE_1hz",
+          "class": "numeric",
+          "nonmissing": 573752,
+          "tzone": null
+        },
+        {
+          "name": "darkvid",
+          "class": "numeric",
+          "nonmissing": 573752,
+          "tzone": null
+        },
+        {
+          "name": "totalPCE",
+          "class": "numeric",
+          "nonmissing": 573752,
+          "tzone": null
+        },
+        {
+          "name": "InDive",
+          "class": "factor",
+          "nonmissing": 573752,
+          "tzone": null
+        }
+      ]
+    },
+    "result_all_3m_JEMBErevision.rds": {
+      "rows": 2972,
+      "columns": [
+        {
+          "name": "id",
+          "class": "character",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "dive.nr",
+          "class": "integer",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "video_pce_IN",
+          "class": "numeric",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "video_pce_OUT",
+          "class": "numeric",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "wiggleN_Halsey_1m",
+          "class": "numeric",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "wiggleN_Halsey_2m",
+          "class": "numeric",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "wiggle_SW",
+          "class": "numeric",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "wiggle_SW_bottom",
+          "class": "numeric",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "wiggleN_Takahashi",
+          "class": "numeric",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "light.level",
+          "class": "character",
+          "nonmissing": 2972,
+          "tzone": null
+        },
+        {
+          "name": "video.level",
+          "class": "character",
+          "nonmissing": 2972,
+          "tzone": null
+        }
+      ]
+    }
+  },
+  "result": {
+    "status": "METADATA_SUPPORT_ONLY",
+    "source": {
+      "dive_stats_ids": 42,
+      "second_ids": 42,
+      "result_ids": 37,
+      "result_rows": 2972,
+      "result_light": {
+        "3": 0,
+        "dark": 219,
+        "light": 2753
+      },
+      "result_video": {
+        "3": 0,
+        "novideo": 325,
+        "video": 2647
+      },
+      "phase_labels": {
+        "8": 0,
+        "D": 73708,
+        "DA": 259,
+        "A": 86373,
+        "DB": 2780,
+        "B": 25965,
+        "BA": 2780,
+        "X": 381887
+      },
+      "exclude_present_stats": 5,
+      "exclude_present_seconds": 5,
+      "exclude_present_results": 0,
+      "matched_rows": 2972,
+      "all_merged_rows": 2972
+    },
+    "filtered_ids": 37,
+    "matched_rows": 2972,
+    "clock_valid": 2972,
+    "complete": 2972,
+    "video_flag_disagreement": 0,
+    "light_flag_disagreement": 0,
+    "label_agreements": 2972,
+    "phase_complete": 2972,
+    "author_valid": 2458,
+    "strict_valid": 2407,
+    "pair_support": [
+      {
+        "panel": "author",
+        "pairs": 2192,
+        "ids_ge20": 32,
+        "ids_with_any": 37
+      },
+      {
+        "panel": "strict",
+        "pairs": 2122,
+        "ids_ge20": 32,
+        "ids_with_any": 37
+      },
+      {
+        "panel": "strict_visible_gap",
+        "pairs": 1965,
+        "ids_ge20": 31,
+        "ids_with_any": 37
+      },
+      {
+        "panel": "strict_history",
+        "pairs": 1955,
+        "ids_ge20": 29,
+        "ids_with_any": 37
+      }
+    ],
+    "by_year": [
+      {
+        "year": "2022",
+        "ids": 25,
+        "strict_pairs": 1567,
+        "strict_history_pairs": 1449,
+        "ids_ge20_history": 21
+      },
+      {
+        "year": "2023",
+        "ids": 12,
+        "strict_pairs": 555,
+        "strict_history_pairs": 506,
+        "ids_ge20_history": 8
+      }
+    ],
+    "effects_computed": false
+  }
+}
