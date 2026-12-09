@@ -1,0 +1,22 @@
+# Historical breeding allocation and multivariate climate exposure — executed 2026-12-09
+
+Design frozen at 421be744b4cf200c9c30cb43e6e84dac6534ba22 before new allocation outcomes. Reuses PR230 fixed census rosters and PR231 archived 1000km physical fields; no new GCM simulation or biological response fitting. Exact census/frame/field SHA256 pins and all focal coordinates checked. 58 distinct sites, six parent rosters, 14 supported panels including common-region/shared-site and partial matched cases; 27 GCMs, 16 institutions. 13,608 model rows, 504 summary rows, 138,672 moment/identity checks. Six primary output files reproduced byte-for-byte in second execution.
+
+Late SSP585, standard tolerance, model-equal means and spatial SD (pp). Early/recent are alternative historical allocations applied to identical projected fields:
+| Species/window | Sites matched/parent | Count coverage early/recent % | Joint mean early/recent % | Joint SD early/recent pp | SD negative/positive models |
+|---|---:|---:|---:|---:|---:|
+| ADPE long |17/23|50.59/39.93|80.604/83.232|17.977/13.897|25/1|
+| ADPE short |9/15|26.13/21.98|82.277/82.639|15.055/14.612|20/6|
+| CHPE long |12/12|100/100|49.107/49.241|8.893/9.898|0/24|
+| CHPE short |18/18|100/100|50.099/49.817|14.146/14.417|11/14|
+| GEPE long |10/10|100/100|45.803/45.803|16.326/16.954|8/16|
+| GEPE short |23/23|100/100|44.986/45.382|16.916/17.156|6/18|
+
+ADPE estimates apply ONLY to matched subsets. Missing sites BRDM, BRDN, BRDS, CRZE, CRZW, ROYD lack eligible original common marine climate support. No nearest eligible tile rescue. Full-parent bounded mean-change intervals (model-equal mean of model-specific bounds): long -8.055 to +3.628 pp; short -3.745 to +1.226 pp; zero within every model's bounds. No full-parent SD inference. All 58 focal coordinates independently reproduce archived tiles; nonfocal mismatches/missing map records not substituted. Nest weights are site-period medians, not simultaneous population counts.
+
+Across 12 scenario-period-tolerance conditions, model-mean joint SD falls in 12/12 and 11/12 ADPE matched panels and rises in 12/12 for each of four complete CHPE/GEPE panels. These are nested repeated physical conditions, not independent biological tests. Late-high ensemble region-omission SD changes (pp): ADPE long -6.103 to -1.858, short -1.965 to -0.105; CHPE long +0.087 to +0.094, short -0.265 to +1.393; GEPE long -0.162 to +0.212, short -0.294 to +0.450. Two common reporting regions: long/short ADPE -0.890/-2.481, CHPE +1.005/+0.664, GEPE +0.628/+0.240 pp. Short ADPE reverses in its sole estimable region omission. Exact short CHPE-GEPE shared 7 sites/5 tiles: +0.487/-0.041 pp; CHPE reverses in its sole region omission. Thus no general intrinsic species contrast.
+
+Post-primary descriptive scale comparison: recent allocation fixed, late high-minus-moderate joint mean change CHPE +22.25/+21.58 pp long/short; GEPE +18.89/+18.78 pp, each 23/27 positive GCMs. Absolute late-high allocation mean change <=0.397 pp in the four complete panels. Comparison is not a causal relative-importance test. Regional-share and within-region effects offset, notably CHPE long -0.375/+0.509 pp and GEPE long -0.266/+0.266 pp. Report all directions. Spatial dispersion is not temporal environmental covariance or measured resilience. Exposure is fraction of historical local marine climate vectors without matching future analogue, not lost birds or habitats.
+
+## Reproduction
+Local bundle historical_allocation_20261209.zip SHA256 5b3550340187decc1e158695b6d521e419301b15b3b9b8590b860ce9506667f3. Executed analyze.py SHA256 209ef9492c82a2b090e428417460949539d5592c2c8487cc8e55378fb8dfc68a; scenario_comparison.py SHA256 3a8042e431daa623c912a93747d4e30c2656da276f56f64753099c4fb76d86f1. model_results.csv.gz SHA256 0e7730324cdf9b06fadb3fd4be0a5cdec78d6d7c2373c778a1340c59a26f0a3f; summary.csv SHA256 7ce9c1df1159400e1b68738f2c34294cec2a4dcfc452c4782bdb5637fe80e7e2; qa.json SHA256 d5760753b22fa8789c1b4d46f3e326b8e8107d6788e012bb2aedd559ae798e2a. Full executed scripts and outputs in local bundle, not committed in this update; no raw archives redistributed. No manuscript/main changes or merge. EDS 5959 remains pending authorized download.
