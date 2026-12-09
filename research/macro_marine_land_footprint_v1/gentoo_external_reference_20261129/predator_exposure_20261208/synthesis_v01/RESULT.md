@@ -1,0 +1,21 @@
+# Executed synthesis audit — 2026-12-09
+Pinned original 436104-row coast archive SHA256 ca823ea86cab97fd478c9ec95dc502cefbec9ece2abef563dbe535ddd0d5e337; previous historical model table SHA256 0e7730324cdf9b06fadb3fd4be0a5cdec78d6d7c2373c778a1340c59a26f0a3f; roster SHA256 08498912ed24e96172ddb5cdff661c2f1d9a00771ba10bb167ed2e2abc598cf9. All 13608 earlier matched model means and SDs replayed; 1944 model-level box extrema comparisons and 72 summary panels; 2673000 direct identity/grid checks. Grid checks use 11 values per missing dimension; optimization enumerates all 27 faces, including vertices and stationary points. Three missing tiles 337082,339175,339882. All values computed in fraction units, converted below to percentage-point squared.
+## Full-parent variance bounds, standard tolerance, late SSP585
+| ADPE panel | model-equal lower / upper change (pp²) | models definitely negative | models definitely positive |
+|---|---:|---:|---:|
+| Long 23 sites | -203.03 / +116.33 |0/27|0/27|
+| Short 15 sites | -161.59 / -1.83 |18/27|0/27|
+Across all 12 scenario-period-tolerance conditions, short parent mean joint variance upper bound is negative in 11/12 (exception SSP245 mid-century scale2, upper +1.277 pp²); long in 0/12. Short full-parent gap upper negative 11/12, SIC-only 8/12. These are deterministic bounds conditional on fixed counts and known fields, not confidence intervals. Upper/lower are averaged across models; do not infer all GCMs decrease, bound mean SD, global species trend, population stability, or omitted site climate values.
+## Tile pair decomposition (matched ADPE, complete other parents)
+Late SSP585 standard. V=BQ with B=1-sum tile weights², Q=V/B; change=B change × mean Q + Q change × mean B. Equal-model means.
+| Panel | TV allocation | effective tiles early/recent | delta V pp² | distinct-weight term | conditional separation term | conditional RMS delta pp |
+|---|---:|---:|---:|---:|---:|---:|
+| ADPE long* |0.1431|6.65/7.19|-148.02|+4.42|-152.44|-6.40|
+| ADPE short* |0.0739|3.20/2.83|-6.04|-19.88|+13.84|+0.03|
+| CHPE long |0.1733|3.75/4.31|+30.13|+5.94|+24.19|+1.29|
+| CHPE short |0.1083|5.11/5.70|+9.32|+6.56|+2.76|+0.15|
+| GEPE long |0.2008|5.60/6.06|+31.02|+6.99|+24.03|+0.76|
+| GEPE short |0.0670|7.44/7.34|+11.56|-0.86|+12.42|+0.39|
+* partial matched ADPE subsets only. Q term is a property of weighted pair composition on fixed fields, not geographic distance or temporal covariance. No causal interpretation. Long ADPE conditional RMS declines 12/12 conditions despite increasing effective tile number; short ADPE RMS increases 10/12. Complete panels TV 6.7–20.1% normalized count mass; late-high gaining-minus-losing mean joint loss +0.778, -2.611, +0.001, +5.922 pp (CHPE long/short, GEPE long/short); net allocation mean contrast equals TV times difference. This is reweighting, not tracked movement. Broadening generally modest and region-sensitive; exact same seven-site GEPE comparison no longer increases.
+## Reproduction and integration
+Local audit.py SHA256 7b99d28fc028c872160d2339a60f77feff833a74bb9675808f795cad2f2c8960; pair_model.csv.gz 8a043956367d57dcd19cc9652a3b5b8359ac9f0f8af081ec7cd578d3641cea89; bounds_model.csv.gz ee131a5cd8a0644e4f43c4cc1278ab5f76877738998d4d6430962c508499df9b; pair_summary.csv 2d0f8e2141aff119b50b8d92d5a3d05e8d9bffd182682ac42c46e355c101b2bf; bounds_summary.csv ff3eaa86b524dce09bc1c2683b2bfb9492f2f989642646edb9b0c7ff1f7276ef; qa.json ce712ee35d127ec0101d78d326f92318ab298de6fc32adb2d54bb1d7f4ca25de. Three local manuscript figures PNG and SVG delivered with numerical outputs and scripts; no raw source redistribution. Figure 1 uses grid-centre scatter not continuous interpolated map; Fig 2 distinct behavioral protocols; Fig 3 ensemble mean SD and separate model-mean variance decomposition/bounds. Manuscript below is exploratory integrated candidate superseding v0.7 as a proposed editorial direction, not submitted or approved. Prior separate allocation manuscript PR229/230 shares data/claims; not a separate replication or simultaneous submission. EDS 5959, full source rights and independent response data remain unresolved. Main unchanged.
