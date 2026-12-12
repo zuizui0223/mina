@@ -1,0 +1,24 @@
+name: Palmer measured carbon fixation source
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-palmer-primary-production.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/primary_production_bridge/source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-primary-production-source
+          path: primary_production_source/
+          retention-days: 14
