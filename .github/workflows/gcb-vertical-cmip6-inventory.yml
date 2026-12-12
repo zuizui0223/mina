@@ -1,0 +1,29 @@
+name: Vertical thermohaline CMIP6 source inventory
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-vertical-cmip6-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > original_catalog.zip
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/vertical_cmip6/inventory.py original_catalog.zip .github/workflows/gcb-radius-full-paired-fast.yml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vertical-cmip6-inventory
+          path: inventory/
+          retention-days: 30

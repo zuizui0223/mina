@@ -1,0 +1,134 @@
+name: Annual historical marine variance calibration source
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-annual-marine-variance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - model: ACCESS-CM2
+            id: '15692443115'
+            pin: a4c3c222c16fa4ad8f605c1310d645c38c25a6c444c053b0fedec62c8e5a6bfb
+          - model: BCC-CSM2-MR
+            id: '15691291999'
+            pin: 6d73e54b36089bde27ae795bfe5eee9c7a156911ca753591e68eed807b791f7c
+          - model: CanESM5
+            id: '15692182039'
+            pin: 00a32a1208ad72987644f3c83b11b07cc888b59b0817160268996b0191f2c0cd
+          - model: CanESM5-CanOE
+            id: '15691124737'
+            pin: 9299acfd4cfe20e8aa612a1a425bbbee37763986f8714a7b622ab6da8ef17101
+          - model: CESM2
+            id: '15691409113'
+            pin: 68cfaf01d431e4bb8368cc136c6ead4da87b17a98ddfb7a69da02e79dfb74a8b
+          - model: CESM2-WACCM
+            id: '15692408591'
+            pin: d294cd88e2a18dc1783953440883cb978f0c2c4dd59963c0ab8949f6f655edda
+          - model: CIESM
+            id: '15692486957'
+            pin: 3cee2b0e7417195e08e7e98fd3aab064cce3a34016935e62af9fc1f81ceca712
+          - model: CMCC-CM2-SR5
+            id: '15692443110'
+            pin: 58617d30a0eb64d1ef048b623d00902558dad66061168174808e223aea6a9bd3
+          - model: CNRM-CM6-1
+            id: '15692505954'
+            pin: b79494b947221a94d771279c8ad10c6d45feeca6933c4e2ed750e809ecda1d80
+          - model: CNRM-CM6-1-HR
+            id: '15691608101'
+            pin: 55e41a53e8ab8e54bc6af6b5db02e13d67832f19271efd2686c692759c42e238
+          - model: CNRM-ESM2-1
+            id: '15691737784'
+            pin: e9724fc636fdbf993fbe05b134005f089da56628fbe2d256a08199eade9380dc
+          - model: EC-Earth3
+            id: '15691852788'
+            pin: 3a75015e8cf4891099f8d1e3b60ad24fdb8612d80b46228ef3d3b7280b00f510
+          - model: EC-Earth3-Veg
+            id: '15692846270'
+            pin: 63b2d1a9b61269e7d13500d57eba5c21a9967e80db7e3e9d19cf9c2aa5a63e43
+          - model: EC-Earth3-Veg-LR
+            id: '15692816236'
+            pin: adc6a27c20f51c4f4207f9198563305b87eb887e714e8356c9c155150b2d1497
+          - model: FGOALS-f3-L
+            id: '15692032536'
+            pin: e66025d99a889f9954a03b40aa13ff55a182c4bd750a0b0183c3abe936f25db7
+          - model: FGOALS-g3
+            id: '15691847824'
+            pin: 8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc
+          - model: GFDL-CM4
+            id: '15692975469'
+            pin: 387ae4426ed83128ba3277f6c944fac39062f50c7e0a26ce60398e1703136650
+          - model: GFDL-ESM4
+            id: '15692725939'
+            pin: 015f9bb002ee9466b73036552620d66f33cb3b401b2a4a442ecc9afbffa6494e
+          - model: HadGEM3-GC31-LL
+            id: '15691219955'
+            pin: b20413741ad1e4a5775271dd2e548ca88c44e16be1c516888863e9a4673dfe4c
+          - model: IPSL-CM6A-LR
+            id: '15691937961'
+            pin: 98a7eaa000d3f089fd07b15e3afe2d701d641ee87550cabd8d945539881b7a3b
+          - model: MIROC-ES2L
+            id: '15692077752'
+            pin: 231bd0517bab9833a939d4758b297c42227bd9a40c71e25e703ec987b2d5d168
+          - model: MIROC6
+            id: '15692466513'
+            pin: 2dcfd8527cb5f2a79236e91f2ad33529e6afd7f8cda82d8a3927f39347488ef0
+          - model: MPI-ESM1-2-LR
+            id: '15692742287'
+            pin: 0ee32390db58b54b1047092eee3e63f760410ca8068355fbf3eb6b7c05d72b39
+          - model: MRI-ESM2-0
+            id: '15693365070'
+            pin: dbd733cad1268b802d66c905ded4aa707192b6cc24f5df1177fa8ecc08f6c325
+          - model: NorESM2-LM
+            id: '15692566458'
+            pin: e26380b3391bd248c8bbbd7d0fd6f1b980ca14fbe8f5f4619789886f184096b2
+          - model: NorESM2-MM
+            id: '15692647752'
+            pin: 5f579343466f433d2d9516cf9220de5e01288690262fac5e96647300ce157e94
+          - model: UKESM1-0-LL
+            id: '15691893177'
+            pin: 942a0876012a4b05327e51b0068f785db86ad37f09067cfd51cb24a591b6d55d
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Verify original source catalogue and model archive
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > catalog.zip
+          echo 'eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47  catalog.zip' | sha256sum -c -
+          unzip -q catalog.zip -d catalog
+          (cd catalog; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.id }}/zip" > old.zip
+          echo '${{ matrix.pin }}  old.zip' | sha256sum -c -
+          unzip -q old.zip -d old
+          (cd old; sha256sum -c SHA256SUMS)
+      - name: Re-extract only historical yearly data
+        run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/axis_calibration/annual_extract.py catalog/metadata_receipt.json old result "${{ matrix.model }}"
+      - name: Hash outputs
+        if: always()
+        run: |
+          mkdir -p result
+          (cd result; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: annual-marine-variance-${{ matrix.model }}
+          path: result/
+          retention-days: 30
