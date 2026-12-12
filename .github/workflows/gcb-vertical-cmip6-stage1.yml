@@ -1,0 +1,72 @@
+name: Vertical CMIP6 stage 1 matched-support replication
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-vertical-cmip6-stage1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - model: CIESM
+            id: '15692486957'
+            pin: 3cee2b0e7417195e08e7e98fd3aab064cce3a34016935e62af9fc1f81ceca712
+          - model: MPI-ESM1-2-LR
+            id: '15692742287'
+            pin: 0ee32390db58b54b1047092eee3e63f760410ca8068355fbf3eb6b7c05d72b39
+          - model: EC-Earth3
+            id: '15691852788'
+            pin: 3a75015e8cf4891099f8d1e3b60ad24fdb8612d80b46228ef3d3b7280b00f510
+          - model: EC-Earth3-Veg-LR
+            id: '15692816236'
+            pin: adc6a27c20f51c4f4207f9198563305b87eb887e714e8356c9c155150b2d1497
+          - model: MRI-ESM2-0
+            id: '15693365070'
+            pin: dbd733cad1268b802d66c905ded4aa707192b6cc24f5df1177fa8ecc08f6c325
+          - model: ACCESS-CM2
+            id: '15692443115'
+            pin: a4c3c222c16fa4ad8f605c1310d645c38c25a6c444c053b0fedec62c8e5a6bfb
+          - model: BCC-CSM2-MR
+            id: '15691291999'
+            pin: 6d73e54b36089bde27ae795bfe5eee9c7a156911ca753591e68eed807b791f7c
+          - model: CESM2
+            id: '15691409113'
+            pin: 68cfaf01d431e4bb8368cc136c6ead4da87b17a98ddfb7a69da02e79dfb74a8b
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Extract exact original member and score
+        run: |
+          set -euo pipefail
+          mkdir -p vertical_pilot
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16609895633/zip" > inventory.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.id }}/zip" > surface.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15169338322/zip" > frame.zip
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/vertical_cmip6/extract_stage1.py "${{ matrix.model }}" "${{ matrix.pin }}"
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/vertical_cmip6/score_stage1.py "${{ matrix.model }}" research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/vertical_cmip6/stage1_scales.csv
+      - name: Hash outputs
+        if: always()
+        run: |
+          mkdir -p vertical_pilot
+          (cd vertical_pilot; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vertical-stage1-${{ matrix.model }}
+          path: vertical_pilot/
+          retention-days: 30
