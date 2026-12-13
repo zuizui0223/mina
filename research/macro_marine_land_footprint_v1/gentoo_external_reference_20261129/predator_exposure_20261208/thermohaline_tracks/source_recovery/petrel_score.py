@@ -80,7 +80,7 @@ def aggregate():
  for cohort in ['used','available']:
   a=E.loc[cohort];v=[100*a.paired,100*a.moderate_disjoint,100*a.high_disjoint,a.moderate_distance,a.high_distance];err=np.abs(np.array(v)-expected[cohort]);vals+=err.tolist();print(cohort,v,'error',err)
  D=df.query("cohort=='used'"); delta=D.high_distance-D.moderate_distance; print('defined',delta.notna().sum(),'positive',(delta>1e-10).sum(),'negative',(delta< -1e-10).sum())
- print(E[['paired','moderate_disjoint','high_disjoint','moderate_distance','high_distance']]);print('prior 3-axis',E[['high_joint_loss','high_joint_only','high_sic_loss','high_sst_loss','high_sss_loss']]*100)
+ print('prior 3-axis',E[['high_joint_loss','high_joint_only','high_sic_loss','high_sst_loss','high_sss_loss']]*100)
  df.to_csv(O/'petrel_model.csv',index=False);E.to_csv(O/'petrel_ensemble.csv');qa=dict(support=AUDIT,archive_models=len(M),sphere_checks=int(df.sphere_checks.sum()),max_rounded_receipt_error=float(max(vals)),replayed_rounded_values=10,defined_distance_models=int(delta.notna().sum()),positive_distance_models=int((delta>1e-10).sum()),negative_distance_models=int((delta< -1e-10).sum()),status='REPLAY_PASS' if max(vals)<=.00501 and delta.notna().sum()==21 and (delta>1e-10).sum()==17 and (delta< -1e-10).sum()==0 else 'REPLAY_MISMATCH')
  (O/'petrel_qa.json').write_text(json.dumps(qa,indent=2));print(qa)
  return qa
