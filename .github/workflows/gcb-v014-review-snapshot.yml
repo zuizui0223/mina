@@ -1,0 +1,28 @@
+name: GCB v0.14 bibliography and supervisor snapshot
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-v014-review-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Freeze exact revised manuscript and related-work audit
+        run: |
+          set -euo pipefail
+          P=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/synthesis_v14
+          mkdir -p build/review
+          cp "$P/MANUSCRIPT_V0_14_CORE.md" "$P/REFERENCE_AND_OVERLAP_AUDIT.md" "$P/SUPERVISOR_BRIEF_JA.md" "$P/audit_references.py" build/review/
+          git rev-parse HEAD > build/review/GIT_COMMIT.txt
+          (cd build/review; sha256sum MANUSCRIPT_V0_14_CORE.md REFERENCE_AND_OVERLAP_AUDIT.md SUPERVISOR_BRIEF_JA.md audit_references.py GIT_COMMIT.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-v014-review-snapshot
+          path: build/review/
+          if-no-files-found: error
+          retention-days: 90
