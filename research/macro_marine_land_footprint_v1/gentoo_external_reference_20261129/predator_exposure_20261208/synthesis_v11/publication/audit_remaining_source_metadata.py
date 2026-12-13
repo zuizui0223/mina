@@ -48,3 +48,24 @@ try:
 except Exception as e:q['error']=repr(e)
 (O/'swarm_index_audit.json').write_text(json.dumps(q,indent=2)+'\n')
 print(json.dumps({'lter':rows,'swarm':q},indent=2,ensure_ascii=False))
+
+# Independent DOI registration metadata: this does not grant access to the
+# blocked EDI metadata endpoint or override the original data-use policy.
+def registry(kv):
+    label,key=kv;doi='10.6073/pasta/'+key
+    r={'source':label,'doi':doi,'status':'REGISTRY_HOLD'}
+    try:
+        b,u=get('https://api.datacite.org/dois/'+doi)
+        a=json.loads(b)['data']['attributes']
+        assert a['doi'].casefold()==doi.casefold()
+        assert a['types']['resourceTypeGeneral']=='Dataset'
+        r.update(status='EXACT_DOI_REGISTRATION',
+            title=a['titles'][0]['title'],creators=[x['name'] for x in a['creators']],
+            year=a['publicationYear'],publisher=a['publisher'],version=a.get('version'),
+            registered_url=a.get('url'),rightsList=a.get('rightsList',[]),
+            metadata_sha256=hashlib.sha256(b).hexdigest())
+    except Exception as e:r['error']=repr(e)
+    return r
+with ThreadPoolExecutor(max_workers=4) as ex: rr=list(ex.map(registry,IDS.items()))
+(O/'lter_registry_metadata.json').write_text(json.dumps(rr,indent=2,ensure_ascii=False)+'\n')
+print(json.dumps({'registry':rr},indent=2,ensure_ascii=False))
