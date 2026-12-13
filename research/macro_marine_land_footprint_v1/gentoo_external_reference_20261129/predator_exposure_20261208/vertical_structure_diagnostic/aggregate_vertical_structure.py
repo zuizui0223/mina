@@ -25,7 +25,7 @@ for keys,z in M.groupby(K[1:]):
    for key in [k for k in cols if k.startswith('residual_') or (k.startswith('lower_') and k.endswith('_mass'))]:r[key+'_conditional']=a[key]/a.future_lower
   else:r['same_exclusive_fraction']=np.nan;r['same_lower_match_fraction']=np.nan
   for met in ['future_D','historical_D','offset_change']:
-   for sign,flag in [('positive',zz[met]>1e-10),('negative',zz[met]< -1e-10),('tied',zz[met].abs()<=1e-10)]:r[met+'_'+sign]=int(flag.sum())
+   for sign,flag in [('positive',zz[met]>1e-10),('negative',zz[met]<-1e-10),('tied',zz[met].abs()<=1e-10)]:r[met+'_'+sign]=int(flag.sum())
   E.append(r)
 E=pd.DataFrame(E);assert len(E)==96
 D.to_csv(P/'vertical_structure_tile.csv.gz',index=False,compression={'method':'gzip','mtime':0});M.to_csv(P/'vertical_structure_model.csv',index=False);E.to_csv(P/'vertical_structure_summary.csv',index=False)
