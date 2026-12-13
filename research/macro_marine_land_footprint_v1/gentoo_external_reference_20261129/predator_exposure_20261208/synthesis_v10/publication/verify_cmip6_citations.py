@@ -60,6 +60,24 @@ try:
         assert a[0][4:]==[r['official_citation'],r['official_license'],r['experiment_doi']]
     table_qa.update(status='EXACT_TABLE_REPLAY',table_rows=len(t.rows),matched_rows=len(rows))
 except Exception as e:table_qa.update(status='UPSTREAM_REPLAY_HOLD',error=repr(e))
+# Exact registered title variants observed in the first audit (run 49069162489).
+# DOI identity and the four exact WCRP keys remain mandatory; no fuzzy matching.
+TITLE_VARIANTS={
+    "2948": "BCC BCC-CSM2MR model output prepared for CMIP6 CMIP historical",
+    "3030": "BCC BCC-CSM2MR model output prepared for CMIP6 ScenarioMIP ssp245",
+    "3050": "BCC BCC-CSM2MR model output prepared for CMIP6 ScenarioMIP ssp585",
+    "4066": "CMIP6 simulations of the CNRM-CERFACS based on CNRM-CM6-1 model for CMIP experiment historical",
+    "6113": "MOHC UKESM1.0-LL model output prepared for CMIP6 CMIP historical",
+    "6339": "MOHC UKESM1.0-LL model output prepared for CMIP6 ScenarioMIP ssp245",
+    "6405": "MOHC UKESM1.0-LL model output prepared for CMIP6 ScenarioMIP ssp585",
+    "6595": "MPI-M MPI-ESM1.2-LR model output prepared for CMIP6 CMIP historical",
+    "6693": "MPI-M MPI-ESM1.2-LR model output prepared for CMIP6 ScenarioMIP ssp245",
+    "6705": "MPI-M MPI-ESM1.2-LR model output prepared for CMIP6 ScenarioMIP ssp585",
+    "6842": "MRI MRI-ESM2.0 model output prepared for CMIP6 CMIP historical",
+    "6910": "MRI MRI-ESM2.0 model output prepared for CMIP6 ScenarioMIP ssp245",
+    "6929": "MRI MRI-ESM2.0 model output prepared for CMIP6 ScenarioMIP ssp585",
+    "8594": "NOAA-GFDL GFDL-CM4 model output historical"
+}
 def norm(s):return re.sub(r'\s+',' ',s).strip().casefold()
 def resolve(r):
     doi=r['experiment_doi'].split('doi.org/',1)[1]
@@ -70,10 +88,13 @@ def resolve(r):
         a=json.loads(b)['data']['attributes'];assert a['doi'].casefold()==doi.casefold()
         titles=[x['title'] for x in a['titles']]
         q['registered_title']=titles[0]
-        assert any(norm(t)==norm(expected) for t in titles),('title mismatch',titles)
+        exact=any(norm(t)==norm(expected) for t in titles)
+        variant=TITLE_VARIANTS.get(doi.split('.')[-1])
+        assert exact or (variant is not None and any(norm(t)==norm(variant) for t in titles)),('unreviewed title mismatch',titles)
+        if not exact:assert table_qa['status']=='EXACT_TABLE_REPLAY','Title variant requires exact official table replay'
         assert a['types']['resourceTypeGeneral']=='Dataset'
         names=[x['name'] for x in a['creators']];assert names and all(names)
-        q.update(status='VERIFIED',creators='; '.join(names),year=a['publicationYear'],publisher=a['publisher'],resource_type=a['types']['resourceTypeGeneral'],registered_url=a.get('url',''))
+        q.update(status='VERIFIED' if exact else 'VERIFIED_EXPLICIT_TITLE_VARIANT',creators='; '.join(names),year=a['publicationYear'],publisher=a['publisher'],resource_type=a['types']['resourceTypeGeneral'],registered_url=a.get('url',''))
         # Keep original registry attributes needed for verification, not unrelated API fields.
         raw={k:a.get(k) for k in ['doi','titles','creators','publicationYear','publisher','types','url','rightsList','version','updated']}
         (O/'registry').mkdir(exist_ok=True)
@@ -85,9 +106,9 @@ writecsv(O/'CMIP6_registry_metadata.csv',out)
 writecsv(O/'TableS7_CMIP6_experiment_citations.csv',rows)
 refs=['# CMIP6 data references','',f'Official WCRP-CMIP controlled vocabulary v{CV}; 81 exact model/experiment identifiers. Exact input versions are in Table S6. Experiment DOIs are not file-level identifiers.','']
 for r,q in zip(rows,out):
-    if q['status']=='VERIFIED':refs.append(f"- {q['creators']} ({q['year']}). {q['registered_title']}. {q['publisher']}. https://doi.org/{q['doi']} [Data set; see Table S6 for the versions used].")
+    if q['status'].startswith('VERIFIED'):refs.append(f"- {q['creators']} ({q['year']}). {q['registered_title']}. {q['publisher']}. https://doi.org/{q['doi']} [Data set; see Table S6 for the versions used].")
     else:refs.append('- '+r['official_citation']+' [Official CV citation; full registry metadata not verified in this run; see Table S6 for versions.]')
 (O/'CMIP6_DATA_REFERENCES.md').write_text('\n'.join(refs)+'\n',encoding='utf-8')
-qa={'official_citation_rows':len(rows),'models':27,'surface_stores':243,'depth_stores':78,'official_table_replay':table_qa,'registry_counts':dict(Counter(x['status'] for x in out)),'holds':[x for x in out if x['status']!='VERIFIED']}
+qa={'official_citation_rows':len(rows),'models':27,'surface_stores':243,'depth_stores':78,'official_table_replay':table_qa,'registry_counts':dict(Counter(x['status'] for x in out)),'holds':[x for x in out if not x['status'].startswith('VERIFIED')]}
 (O/'citation_qa.json').write_text(json.dumps(qa,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 print(json.dumps(qa,indent=2,ensure_ascii=False))
