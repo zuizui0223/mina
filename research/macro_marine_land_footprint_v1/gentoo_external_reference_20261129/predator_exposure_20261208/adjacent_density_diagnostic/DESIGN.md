@@ -62,3 +62,4 @@ Check archive identity and geometry; compare all existing actual analogue endpoi
 - Heuzé (2021), Antarctic Bottom Water and North Atlantic Deep Water in CMIP6 models. https://doi.org/10.5194/os-17-59-2021
 
 Methodological sources justify definitions and limitations, not the results of this diagnostic.
+
