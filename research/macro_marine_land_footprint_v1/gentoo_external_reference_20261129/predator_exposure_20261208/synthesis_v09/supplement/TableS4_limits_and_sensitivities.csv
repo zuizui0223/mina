@@ -1,0 +1,21 @@
+analysis,scope,metric,result,source_receipt,status
+Surface separation,27 models 1000 km annual SD1,paired disjoint moderate/high percent,2.9188/15.7687,thermohaline_geometry/RESULT.md,primary replay in Fig2
+Surface separation,27 models 300 km annual SD1,paired disjoint moderate/high percent,6.98/29.95,thermohaline_geometry/RESULT.md,archived rounded sensitivity
+Surface separation,27 models 500 km annual SD1,paired disjoint moderate/high percent,4.28/21.60,thermohaline_geometry/RESULT.md,archived rounded sensitivity
+Surface separation,27 models 1000 km annual SD1 institution equal,disjoint increment pp/distance increment km,15.72/25.48,thermohaline_geometry/RESULT.md,archived rounded sensitivity
+Regional depth,13 models 38 tiles high 100 km,lower-only minus upper-only adjacent layers half/one/two SD/absolute pp,8.4184/11.1066/17.7704/5.3200,vertical_cmip6/STAGE2_RESULT.md,archived sensitivity; SD1 primary replayed
+Regional depth,6 exact equal-offset models 38 tiles high 100 km,upper-only/lower-only percent,0/12.415686,vertical_cmip6/STAGE2_RESULT.md,archived sensitivity
+Regional depth,13 models 38 tiles moderate 100 km,lower-minus-upper pp,18.175191,vertical_cmip6/STAGE2_RESULT.md,primary replay; no stronger high-emissions bias
+Signy envelopes,13-model Palmer regional transfer,negative high GEPE-minus-ADPE mean settings,96/96,vertical_cmip6/EXTERNAL_DEPTH_RESULT.md,archived sensitivity
+Signy envelopes,exclude seven tags with q95 >200 m,GEPE-minus-ADPE high 100km pp,-16.7069,vertical_cmip6/EXTERNAL_DEPTH_RESULT.md,archived sensitivity; possible sensor artifact
+Signy envelopes,2013 guard and incubation,CHPE vs ADPE ordering,CHPE higher loss in both matched stages,vertical_cmip6/EXTERNAL_DEPTH_RESULT.md,archived sensitivity; no invariant species ranking
+Crozier,original common27 geometry,reference centres in east/west 100km domain,1/1,vertical_cmip6/LOCAL_REGION_RESULT.md,unsupported; not loss
+Crozier,separate common12 support mask two models,Crozier east own ADPE dive-max cap loss percent,51.7871,vertical_cmip6/LOCAL_REGION_RESULT.md,pilot only; different roster
+Observed krill swarm,13 models high 100km,models with nonzero fixed-depth loss / some recovery to100m,12/9,vertical_cmip6/SWARM_REFERENCE_13_RESULT.md,archived; no independent spatial replication
+Observed krill swarm,13 models high 1000km,residual 100m loss percent,0.2692,vertical_cmip6/SWARM_REFERENCE_13_RESULT.md,archived; no universal recovery
+Dive-prey join,both species/clocks frozen co-location gates,co-located matches,0,acoustic_depth_bridge/LOCAL_ANALOGUE_AND_DIVE_RESULT.md,support failure not biological null
+Krill density,Palmer historical shallow both-close reference,T-only/S-only log1p disparity contrasts,-0.442668/-0.352170,observed_resource_bridge/RESULT.md,opposite predicted positive disparity
+Krill biovolume,Palmer historical shallow both-close reference,T-only/S-only log1p disparity contrasts,-0.387639/-0.477559,observed_resource_bridge/RESULT.md,opposite predicted positive disparity
+Chlorophyll a,Palmer historical shallow both-close reference,T-only/S-only log1p disparity contrasts,0.162509/0.082463,observed_resource_bridge/RESULT.md,pigment proxy not production
+Primary production,Palmer historical common PP and pigment,T-only/S-only disparity contrasts,0.065425/0.078843,primary_production_bridge/RESULT.md,omission sensitivities not robust
+Krill depth representation,Palmer density pairs layer-specific/fixed scale,class reassignment percent,51.4768/38.5549,vertical_resource_bridge/RESULT.md,no general prey similarity relationship

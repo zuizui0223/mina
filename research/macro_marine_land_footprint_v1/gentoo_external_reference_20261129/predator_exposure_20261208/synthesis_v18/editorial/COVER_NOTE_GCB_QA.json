@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "date": "2026-12-14",
+  "draft_status": "unsigned author-review only; not sent",
+  "document": "work/editorial_v18/COVER_NOTE_GCB.md",
+  "document_sha256": "a78dcafddbd1b7caaef63d8c767e70258c5dc45f299895d960fa060d8a475bc4",
+  "maximum_words_per_answer": 50,
+  "word_count_rules": {
+    "primary": "len(text.split()), excluding section labels and preparation notes, including printed DOI strings and confirmation placeholder",
+    "conservative": "re.findall(\\b[\\w]+(?:[’'][\\w]+)*\\b, text); splits hyphens and DOI punctuation"
+  },
+  "responses": [
+    {
+      "number": 1,
+      "label": "Research question",
+      "text": "Does projected climate change separate familiar surface temperature and salinity conditions, and can the same regional historical combinations reappear deeper? We test spatial co-occurrence, the direction of recovery under equal adjacent-layer opportunity, and the matches admitted by observed penguin depth-use distributions.",
+      "whitespace_word_count": 41,
+      "punctuation_split_count": 44
+    },
+    {
+      "number": 2,
+      "label": "Principal findings",
+      "text": "At the primary tolerance, higher emissions increase surface T/S separation in all 27 models. Regional comparisons connect identical shallow references to deeper joint matches. Adjacent-layer tests favor deeper recovery in eight of 13 models at each anchor under high emissions; five tie. Recovery depends on radius and tolerance.",
+      "whitespace_word_count": 48,
+      "punctuation_split_count": 50
+    },
+    {
+      "number": 3,
+      "label": "Significance and timing",
+      "text": "A temperature or salinity match can persist while their familiar combination disappears locally. Distinguishing component loss, spatial separation and subsurface recovery improves physical exposure assessment as Antarctic environments change. It identifies where biological evidence is needed before physically analogous water can be considered a refuge.",
+      "whitespace_word_count": 45,
+      "punctuation_split_count": 45
+    },
+    {
+      "number": 4,
+      "label": "Relevance to the journal",
+      "text": "The study connects projected global environmental change with the three-dimensional environments used by Antarctic seabirds. Climate-model ensembles, observed marine-use locations and empirical diving distributions support a specific assessment of physical exposure. The contribution concerns environmental availability and its biological context, without claiming a measured organismal response.",
+      "whitespace_word_count": 46,
+      "punctuation_split_count": 49
+    },
+    {
+      "number": 5,
+      "label": "Biological and global-change content",
+      "text": "We compare historical climates with SSP2-4.5 and SSP5-8.5 projections for 2081–2100. Biological context comes from penguin breeding sites, observed seabird-use locations and measured penguin depth envelopes. These observations inform physical exposure assessment without establishing preference, physiological limits or population vulnerability.",
+      "whitespace_word_count": 40,
+      "punctuation_split_count": 46
+    },
+    {
+      "number": 6,
+      "label": "Recent related literature",
+      "text": "Three recent cited studies, without an exhaustive recency ranking: Rizzi et al. (2026), Ecological Indicators, doi:10.1016/j.ecolind.2026.115018; Krumhardt et al. (2026), Nature Climate Change, doi:10.1038/s41558-026-02561-9; Gruenburg et al. (2025), Nature Climate Change, doi:10.1038/s41558-025-02300-6.",
+      "whitespace_word_count": 32,
+      "punctuation_split_count": 50
+    },
+    {
+      "number": 7,
+      "label": "Potential reviewers",
+      "text": "[AUTHOR CONFIRMATION REQUIRED: five conflict-screened reviewer nominees, each with full name, institution and a verified institutional email. No nominees or email addresses have been assumed.]",
+      "whitespace_word_count": 25,
+      "punctuation_split_count": 26
+    }
+  ],
+  "scientific_source": "deliverables/mina_v017_core_author_review/manuscript/MANUSCRIPT_V0_17_CORE.md",
+  "overlap_source": "deliverables/mina_v017_core_author_review/REFERENCE_AND_OVERLAP_AUDIT.md",
+  "guide": {
+    "url": "https://onlinelibrary.wiley.com/page/journal/13652486/homepage/forauthors.html",
+    "checked_date": "2026-12-14",
+    "verification": "Seven optional prompts and 50-word limit verified by parent agent; labels paraphrased."
+  },
+  "recent_cited_studies": [
+    {
+      "first_author": "Rizzi",
+      "year": 2026,
+      "doi": "10.1016/j.ecolind.2026.115018",
+      "publisher_url": "https://www.sciencedirect.com/science/article/pii/S1470160X26004188",
+      "verified_issue_date": "2026-07",
+      "first_online_date_asserted": false,
+      "retrieval": "Publisher search result; direct open unavailable",
+      "source_ref": "turn578348567search0"
+    },
+    {
+      "first_author": "Krumhardt",
+      "year": 2026,
+      "doi": "10.1038/s41558-026-02561-9",
+      "publisher_url": "https://www.nature.com/articles/s41558-026-02561-9",
+      "published_version_of_record": "2026-02-13",
+      "issue_date": "2026-03",
+      "retrieval": "Publisher search result and local Crossref-derived registry",
+      "source_ref": "turn578348567search3"
+    },
+    {
+      "first_author": "Gruenburg",
+      "year": 2025,
+      "doi": "10.1038/s41558-025-02300-6",
+      "publisher_url": "https://www.nature.com/articles/s41558-025-02300-6",
+      "published_version_of_record": "2025-05-21",
+      "issue_date": "2025-06",
+      "retrieval": "Publisher search result and local Crossref-derived registry",
+      "source_ref": "turn578348567search4"
+    }
+  ],
+  "exhaustive_latest_literature_search": false,
+  "reviewer_nominees": "author confirmation required; no names or emails invented",
+  "related_manuscript_status": "internal audit distinctions used; authors must confirm titles, author lists, status and any figure/text reuse",
+  "author_approval_asserted": false,
+  "submission_exclusivity_asserted": false,
+  "absence_of_conflicts_asserted": false
+}

@@ -1,0 +1,13 @@
+# Author-review package receipt — 13 December 2026
+
+**Author-review only. No public deposit, release, submission or merge.**
+
+Package: mina_v010_author_review_package.zip, 14,700,580 bytes, 58 ZIP members; SHA256 be25b9e99a03c98212a9deaff3c0178dfd6a1a9f9d65afcc19960331aedc2136. ZIP integrity and complete 57-file SHA256 manifest passed. Delivered separately in the conversation, not uploaded to the public repository.
+
+Exact manuscript/code snapshot e57a9ff0cb046a380d73e87523670b7e322510ba, run 49069482644, artifact 16656514120, outer ZIP SHA256 b5d15e4210a0e26e142cd2aeb26e791eaa55fbdda857dfeca18e5fd005d03935. Explicit source paths only. Includes v0.10 manuscript, supporting text, source audit, primary figure reproduction code, supplemental renderer and citation validation workflow. Snapshot has 71 entries including directories. No raw arrays or raw telemetry.
+
+All 11 preserved companion/archive hashes verified. 81 model-experiment DOI references, full DataCite author metadata (67 exact registered titles and 14 explicit title variants) and 321 actual store versions merged without missing mappings or member-ID discrepancies. Five main and four supplementary PNG/SVG pairs included. Offline rendering in Python 3.13.5, numpy 2.3.5, pandas 2.2.3, matplotlib 3.10.8, pyproj 3.7.2, Pillow 12.3.0: all nine figures regenerated, all nine PNGs pixel-identical to the frozen graphics (RGBA comparison), all nine SVGs produced. Original graphics retained. Figure 5 cached-renderer variant uses previously saved aggregate depth-percentile summary and identical plotting code, with original source-consuming renderer separately preserved. Supplemental S3/S4 and Fig2e are still archived-summary panels. This is derived-input figure rendering, not raw-source climate or animal-data replay, nor new ecological validation.
+
+The package includes README.md, requirements-render.txt, verify_package.py, replay_figures.py, figure_replay_QA.json, archive_pins.json and complete SHA256SUMS. The former checks file integrity, all 11 ZIPs, citation coverage and all nine figure pairs; the latter renders in disposable directories. The source citation audit supersedes the CMIP6 DOI hold in the earlier AUDIT_GCB.md.
+
+Remaining gates: provider-use terms for the separate SWARM penguin tag CSV and other not-yet-cleared data, exact wider sensitivity and original snow-petrel roster reconstruction, durable raw climate-source access, full bibliography style and code licensing, overlap/author declarations and approval. Do not treat this privately delivered ZIP as a permanent DOI archive. No new biological endpoint or numerical result.

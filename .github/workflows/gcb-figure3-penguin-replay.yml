@@ -1,0 +1,65 @@
+name: Figure 3 penguin source and numeric replay
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-figure3-penguin-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [bas, raatd]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy pyproj h5py
+      - name: Retrieve pinned climate archives, reconstruct common geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          A="$RUNNER_TEMP/climate"
+          mkdir -p "$A"
+          F=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/thermohaline_geometry/figure2_replay
+          export A
+          tail -n +2 "$F/input_manifest.csv" | tr -d '\r' | xargs -P 6 -I '{}' bash -c '
+            set -euo pipefail
+            IFS=, read -r m si sh ai ah <<< "$1"
+            if [ "$m" = FGOALS-g3 ]; then s=original_surface_geometry.zip; else s=surface-$m.zip; fi
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$si/zip" > "$A/$s"
+            echo "$sh  $A/$s" | sha256sum -c -
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ai/zip" > "$A/annual-$m.zip"
+            echo "$ah  $A/annual-$m.zip" | sha256sum -c -
+          ' _ '{}'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15169338322/zip" > "$A/regional_frame.zip"
+          echo '13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060' "$A/regional_frame.zip" | sha256sum -c -
+          python "$F/score_fig2.py" "$A" geometry
+      - name: Recover the exact filtered RAATD member inputs
+        if: matrix.source == 'raatd'
+        run: |
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/thermohaline_tracks/source_recovery/recover_tracks.py raatd "$RUNNER_TEMP/tracking" build/original_raatd
+      - name: Reconstruct original support and score all 27 models
+        run: |
+          mkdir -p build/replay
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/thermohaline_tracks/source_recovery/replay_penguins.py "${{ matrix.source }}" "$RUNNER_TEMP/climate" "$RUNNER_TEMP/tracking" build/replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figure3-penguin-replay-${{ matrix.source }}
+          path: |
+            build/replay/*.json
+            build/replay/*.csv
+            build/original_raatd/receipt.json
+          if-no-files-found: warn
+          retention-days: 90

@@ -1,0 +1,62 @@
+{
+  "models": 13,
+  "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+  "counts": {
+    "prior_endpoint_comparisons": 24960,
+    "independent_boolean_checks": 75600,
+    "density_input_evaluations": 330480,
+    "outside_funnel_evaluations": 0,
+    "density_contrast_evaluations": 82620,
+    "density_exact_sign_changes": 0,
+    "thermal_exact_sign_changes": 0,
+    "haline_exact_sign_changes": 0,
+    "exact_haline_dominance_changes": 54
+  },
+  "maxima": {
+    "prior_max_error": 1.1102230246251565e-16,
+    "max_sigma0_exact_error": 0.00024252259709101054,
+    "max_density_contrast_exact_error": 0.0001636076228805905,
+    "max_thermal_exact_error": 0.0001568181611446562,
+    "max_haline_exact_error": 1.0731728025348275e-05
+  },
+  "rows": {
+    "background": 6240,
+    "selected": 16640,
+    "support": 520,
+    "density_inputs": 330480
+  },
+  "archive_hashes": {
+    "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+    "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+    "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+    "vertical-local-BCC-CSM2-MR.zip": "526ac7ef416b93147a773162b8d4c1fa178bcc7d93bd30e263253827304a3b41",
+    "vertical-local-CESM2-WACCM.zip": "03a8439d49e705686e242c42f1879e724133f7ac3f098791f6174b95aad6a479",
+    "vertical-local-CESM2.zip": "c0bb49ba61201e8bb288a1da2e3b93c26d0b483e23239e3047770c0175f50e69",
+    "vertical-regional-CIESM.zip": "38b6a10c3b44eccd48cd3fbf98f25b4cc976b0cdc4178edf66004236982f5da1",
+    "vertical-local-CIESM.zip": "3e83df13a776f466b86b3de71aead1fc950992282c77c740d74c13115abe93a3",
+    "vertical-local-CMCC-CM2-SR5.zip": "177e918ef97b77e6b6c8617bf7e0c9d33c0ad291a1e53a34926914a09912fbe0",
+    "vertical-local-CanESM5-CanOE.zip": "d69547f825fb59e6f9e90d10918fece7d4435e06021aa6dd036fa3b062893fca",
+    "vertical-local-CanESM5.zip": "3b00638aad56639c0e8e8e0f26af5169cf261a0e2efaa220121f031406128137",
+    "vertical-local-EC-Earth3-Veg-LR.zip": "4e66c0c56d52739d2c19b92473b8a18e11a397ae67c049325207b5e164d04957",
+    "vertical-local-EC-Earth3.zip": "1bfc3414410b2790a29729c1af20c6bce66c8f5b1d860574f080dea071abc645",
+    "vertical-regional-FGOALS-g3.zip": "b0b76c5265fa252f29118492221bdc4a2d09b7b8feba1bae91d6306fb33bf7d0",
+    "vertical-local-FGOALS-g3.zip": "aff70b0d9258c9d27548a7b375041e9849513163b02f4bb61e46fe661baabbcd",
+    "vertical-local-HadGEM3-GC31-LL.zip": "5fd68bf02e508c05115b44437529335bb3dd7e7b6d86118a8ec825e80a76717c",
+    "vertical-regional-MPI-ESM1-2-LR.zip": "7edbfd0423318ffd8d542e9649dd29b8d06f0626d79644cf7d72184a7d716648",
+    "vertical-local-MPI-ESM1-2-LR.zip": "75d14e4b674e7a28413453f02aa6b5812948ef5f1709bae40549e28e09523ca4",
+    "vertical-local-MRI-ESM2-0.zip": "f6ebfc48a654a932093332a9decd64afe351bef0390eb976fd179c74bbd7f947"
+  },
+  "official_example": {
+    "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+    "max_error": 0.0,
+    "n": 6
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "pyproj": "3.8.0",
+    "gsw": "3.6.23"
+  }
+}

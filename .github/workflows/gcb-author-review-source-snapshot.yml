@@ -1,0 +1,44 @@
+name: GCB author-review manuscript and code snapshot
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-author-review-source-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive explicit manuscript and replay source paths only
+        shell: bash
+        run: |
+          set -euo pipefail
+          R=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          P="$R/predator_exposure_20261208"
+          mkdir -p build/author_review_snapshot
+          git archive --format=zip --prefix=repository/ HEAD -- \
+            "$P/synthesis_v10" \
+            "$P/synthesis_v09/supplement" \
+            "$P/axis_calibration/figure1_replay" \
+            "$P/thermohaline_geometry/figure2_replay" \
+            "$P/thermohaline_tracks/figure3_render" \
+            "$P/thermohaline_tracks/source_recovery" \
+            "$P/vertical_cmip6/regional_figure4_replay" \
+            "$P/vertical_cmip6/local_direction_13_replay" \
+            "$R/ecological_connection/gps_sic_truncation.py" \
+            .github/workflows/gcb-cmip6-citation-validation.yml \
+            .github/workflows/gcb-figure3-source-recovery.yml \
+            .github/workflows/gcb-figure3-penguin-replay.yml \
+            .github/workflows/gcb-author-review-source-snapshot.yml \
+            > build/author_review_snapshot/manuscript_code_snapshot.zip
+          git rev-parse HEAD > build/author_review_snapshot/GIT_COMMIT.txt
+          (cd build/author_review_snapshot; sha256sum GIT_COMMIT.txt manuscript_code_snapshot.zip > SHA256SUMS)
+          unzip -t build/author_review_snapshot/manuscript_code_snapshot.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-author-review-source-snapshot
+          path: build/author_review_snapshot/
+          retention-days: 90

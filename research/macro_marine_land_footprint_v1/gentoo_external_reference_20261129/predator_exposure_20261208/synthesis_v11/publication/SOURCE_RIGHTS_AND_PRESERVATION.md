@@ -1,0 +1,28 @@
+# Source-rights audit and consolidated v0.11 preservation — 13 December 2026
+
+**Internal author review only. No release, DOI deposit, merge or submission.** No new ecological endpoint or numerical changes. Scientific manuscript v0.11 remains unchanged.
+
+## Executed source metadata audit
+
+Original source ZIPs 16605410042 and 16605860580 were recovered and their original SHA256s verified (1a8aa02fb7ff0fe07c2f8c8b771d9d97936f4caa9f51d676e63ebe3d58ad68d2 and 5326e8277e183eaa3bb82d7d24dee7974137f7b47dfeb22d42fe562bf9ac8186). All five used ERDDAP source metadata records (historical/current net, cruise chlorophyll, cruise primary production, cruise CTD) cite LTER Data Access Policy, https://lternet.edu/data-access-policy/. Its current published policy specifies that the intellectual-rights section of the individual metadata record controls reuse. No blanket CC BY licence inferred.
+
+Metadata-only runs 49073654020 and 49073785523: PASTA exact DOI metadata requests returned 403 for four DOI records; no access bypass. All four exact DOI registrations returned Dataset metadata from DataCite. All four registry rightsList fields empty; exact EDI reuse terms remain on hold. First metadata artifact 16658059975, SHA256 2c57c7875b6c6835bffb86ae4886eeebba86e3d0ec1527b99450740cfa98633f; final metadata artifact 16658933055, SHA256 4ab4302fd16e5421b43b5ab1b4ee8ad483a0ee6ed1492887cc5a5a6219bd4edd.
+
+| Actual ERDDAP dataset | Original advertised DOI (10.6073/pasta/...) | Registered package ID | Disposition |
+|---|---|---|---|
+| ZooplanktonDensityHistorical |03e6d72a78bc2512ef5bb327e686f8fa|knb-lter-pal.212.4|matching description; exact EDI bytes/rights not established|
+| ZooplanktonDensityCurrent |434b2f73803b9d3d8088cd094cf46cca|knb-lter-pal.199.7|matching description; exact EDI bytes/rights not established|
+| CruiseChlorophyll |585ba08c3ab00f7d36f3756bb8e7f79b|knb-lter-pal.24.11|2019 vs 2020 title coverage discrepancy; verify actual source snapshot relationship|
+| CruisePrimaryProduction |a1aed6631a1e1c2b4a09aad0b352c526|knb-lter-pal.127.8|DOI registers station field-season dataset; not a verified citation for cruise CSV|
+| CruiseCTDProfiles |none in original metadata|not verified|datatable 273; candidate 12276fbc0d68568177702aed0d4b44bc not assumed identical|
+
+Primary-production source correction: the frozen source is the actual CruisePrimaryProduction.csv, datatable 41, SHA256 56c1df8a81ff07ad47dac3fd8e82aceb5216d6f4bb155de7a2e21e318c16a215 (primary_production_bridge/RESULT.md). Its advertised DOI is a station dataset; original StationPrimaryProduction metadata advertises ebcb487ac6f6c616f0230216367991ef, which Lohmann et al. (doi:10.1002/lno.12453) cite as a cruise dataset. This suggests cross-linked metadata, not confirmed source identity. Do not use the incorrect DOI as final citation or silently substitute the candidate or newer version. StationPrimaryProduction was not analyzed. Numerical analysis is unchanged. This audit supersedes any earlier description of the advertised DOI as a verified cruise dataset citation. Correct exact provider/revision/byte linkage remains a hold.
+
+SWARM penguin directory http://modata.ceoe.udel.edu/public/Antarctica_2020/SWARM_Penguin_CSVs/ re-accessed metadata-only, index SHA256 37b6cd8194e7cfbb3dd1ba075edf103478e2a16b5d5a03788698e3a8d1d01983; no licence or README link found. Publication licence of Veatch et al. 2025 does not establish separate CSV rights. Hold raw CSV and relevant Palmer tag-derived supplemental outputs for public redistribution review. Signy TDR remains separate OGL evidence. An unsent permission inquiry draft is included in the private companion. No provider contacted, no approval assumed.
+
+## Preserved inputs and integrated author-review bundle
+
+- mina_v011_climate_replay_inputs.zip, 221,788,199 bytes, SHA256 b3ad34be87450cafa8d925af7d8833441c9f7ca06748992cfcec5c54200f2876. Exactly 73 original ZIPs: 27 surface, 27 annual variance, 13 regional depth, three additional distinct local depth archives, shared regional geometry and two source-metadata archives. All original ZIP SHA256s, ZIP integrity, 371 internal member hashes passed. Original filenames and aliases retained; 77 total outer members including manifest, README, QA and verifier. Extracted climate fields and derived geometry, not original global CMIP6 files. No raw animal tracks, envelopes or Palmer biological observations included. This is a private preservation copy, not public permission clearance or permanent storage.
+- mina_v011_author_review_package.zip, 15,677,880 bytes, 82 members, SHA256 2414939948e0c46650f393dc171d50a47ac72e91238db14fb6000ed2582c4412. Exact scientific manuscript and source snapshot e90393a417bc25e5897d8a8b78730ca817ff3444 (run 49073785523; artifact 16658987740, SHA256 cdf8af9a9ab7755620096cad938c5763f73ccd9adf6266cbdc366ecff90e3fd0). Old v0.10 retained, v0.11 main and bridge included. All 81 files in manifest, 15 nested archive pins, 81 CMIP6 experiment citations and 321 used-version mappings checked. All ten PNGs re-rendered pixel-identically and ten SVGs regenerated in the original rendering environment from saved derived inputs. No raw animal records or full original climate arrays in this companion. Figure 2e/S3/S4 are archived-summary panels; Fig S5 primary SD1 only. Includes source audit, original metadata crosswalk and unsent permission inquiry. Delivered separately to user; not committed binary or publicly deposited.
+
+Remaining gates: original source rights/versions, correction of unresolved LTER citations, full sensitivity and raw source retrieval, code licence, overlap, author approval and permanent DOI archive. No new data licence assigned.
