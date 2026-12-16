@@ -1,0 +1,2 @@
+# Follow-up sensitivity, after paired results
+Twelve of 26 contributing Adélie records are at the 100 km ceiling. Compare a 25% increase in each dimension separately for records starting at or below 80 km and 80 m, with and without flagged records. Also assess records below both 100 limits, records available on all tiles and deployments whose baseline search contains at least two distinct native cells per model. Equal proportional expansion does not imply equal energetic costs, water volumes, native grid counts or accessibility.
