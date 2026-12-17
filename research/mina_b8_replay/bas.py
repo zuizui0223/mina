@@ -13,12 +13,18 @@ collections = {
 
 def get(k):
     url = 'https://ramadda.data.bas.ac.uk/repository/entry/show?entryid='+collections[k]+'&output=zip.tree'
-    subprocess.run(['curl','-fsSL','--retry','3','--max-time','600',url,'-o','raw/'+k+'.zip'],check=True)
+    print('Fetching BAS collection', k, flush=True)
+    target = Path('raw', k+'.zip')
+    subprocess.run(['curl','-fsSL','--connect-timeout','15','--speed-limit','1024',
+                    '--speed-time','45','--retry','2','--max-time','240',url,'-o',str(target)],check=True)
+    print('Received', k, target.stat().st_size, 'bytes', flush=True)
 
-if '--offline' not in sys.argv:
+if '--collections' in sys.argv:
     with cf.ThreadPoolExecutor(3) as pool:
         list(pool.map(get,collections))
-    subprocess.run([sys.executable,'bio/work/fetch.py'],check=True)
+    sys.exit(0)
+if '--offline' not in sys.argv:
+    raise SystemExit('Specify --collections or --offline')
 
 expected = dict(list(csv.reader(open('bio/sources.csv')))[1:])
 seen = set()

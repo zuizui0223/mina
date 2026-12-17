@@ -19,5 +19,7 @@ out['trips'] = x.trip.nunique()
 out['tile_trip_pairs'] = len(x)//26
 out['tiles'] = x.tile.nunique()
 np.testing.assert_allclose(out.loc[['onlyH','shared'],'loss_pp'],[.129596,.021495],atol=1e-6,rtol=0)
+assert (x.dep.nunique(), x.trip.nunique(), len(x)//26, x.tile.nunique()) == (14,21,1205,90)
+np.testing.assert_allclose(out.loc[['onlyH','shared'],'fixed_pct'],[25.846114,2.984210],atol=1e-6,rtol=0)
 out.to_csv('results/paired_radius.csv')
 print(out.to_string())

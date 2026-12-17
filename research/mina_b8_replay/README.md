@@ -8,7 +8,9 @@ bash research/mina_b8_replay/setup.sh
 cd test8
 D=../research/mina_b8_replay
 python "$D/climate.py" /path/to/mina_v011_climate_replay_inputs.zip
-python "$D/bas.py"
+python "$D/bas.py" --collections
+python ../research/mina_b8_replay/pressure.py
+python "$D/bas.py" --offline
 python bio/tracks.py a g
 python bio/chinstrap.py
 OPENBLAS_NUM_THREADS=1 bash "$D/run.sh"
@@ -17,7 +19,7 @@ OPENBLAS_NUM_THREADS=1 bash "$D/run.sh"
 Without a local ZIP, climate.py requires GH_TOKEN with Actions read access
 to the original repository while artifacts remain available. Each nested ZIP
 is checked against the preservation manifest. For offline BAS replay put the
-five ZIPs and sic directory under test8/raw and pass --offline to bas.py.
+five ZIPs and sic directory under test8/raw and skip both fetch commands, retaining the --offline verification.
 Metadata are read from GPS collections. The TDR collections include different
 same-named metadata that tracks.py does not use.
 
