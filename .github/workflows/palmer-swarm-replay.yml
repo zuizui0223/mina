@@ -1,0 +1,42 @@
+name: Palmer krill and hydrography replay
+'on':
+  workflow_dispatch:
+  push:
+    branches: [analysis/mina-depth-geography-20261216, main, master]
+    paths:
+      - '.github/workflows/palmer-swarm-replay.yml'
+      - 'research/palmer_swarm_replay/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: /research/palmer_swarm_replay/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependencies
+        run: 'python -m pip install --only-binary=:all: -r research/palmer_swarm_replay/requirements.txt'
+      - name: Download and verify public inputs and recompute all comparisons
+        run: python research/palmer_swarm_replay/replay.py
+      - name: Verify against reference and repeat without network
+        run: |
+          python research/palmer_swarm_replay/verify.py results
+          python research/palmer_swarm_replay/replay.py --offline --output repeat
+          diff -ru results repeat
+          echo '### Palmer 2020 | matched detections, no capture or absence inference' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat results/result.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: palmer-swarm-replay
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
