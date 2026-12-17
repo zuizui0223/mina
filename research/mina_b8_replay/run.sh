@@ -11,3 +11,4 @@ python trips/analyze.py
 python trips/restrict.py
 python trips/check.py
 python ../research/mina_b8_replay/verify.py
+python ../research/mina_b8_replay/paired.py

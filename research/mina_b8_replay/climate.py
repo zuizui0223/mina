@@ -19,4 +19,4 @@ with zipfile.ZipFile("climate.zip", "w") as out:
             data = req.stdout
         if len(data)!=int(row["bytes"]) or hashlib.sha256(data).hexdigest()!=row["sha256"]:
             raise ValueError("Input changed: "+name)
-        out.writestr(name, data)
+        out.writestr(zipfile.ZipInfo(name), data)

@@ -36,3 +36,22 @@ The trip column measures the fraction of that weighted mismatch recoverable
 at the excursion's tenth-deepest dive, keeping deployment radius fixed.
 The restricted table also limits radius to that excursion's observed extent.
 Excursions do not establish prey capture or breeding success.
+
+## Archive recovery and paired radius comparison
+
+For recovery after upstream artifact expiry, the optional repository secret
+MINA_B8_ARCHIVE_URL selects an HTTPS download of the preserved ZIP instead
+of artifact IDs. Supply a direct, short-lived read URL from trusted private
+storage only on a trusted branch. No storage is provisioned here. If unset,
+the existing artifact route is used. The workflow verifies all 15 member
+sizes and SHA-256 digests and repacks the verified subset a second time
+without network access, requiring byte identity. It never uploads climate
+inputs. The BAS download remains independent. For local recovery use the
+file argument documented above.
+
+Compare the two columns in paired_radius.csv for the effect of narrowing
+the radius at the same dive threshold. This holds 1,205 eligible tile-trip
+pairs fixed across 13 models (21 excursions from 14 deployments, with
+coverage varying by tile). The full 33-excursion result in main.csv uses
+a different sample. Their difference conflates the radius restriction and
+the change in coverage. Neither sample identifies breeding outcomes.
