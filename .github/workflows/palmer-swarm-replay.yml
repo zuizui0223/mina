@@ -1,8 +1,11 @@
 name: Palmer krill and hydrography replay
-'on':
+on:
   workflow_dispatch:
   push:
-    branches: [analysis/mina-depth-geography-20261216, main, master]
+    branches:
+      - 'analysis/mina-depth-geography-20261216'
+      - 'main'
+      - 'master'
     paths:
       - '.github/workflows/palmer-swarm-replay.yml'
       - 'research/palmer_swarm_replay/**'

@@ -88,6 +88,13 @@ def run(root,out):
  if n<2:raise ValueError('Insufficient support')
  loo=(primary.difference.sum()-primary.difference)/(n-1)
  stats=dict(filtered=len(k),matched=sum(map(len,matched.values())),dates=n,positive_dates=int((primary.difference>0).sum()),loo_min=float(loo.min()),loo_max=float(loo.max()),**{c:float(primary[c].mean()) for c in ['observed','expected','conditional','difference']},**{c:int(v) for c,v in support.query('offset==0').sum(numeric_only=True).items() if c!='offset'})
+ counts=support.query('offset==0')[['date','deeper_profiles','deeper_detections']]
+ diag=primary.merge(counts,on='date',validate='one_to_one')
+ diag['omission_difference']=(diag.difference.sum()-diag.difference)/(n-1)
+ diag.to_csv(out/'influence.csv',index=False)
+ stats['days_multiple_profiles']=int((diag.deeper_profiles>=2).sum())
+ stats['difference_multiple_profiles']=float(diag.loc[diag.deeper_profiles>=2,'difference'].mean())
+ stats['max_daily_deeper_count']=int(diag.deeper_detections.max())
  (out/'result.json').write_text(json.dumps(stats,indent=2)+'\n')
  print(json.dumps(stats,indent=2))
 if __name__=='__main__':
