@@ -1,0 +1,3 @@
+# Signy camera analysis, defined before reading the observations
+
+Use the 770 dives from Manco, Lang and Trathan (2022), DOI 10.5061/dryad.x69p8czmk. Use the observed video outcome and positive estimated number caught. Do not equate encounters with captures. For event depths, report confirmed captures at 40 ≤ depth < 50 m. If the file only reports maximum dive depth, tabulate positive dives among maxima in this band and label event depth unresolved. Give bird counts if identifiable, separate missing values and report sensitivity to single birds. No inferential test, no prediction-derived labels and no replacement of the Signy A analysis.

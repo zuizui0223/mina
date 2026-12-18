@@ -1,0 +1,28 @@
+name: Signy camera 770
+on:
+  push:
+    paths:
+      - '.github/workflows/signy-camera.yml'
+      - 'research/signy_camera/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  camera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: research/signy_camera
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/signy_camera
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check release and retrieve source
+        env:
+          DRYAD_TOKEN: ${{ secrets.DRYAD_TOKEN }}
+        run: python source.py
