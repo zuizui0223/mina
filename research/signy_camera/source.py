@@ -1,28 +1,33 @@
-import json,hashlib,os,subprocess
+"""Use publisher-pinned release 182572, or a byte-identical authorised copy."""
+import hashlib,os,subprocess,tempfile
 from pathlib import Path
-from urllib.request import urlopen
-base='https://datadryad.org/api/v2'
-def meta(path):
-    with urlopen(base+path,timeout=40) as resp:
-        return json.load(resp)
-d=meta('/datasets/doi%3A10.5061%2Fdryad.x69p8czmk')
-print(d['title'],d['_links']['stash:version'])
-v=d['_links']['stash:version']['href'].split('/')[-1]
-files=meta('/versions/'+v+'/files')['_embedded']['stash:files']
-assert {f['path'] for f in files}=={'ChinstrapForagingDiveOutcomesVariables.csv','README_file.txt'}
-for f in files:
-    print({k:f.get(k) for k in ['path','size','digest','digestType','description','id']},flush=True)
-    print(f['_links']['self'])
-    dest=Path(f['path'])
-    if not dest.exists():
-        token=os.getenv('DRYAD_TOKEN')
-        args=['curl','-sSL','--max-time','60','--proto','=https','-w','%{http_code}','-o',str(dest)]
-        if token:args+=['-H','Authorization: Bearer '+token]
-        status=subprocess.check_output(args+[base+'/files/'+f['_links']['self']['href'].split('/')[-1]+'/download'],text=True)
-        print(dest,status,flush=True)
-        if status!='200':
-            dest.unlink(missing_ok=True)
-            continue
-    print(dest.stat().st_size,hashlib.sha256(dest.read_bytes()).hexdigest())
-    if dest.suffix=='.csv':print(dest.read_bytes().splitlines()[0][:500])
-    assert dest.stat().st_size==f['size'] and hashlib.sha256(dest.read_bytes()).hexdigest()==f['digest']
+files=[
+ ('ChinstrapForagingDiveOutcomesVariables.csv',1555935,'1b3e9a5fde9c08fd691bef4ffdff94346bf2e0aee047dd3368fb5e4cafb5ccfe'),
+ ('README_file.txt',1555936,'3c2b378ff3759e8e6ccb30030739a74bb5456a88e369b6b7cad2ab3cb1d307dc')]
+def fetch():
+    blocked=[]
+    for name,num,sha in files:
+        dest=Path(name)
+        if not dest.exists():
+            token=os.getenv('DRYAD_TOKEN')
+            args=['curl','-fsSL','--max-time','90','--retry','2','--proto','=https','-w','%{http_code}']
+            if token: args+=['-H','Authorization: Bearer '+token]
+            with tempfile.TemporaryDirectory() as td:
+                f=Path(td)/'input'
+                r=subprocess.run(args+['-o',str(f),f'https://datadryad.org/api/v2/files/{num}/download'],capture_output=True,text=True)
+                if r.stdout in ('401','403'):
+                    print(name,r.stdout)
+                    blocked.append(name)
+                    continue
+                r.check_returncode()
+                data=f.read_bytes()
+        else:data=dest.read_bytes()
+        if hashlib.sha256(data).hexdigest()!=sha:raise ValueError('SHA-256 mismatch '+name)
+        if not dest.exists():dest.write_bytes(data)
+        print('Verified',name,sha)
+    if blocked:
+        msg='Dryad login required. No empirical result. Set DRYAD_TOKEN or supply verified release files.'
+        if os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:print(msg,file=out)
+        raise SystemExit(msg)
+if __name__=='__main__':fetch()

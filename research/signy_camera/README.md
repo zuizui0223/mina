@@ -1,0 +1,7 @@
+# Signy camera 770 | conditional replay
+
+[Source](https://doi.org/10.5061/dryad.x69p8czmk) — Manco, Lang & Trathan (2022), Dryad version 182572. [Paper](https://doi.org/10.1093/beheco/arac066). See PLAN.md. The publisher confirmed the two file digests. Anonymous downloads returned HTTP 401. Column names, observed responses and event-depth availability remain unverified. No empirical result accompanies this commit.
+
+On a trusted branch use a short-lived Dryad bearer token in the DRYAD_TOKEN Actions secret, then rerun the workflow. Alternatively put both original files beside source.py locally. Do not put login details into code, chat or issues. Run python test_camera.py and python analyse.py in this directory with Python 3.12. Without authenticated source files the CI summary marks the analysis blocked and skips empirical steps. A successful synthetic job alone is not evidence.
+
+Before interpreting output, verify column meanings and units against README_file.txt. If necessary set MAX_DEPTH (metres), CAPTURES (per-dive observed estimated count), OUTCOME (encounter category), BIRD (identifier) and EVENT_DEPTH (only if a capture depth is documented) to exact field names after reviewing the dictionary. Unrecognised required fields stop the run. Multi-event fields require a separate parser. The event count in aggregate.json counts qualifying rows, not individual prey. Never interpret a positive count in a 40–50 m maximum-depth dive as proof of capture at that depth. Missing counts remain missing. No-encounter labels are not automatically recoded to zero.

@@ -22,7 +22,27 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Check release and retrieve source
+      - name: Synthetic boundary, missing count, unit and event tests
+        run: python test_camera.py
+      - name: Check Dryad access
+        id: access
         env:
           DRYAD_TOKEN: ${{ secrets.DRYAD_TOKEN }}
-        run: python source.py
+        run: |
+          if [[ -z "$DRYAD_TOKEN" && ! -f ChinstrapForagingDiveOutcomesVariables.csv ]]; then
+            echo "BLOCKED • Dryad login required. No observations analysed." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::No Dryad token or supplied files. Only synthetic tests ran."
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            python source.py
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Summarise verified camera data
+        if: steps.access.outputs.ready == 'yes'
+        run: python analyse.py
+      - uses: actions/upload-artifact@v4
+        if: steps.access.outputs.ready == 'yes'
+        with:
+          name: camera-aggregate
+          path: research/signy_camera/aggregate.json
+          if-no-files-found: error
