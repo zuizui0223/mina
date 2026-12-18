@@ -1,39 +1,13 @@
-"""Retrieve BCO-DMO 949922 v1, with a hash-pinned prior ingest as fallback."""
+"""BCO-DMO 949922 v1 and 916046 v1, original files."""
+import hashlib
 from pathlib import Path
-import os, hashlib, subprocess, json, io, zipfile
+import subprocess
 
-def read(url, auth=False):
-    args = ['curl','-fsSL','--max-time','60','--retry','1']
-    if auth:
-        args += ['-H','Authorization: Bearer '+os.environ['GH_TOKEN']]
-    return subprocess.run(args+[url],capture_output=True).stdout
-
-def check(data):
-    if hashlib.sha256(data).hexdigest() == '18a1baaa95776638850605c5ec718acc18fd2948e7c55839b5cead2953598c36':
-        Path('krill.csv').write_bytes(data)
-        print('Verified BCO-DMO 949922 v1')
-        raise SystemExit(0)
-
-if Path('krill.csv').exists():
-    check(Path('krill.csv').read_bytes())
-for url in ['https://datadocs.bco-dmo.org/file/949922/1/949922_v1_ek80krill.csv',
-            'https://datadocs.bco-dmo.org/file/949922/1/949922_v1_ek80krill.csv?download=1',
-            'https://erddap.bco-dmo.org/erddap/files/bcodmo_dataset_949922_v1/949922_v1_ek80krill.csv']:
-    check(read(url))
-api = 'https://api.github.com/repos/zuizui0223/mina/actions/artifacts'
-if os.getenv('GH_TOKEN'):
-    for page in range(1,16):
-        entries=json.loads(read(api+f'?per_page=100&page={page}',True) or b'{}').get('artifacts',[])
-        for a in entries:
-            if not any(k in a['name'].lower() for k in ['swarm','krill','acoustic']):
-                continue
-            print(a['name'],a['id'])
-            if not a['expired'] and a['size_in_bytes']<30000000:
-                data=read(api+'/'+str(a['id'])+'/zip',True)
-                if zipfile.is_zipfile(io.BytesIO(data)):
-                    with zipfile.ZipFile(io.BytesIO(data)) as z:
-                        for name in z.namelist():
-                            if name.endswith(('krill.csv','ek80krill.csv')):
-                                check(z.read(name))
-        if len(entries)<100: break
-raise RuntimeError('Supply the original 949922_v1_ek80krill.csv as krill.csv')
+for name, path, digest in [
+ ('krill.csv','949922/file/6YNZ87mholJX8K/949922_v1_ek80krill.csv','18a1baaa95776638850605c5ec718acc18fd2948e7c55839b5cead2953598c36'),
+ ('acrobat.nc','916046/file/OJR8PoXIDZAPq/swarm2020_acrobat.nc','3ebe4fa73eb1935fe6aca6d034bf684d9848c0fda03a79f6034e0d1ad4426cc7')]:
+    if not Path(name).exists():
+        subprocess.run(['curl','-fsSL','--max-time','90','--retry','2','-o',name,
+                        'https://datadocs.bco-dmo.org/dataset/'+path],check=True)
+    if hashlib.sha256(Path(name).read_bytes()).hexdigest()!=digest:
+        raise ValueError(name)
