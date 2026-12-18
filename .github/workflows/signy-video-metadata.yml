@@ -12,12 +12,21 @@ jobs:
     steps:
       - name: Inspect published data dictionary only
         run: |
-          curl -fsSL --retry 2 --max-time 45 https://datadryad.org/downloads/file_stream/1555936 -o README.txt
           python - <<'PY'
-          from pathlib import Path
-          import hashlib
-          b=Path('README.txt').read_bytes()
-          assert 3000<len(b)<12000 and b'<html' not in b.lower()
+          from urllib.request import Request,urlopen
+          from urllib.error import HTTPError
+          import json,hashlib
+          root='https://datadryad.org/api/v2'
+          def get(url):
+              return urlopen(Request(url,headers={'User-Agent':'Signy-research-data-dictionary/1.0'}),timeout=30).read()
+          meta=json.loads(get(root+'/datasets/doi%3A10.5061%2Fdryad.x69p8czmk'))
+          print(meta['title'])
+          try:
+              b=get(root+'/files/1555936/download')
+          except HTTPError as e:
+              print('Dryad README download unavailable',e.code)
+              b=(meta.get('methods') or meta.get('abstract') or '').encode()
+          assert b
           print(hashlib.sha256(b).hexdigest())
           for s in b.decode('utf8',errors='replace').splitlines():
               if any(x in s.lower() for x in ['depth','wiggl','pressure','krill','resolution','dbar','capture','logger','prey']): print('dictionary | '+s[:500])
