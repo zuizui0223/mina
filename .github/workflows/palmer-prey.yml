@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/palmer-prey.yml'
       - 'research/palmer_vertical/**'
+      - 'manuscript/GCB-05/**'
+      - 'research/gcb04_vertical/**'
   workflow_dispatch:
 permissions:
   actions: read
@@ -22,10 +24,13 @@ jobs:
           sparse-checkout: |
             research/palmer_vertical
             research/gcb04_vertical
+            manuscript/GCB-05
             .github/workflows
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Verify draft 05 checksums
+        run: cd ../../manuscript/GCB-05 && sha256sum -c SHA256SUMS
       - name: Verify original BCO-DMO files
         run: python source.py
       - name: Verify Figure 2 climate archives
@@ -43,10 +48,11 @@ jobs:
           fi
       - name: Recompute model and acoustic profiles and paired CTD contrasts
         run: |
-          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2
+          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2 matplotlib==3.10.8
           python levels.py
           python compare.py
           python ctd.py
+          python palmer_plot.py
           cp README.md results/
           echo "$GITHUB_SHA" > results/commit.txt
           cat README.md >> "$GITHUB_STEP_SUMMARY"
