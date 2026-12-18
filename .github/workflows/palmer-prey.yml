@@ -1,0 +1,35 @@
+name: Palmer prey vertical structure
+on:
+  push:
+    paths:
+      - '.github/workflows/palmer-prey.yml'
+      - 'research/palmer_vertical/**'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  vertical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/palmer_vertical
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/palmer_vertical
+            research/gcb04_vertical
+            .github/workflows
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check published EK80 observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -hiE '949922|swarm2020' ../../.github/workflows/* | head -15 || true
+          python source.py
+          head -1 krill.csv
