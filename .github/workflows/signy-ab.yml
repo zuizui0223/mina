@@ -38,6 +38,23 @@ jobs:
       - name: Record metadata and cadence before outcomes
         working-directory: test8
         run: python ../research/signy_ab/inventory.py
+      - name: Verify baseline and run gated analysis A
+        working-directory: test8
+        run: |
+          cp ../research/signy_ab/{events.py,verified.csv,test_events.py} .
+          python test_events.py
+          python ../research/signy_band/check.py
+          python ../research/signy_ab/build.py
+          python evaluate.py
+          cat status.txt >> "$GITHUB_STEP_SUMMARY"
+          cat cascade.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signy-A-coverage
+          path: |
+            test8/status.txt
+            test8/cascade.csv
+            test8/band.csv
   access:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -49,7 +66,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install -q copernicusmarine==2.2.5
+      - run: python -m pip install -q copernicusmarine==2.2.5 h5py netCDF4
       - name: Check GLORYS daily mixed layer access
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
