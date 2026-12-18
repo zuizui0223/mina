@@ -1,6 +1,6 @@
 # Vertical ocean structure shapes how much familiar water breeding penguins can reach
 
-Global Change Biology • Author review 06 • 18 December 2026 • [Previous draft](../GCB-05/)
+Global Change Biology • Submission candidate 06 • 18 December 2026 • [Original draft 06](https://github.com/zuizui0223/mina/tree/review/gcb-06/manuscript/GCB-06)
 
 | Document | PDF | Editable |
 |---|---|---|
@@ -23,3 +23,9 @@ Run sha256sum -c SHA256SUMS here. From replay/ run python plot6.py with the depe
 * [Physical supplement](../GCB-02/support/v0.23/mina_v023_supporting_information.pdf)
 
 Original climate archives are required for a full replay. Confirm author details, disclosures, permissions and permanent archiving before submission.
+
+## Candidate freeze
+
+The abstract and letter report 16.6% as the mean daily share of detections. The pooled share is 650/4,007 (16.2%). The 40 to <50 m band is a post hoc comparison. Across the 38 areas all 13 models favoured deeper-only recovery over shallower-only recovery. Around Palmer the most frequent 10 m interval depends on model weighting.
+
+Run python check.py from audit/ for the sensitivity checks. daily.csv comes from the Palmer replay. depths.csv sums mass from Palmer levels.csv by scenario, model and target level. direction.csv averages the regional replay over 38 tiles at 100 km under SSP5-8.5. The pooled distribution weights each recovered combination according to its original tile, month and model weight. The alternative averages conditional depth distributions across the 12 models with positive recovery. The model with zero recovery has no conditional distribution. Omission ranges describe sensitivity, not confidence intervals.
