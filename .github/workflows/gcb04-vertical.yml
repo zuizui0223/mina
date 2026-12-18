@@ -1,0 +1,58 @@
+name: GCB 04 vertical replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gcb04-vertical.yml'
+      - 'research/gcb04_vertical/**'
+      - 'manuscript/GCB-04/**'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: research/gcb04_vertical
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/gcb04_vertical
+            manuscript/GCB-04
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check document integrity
+        run: |
+          (cd ../../manuscript/GCB-04 && sha256sum -c SHA256SUMS)
+          mkdir results
+      - name: Verify geometry and 13 native depth archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRESERVED_URL: ${{ secrets.MINA_B8_ARCHIVE_URL }}
+        run: |
+          if [[ -n "$PRESERVED_URL" ]]; then
+            trap 'rm -f preserved.zip' EXIT
+            curl -q -fsL --proto '=https' --retry 2 --max-time 600 --max-filesize 300000000 -o preserved.zip -- "$PRESERVED_URL"
+            python fetch.py preserved.zip
+          else
+            python fetch.py
+          fi
+      - name: Recompute and verify Figure 2
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2
+          python replay.py
+          python verify.py
+          cp recomputed.csv models.csv summary.csv receipt.md archives.csv results/
+          echo "$GITHUB_SHA" > results/commit.txt
+          python -m pip freeze > results/environment.txt
+          cat receipt.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb04-vertical-replay
+          path: research/gcb04_vertical/results/
+          if-no-files-found: error

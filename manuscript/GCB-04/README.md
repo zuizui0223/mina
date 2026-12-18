@@ -15,6 +15,8 @@ Main text page 8 and Figure 2 (page 17) connect depth and behaviour. Original fi
 
 The 38-tile fixed-layer comparison and 90-tile deployment-limit analysis have different denominators. Under SSP5-8.5 at 100 km, 99.926% of recovered reference mass matched only deeper. The weighted mean minimum absolute offset was 20.952 m. Among all references, 11.14% versus 0.03% recovered exclusively at the adjacent lower versus upper layer. The cooler and saltier share of 99.87% applies to selected lower-only matches in this adjacent-layer analysis.
 
+[Figure 2 replay](../../research/gcb04_vertical/) recomputes the full 3,952-row grid in [GitHub Actions](../../.github/workflows/gcb04-vertical.yml) and checks the vertical results above. See the workflow summary and downloadable tables for each successful run.
+
 Run sha256sum -c SHA256SUMS in this folder. The local check_vertical.py audit uses the original author B directory (including run.py, input and out) and mina_v011_climate_replay_inputs.zip in the working directory. These restricted inputs are not bundled. The audit checks the 494 model–tile recovery fractions against the archived table and recalculates the weighted offset. It is separate from the [Ross Sea replay](../../research/crozier_ross_20261218/replay/).
 
 Resolve author declarations, licence and archive arrangements before submission.
