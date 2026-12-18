@@ -1,0 +1,24 @@
+name: Signy camera study documentation
+on:
+  push:
+    paths:
+      - '.github/workflows/signy-video-metadata.yml'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Inspect published data dictionary only
+        run: |
+          curl -fsSL --retry 2 --max-time 45 https://datadryad.org/downloads/file_stream/1555936 -o README.txt
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          b=Path('README.txt').read_bytes()
+          assert 3000<len(b)<12000 and b'<html' not in b.lower()
+          print(hashlib.sha256(b).hexdigest())
+          for s in b.decode('utf8',errors='replace').splitlines():
+              if any(x in s.lower() for x in ['depth','wiggl','pressure','krill','resolution','dbar','capture','logger','prey']): print('dictionary | '+s[:500])
+          PY
