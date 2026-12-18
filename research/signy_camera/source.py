@@ -18,10 +18,11 @@ for f in files:
         token=os.getenv('DRYAD_TOKEN')
         args=['curl','-sSL','--max-time','60','--proto','=https','-w','%{http_code}','-o',str(dest)]
         if token:args+=['-H','Authorization: Bearer '+token]
-        status=subprocess.check_output(args+[base+'/files/'+str(f['id'])+'/download'],text=True)
+        status=subprocess.check_output(args+[base+'/files/'+f['_links']['self']['href'].split('/')[-1]+'/download'],text=True)
         print(dest,status,flush=True)
         if status!='200':
             dest.unlink(missing_ok=True)
             continue
     print(dest.stat().st_size,hashlib.sha256(dest.read_bytes()).hexdigest())
     if dest.suffix=='.csv':print(dest.read_bytes().splitlines()[0][:500])
+    assert dest.stat().st_size==f['size'] and hashlib.sha256(dest.read_bytes()).hexdigest()==f['digest']
