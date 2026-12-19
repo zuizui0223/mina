@@ -1,0 +1,64 @@
+name: Signy B GDEX coverage
+on:
+  push:
+    paths:
+      - '.github/workflows/signy-b-gdex.yml'
+      - 'research/signy_gdex/audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/signy_band
+            research/signy_b_coverage
+            research/signy_gdex
+            research/signy_daily
+            research/signy_ab
+            research/mina_b8_replay
+            research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/depth_geography_20261216/biology
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare B.8 readers
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 pyproj==3.7.2
+          mkdir -p test8/{raw/sic,bio}
+          cp research/mina_b8_replay/sources.csv test8/bio/
+          cp research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/depth_geography_20261216/biology/tracks.py test8/bio/
+      - name: Retrieve BAS data and verify checksums
+        working-directory: test8
+        run: |
+          python ../research/mina_b8_replay/bas.py --collections
+          python ../research/mina_b8_replay/pressure.py
+          python ../research/mina_b8_replay/bas.py --offline
+      - name: Record metadata and cadence before outcomes
+        working-directory: test8
+        run: python ../research/signy_ab/inventory.py
+      - name: Reproduce baseline and evaluate potential daily support
+        working-directory: test8
+        run: |
+          python ../research/signy_band/check.py
+          cp ../research/signy_b_coverage/coverage_check.py .
+          cp ../research/signy_gdex/audit.py ../research/signy_daily/model.py .
+          sed -i '/^    rows=\[\]/i\    import audit; audit.main(raw)' coverage_check.py
+          python coverage_check.py
+          cat gdex_counts.txt >> "$GITHUB_STEP_SUMMARY"
+          cat decision.txt >> "$GITHUB_STEP_SUMMARY"
+          sha256sum bio/sources.csv coverage_check.py band.csv coverage.csv > verification.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signy-b-coverage
+          path: |
+            test8/coverage.csv
+            test8/decision.txt
+            test8/verification.txt
+            test8/band.csv
+            test8/gdex_counts.txt
+            test8/gdex_manifest.csv

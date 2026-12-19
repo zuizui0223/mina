@@ -1,0 +1,1 @@
+20 December 2026. Supplementary feasibility check using NCAR GDEX d010049 (10.5065/3NSD-QP06). Treat daily records as supplied for a conditional support count only. No B slope, outcome summaries or product substitution. Check public daily attributes, centre coordinates, timestamps and checksums. Exact identity to CMEMS 202311 and source clock basis remain unverified.
