@@ -37,7 +37,7 @@ jobs:
                       if k.lower().endswith(('txt','md','html','csv')) and not k.lower().endswith(('_gps.csv','_tdr.csv')):
                           data=z.read(k).decode(errors='replace')
                           print(k,data.splitlines()[0][:350] if data else '',re.findall('.{0,70}(?:UTC|GMT|time zone|time offset).{0,80}',data,re.I)[:3])
-          PY
                   print(counts.most_common(8))
                   assert counts
               else: raise RuntimeError('archive not verified')
+          PY
