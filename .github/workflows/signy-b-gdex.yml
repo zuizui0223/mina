@@ -29,7 +29,7 @@ jobs:
           python-version: '3.12'
       - name: Prepare B.8 readers
         run: |
-          python -m pip install numpy==2.3.5 pandas==2.2.3 pyproj==3.7.2 xarray==2025.10.1
+          python -m pip install numpy==2.3.5 pandas==2.2.3 pyproj==3.7.2 xarray==2025.10.1 netCDF4==1.7.3
           python research/signy_daily/test_b.py
           mkdir -p test8/{raw/sic,bio}
           cp research/mina_b8_replay/sources.csv test8/bio/
