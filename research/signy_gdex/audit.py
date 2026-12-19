@@ -90,3 +90,4 @@ def main(raw):
         out.append(str(y)+' '+str(summary([r for r in wet if r[1]==y])))
     print(*out,sep='\n')
     Path('gdex_counts.txt').write_text('\n'.join(out)+'\n')
+    return ys,xs,ocean,wet
