@@ -1,0 +1,15 @@
+name: GLORYS GDEX access check
+on:
+  push:
+    paths: ['.github/workflows/glorys-gdex.yml','research/signy_gdex/check.py']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/signy_gdex
+      - run: python research/signy_gdex/check.py
