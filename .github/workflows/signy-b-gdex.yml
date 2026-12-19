@@ -32,10 +32,16 @@ jobs:
           mkdir -p test8/{raw/sic,bio}
           cp research/mina_b8_replay/sources.csv test8/bio/
           cp research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/depth_geography_20261216/biology/tracks.py test8/bio/
+      - name: Validate daily decoder
+        working-directory: test8
+        run: |
+          cp ../research/signy_b_coverage/coverage_check.py .
+          cp ../research/signy_gdex/audit.py ../research/signy_daily/model.py .
+          python -c 'import audit; audit.fetch((17881,"mercatorglorys12v1_gl12_mean_20181216_R20181219.nc"))'
       - name: Retrieve BAS data and verify checksums
         working-directory: test8
         run: |
-          python ../research/mina_b8_replay/bas.py --collections
+          python ../research/mina_b8_replay/bas.py --collections || (sleep 10 && python ../research/mina_b8_replay/bas.py --collections)
           python ../research/mina_b8_replay/pressure.py
           python ../research/mina_b8_replay/bas.py --offline
       - name: Record metadata and cadence before outcomes
