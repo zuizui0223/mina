@@ -10,13 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: research/signy_camera
-      - name: Inspect NOAA accession 0239297
+      - name: Check NOAA fields
         run: |
-          for url in https://www.ncei.noaa.gov/data/oceans/archive/arc0183/0239297/1.1/data/0-data/ https://www.ncei.noaa.gov/archive/arc0183/0239297/1.1/data/0-data/ https://www.nodc.noaa.gov/archive/arc0183/0239297/1.1/data/0-data/; do
-            curl -LsS --max-time 25 "$url" -o index.html -w '%{url_effective} %{http_code}\n' || continue
-            grep -Eoi 'href="[^"]+"' index.html | grep -E -i 'csv|txt|/$|/"' | head -50 || true
+          curl -fsSL 'https://www.ncei.noaa.gov/data/oceans/archive/arc0183/0239297/1.1/data/0-data/READ%20ME.txt'
+          url=https://www.ncei.noaa.gov/data/oceans/archive/arc0183/0239297/1.1/data/0-data/RawDive_AnnotatedDive_KrillLength_CSVs/
+          curl -fsSL "$url" | grep -oiE 'href="[^"]+"' | cut -d '"' -f2 | while read f; do
+            echo "$f"
+            if [[ "$f" =~ ^[A-Za-z0-9%_.-]+\.[cC][sS][vV]$ ]]; then
+              curl --retry 2 -fsSL "$url$f" -o tmp.csv
+              sha256sum tmp.csv
+              head -c 400 tmp.csv
+              echo
+            fi
           done
