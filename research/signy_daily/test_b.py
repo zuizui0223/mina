@@ -34,3 +34,28 @@ assert estimate(p.assign(day=i[1:]%40))['status']=='insufficient coverage'
 result=estimate(p)
 assert result['valid']==9999 and np.allclose([result['m_per_10m'],*result['interval'],*result['omit'].values()],3)
 print('Synthetic only: matching, masks, calendar, weights, rank, bootstrap and omissions passed')
+
+# Exercise CF metadata and calendar checks without retrieving any ocean observations.
+import xarray as xr
+import os,tempfile
+from run_b import load
+cwd=os.getcwd()
+with tempfile.TemporaryDirectory() as tmp:
+    try:
+        os.chdir(tmp)
+        ds=xr.Dataset({'mlotst':(('time','latitude','longitude'),np.ones((152,5,5)))},
+            coords={'time':pd.date_range('2011-11-01','2012-03-31'),
+                    'longitude':np.arange(5)/12-46,'latitude':np.arange(5)/12-61})
+        ds.mlotst.attrs.update(units='m',standard_name='ocean_mixed_layer_thickness_defined_by_sigma_theta')
+        ds.to_netcdf('signy2011.nc')
+        assert load(2011,[])[3].shape==(152,5,5)
+        ds.isel(time=slice(1,None)).to_netcdf('signy2011.nc')
+        try:
+            load(2011,[])
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError('missing date accepted')
+    finally:
+        os.chdir(cwd)
+print('Synthetic leap-day NetCDF and missing date checks passed')

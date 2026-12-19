@@ -55,9 +55,16 @@ def run():
         return
     axes=[]
     fields={y:load(y,axes) for y in (2011,2013,2015,2018)}
-    if not Path('../research/signy_daily/utc_evidence.md').is_file():
+    proof=Path('../research/signy_daily/utc_evidence.json')
+    if not proof.is_file():
         print('BLOCKED: source time basis needs documented UTC verification before pairing')
         return
+    evidence=json.loads(proof.read_text())
+    for source in ('gps','tdr','glorys'):
+        item=evidence[source]
+        assert item['time_basis']=='UTC' and item['reference'].startswith('https://')
+        assert item['verification'].strip() and sorted(item['seasons'])==sorted(fields)
+    print('UTC evidence SHA256',hashlib.sha256(proof.read_bytes()).hexdigest())
     df=pd.concat([connect(r,fields[r[1]]) for r in rows],ignore_index=True)
     out=estimate(changes(df))
     print(json.dumps(out,indent=2))
