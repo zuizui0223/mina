@@ -21,7 +21,18 @@ jobs:
           git fetch --depth 1 https://github.com/ChrisOosthuizen/PenguinWiggles.git 54d33724231ad45ab8a0eed0ed41f274935690f3
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "54d33724231ad45ab8a0eed0ed41f274935690f3"
-          du -ah data* || ls
-          head -85 scripts/2.1*
-          grep -iE 'pce|readRDS' scripts/3.1* | head -25
-          which Rscript || true
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+          use-public-rspm: true
+      - name: Audit video fields and depth processing
+        run: |
+          cd /tmp/wiggles
+          du -ah output | head -30 || true
+          sed -n '80,180p' scripts/2.1*
+          grep -inE 'darkvid|exclude|remove|filter\\(|PCE_1hz' scripts/4.1*revision* | head -35
+          Rscript - <<'RS'
+          for (f in c(list.files("output","divedat.rds",full.names=T),list.files("data_processed_1hz",full.names=T)[c(1,40)])){
+            x=readRDS(f);print(f);str(x,max.level=1);print(table(x$PCE_1hz,x$darkvid,useNA="always"))
+          }
+          RS
