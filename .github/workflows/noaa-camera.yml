@@ -14,11 +14,14 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/signy_camera
-      - name: Inventory public video observations by Oosthuizen et al
+      - name: Retrieve public camera study at fixed revision
         run: |
-          git clone -q --depth 1 https://github.com/ChrisOosthuizen/PenguinWiggles.git /tmp/wiggles
+          git init -q /tmp/wiggles
           cd /tmp/wiggles
-          git rev-parse HEAD
-          du -ah --exclude=.git | head -60
-          head -c 1700 README* || true
-          find . -iname '*.csv' | head -15 | while read f; do echo "$f"; head -c 270 "$f"; echo; done
+          git fetch --depth 1 https://github.com/ChrisOosthuizen/PenguinWiggles.git 54d33724231ad45ab8a0eed0ed41f274935690f3
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "54d33724231ad45ab8a0eed0ed41f274935690f3"
+          du -ah data* || ls
+          head -85 scripts/2.1*
+          grep -iE 'pce|readRDS' scripts/3.1* | head -25
+          which Rscript || true
