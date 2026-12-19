@@ -1,0 +1,29 @@
+name: Signy source evidence
+on:
+  push:
+    paths: ['.github/workflows/signy-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect BAS archive documentation and GDEX metadata
+        run: |
+          python - <<'PY'
+          import subprocess,zipfile,re,os
+          from html import unescape
+          def get(url,path):
+              return subprocess.run(['curl','-fsSL','--max-time','150','--retry','1',url,'-o',path]).returncode==0
+          for id in ['8f8ccba5-01af-4b00-8a3b-c3c85b24bf92','da13e049-be2b-4345-bbdd-ab960cb24731']:
+              base='https://ramadda.data.bas.ac.uk/repository/entry/show?entryid='+id
+              if get(base,'index'):
+                  print(list(set(re.findall(r'[\w.-]+\.(?:txt|pdf|docx|xlsx|zip)',open('index').read(),re.I)))[:20])
+              if get(base+'&output=zip.tree','src.zip') and zipfile.is_zipfile('src.zip'):
+                  z=zipfile.ZipFile('src.zip')
+                  print(len(z.namelist()),[k for k in z.namelist() if not k.lower().endswith(('_gps.csv','_tdr.csv'))][:15])
+                  for k in z.namelist():
+                      if k.lower().endswith(('txt','md','html','csv')) and not k.lower().endswith(('_gps.csv','_tdr.csv')):
+                          data=z.read(k).decode(errors='replace')
+                          print(k,data.splitlines()[0][:350] if data else '',re.findall('.{0,70}(?:UTC|GMT|time zone|time offset).{0,80}',data,re.I)[:3])
+          PY
