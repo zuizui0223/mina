@@ -25,14 +25,19 @@ jobs:
         with:
           r-version: '4.5.2'
           use-public-rspm: true
-      - name: Audit video fields and depth processing
+      - name: Verify cohort and visibility
         run: |
           cd /tmp/wiggles
-          du -ah output | head -30 || true
-          sed -n '80,180p' scripts/2.1*
-          grep -inE 'darkvid|exclude|remove|filter\\(|PCE_1hz' scripts/4.1*revision* | head -35
+          grep -inE 'darkvid|exclude|remove|filter\(|readRDS' scripts/4.1*revision* | head -28
+          grep -inE 'darkvid|exclude|remove|filter\(' scripts/3.1*revision* | head -22
           Rscript - <<'RS'
-          for (f in c(list.files("output","divedat.rds",full.names=T),list.files("data_processed_1hz",full.names=T)[c(1,40)])){
-            x=readRDS(f);print(f);str(x,max.level=1);print(table(x$PCE_1hz,x$darkvid,useNA="always"))
-          }
+          for (f in list.files('output','^result_df|^result_all',full.names=T)){
+            y=readRDS(f);print(f);print(dim(y));print(names(y))}
+          x=readRDS('output/divedat.rds')
+          print(length(unique(x$id)));print(sum(x$PCE_1hz)); print(sum(duplicated(x[c('id','date.time')])))
+          for (i in c(30,40,50)){
+            z=subset(x,depth>=i & depth<i+10)
+            print(c(i,nrow(z),sum(z$darkvid>0),sum(z$PCE_1hz)))
+            print(table(z$PCE_1hz,z$darkvid>0))
+            print(tapply(z$PCE_1hz,z$id,sum))}
           RS
