@@ -14,16 +14,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/signy_camera
-      - name: Check NOAA fields
-        run: |
-          curl -fsSL 'https://www.ncei.noaa.gov/data/oceans/archive/arc0183/0239297/1.1/data/0-data/READ%20ME.txt'
-          url=https://www.ncei.noaa.gov/data/oceans/archive/arc0183/0239297/1.1/data/0-data/RawDive_AnnotatedDive_KrillLength_CSVs/
-          curl -fsSL "$url" | grep -oiE 'href="[^"]+"' | cut -d '"' -f2 | while read f; do
-            echo "$f"
-            if [[ "$f" =~ ^[A-Za-z0-9%_.-]+\.[cC][sS][vV]$ ]]; then
-              curl --retry 2 -fsSL "$url$f" -o tmp.csv
-              sha256sum tmp.csv
-              head -c 400 tmp.csv
-              echo
-            fi
-          done
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Analyse NOAA 0239297
+        run: python -u research/signy_camera/noaa.py
