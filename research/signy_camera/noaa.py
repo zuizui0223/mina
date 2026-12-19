@@ -40,7 +40,7 @@ for sex in ['Female', 'Male']:
     for i in range(1, 6):
         reader = fetch(f'Annotated_OBS{i}_{sex}.csv')
         next(reader)
-        rows = [(r[1].strip(), float(r[2]), r[3].strip().lower()) for r in reader if len(r)>=4 and r[2].strip()]
+        rows = [(r[1].strip(), float(r[2]), r[3].strip().lower()) for r in reader if len(r)>=4 and r[2].strip() not in ("","NA")]
         print(sex,i,len(rows),min(x[1] for x in rows),max(x[1] for x in rows),
               Counter(a for t,d,a in rows if 'krill' in a),sum(40<=d<50 and a=='krill' for t,d,a in rows))
         records.append(rows)
