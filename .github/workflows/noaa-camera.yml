@@ -14,8 +14,11 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/signy_camera
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: Analyse NOAA 0239297
-        run: python -u research/signy_camera/noaa.py
+      - name: Inventory public video observations by Oosthuizen et al
+        run: |
+          git clone -q --depth 1 https://github.com/ChrisOosthuizen/PenguinWiggles.git /tmp/wiggles
+          cd /tmp/wiggles
+          git rev-parse HEAD
+          du -ah --exclude=.git | head -60
+          head -c 1700 README* || true
+          find . -iname '*.csv' | head -15 | while read f; do echo "$f"; head -c 270 "$f"; echo; done
