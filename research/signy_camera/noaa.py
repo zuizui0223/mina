@@ -45,6 +45,14 @@ for sex in ['Female', 'Male']:
               Counter(a for t,d,a in rows if 'krill' in a),sum(40<=d<50 and a=='krill' for t,d,a in rows))
         records.append(rows)
     ref = records[0]
-    for i,rows in enumerate(records,1):
-        print('alignment',i,len(rows)-len(ref),sum(a[1]!=b[1] for a,b in zip(rows,ref)),sum(a[0]!=b[0] for a,b in zip(rows,ref)))
-    print('deepest',max(ref,key=lambda x:abs(x[1])))
+    # Never sum observer annotations as separate events.
+    assert all([d for t,d,a in rows] == [d for t,d,a in ref] for rows in records)
+    peak = max(d for t,d,a in ref)
+    out[sex] = dict(valid_depth_rows=len(ref), max_reported_m=peak,
+                    max_after_median_offset=round(peak-zero, 3),
+                    reported_band_rows=sum(40<=d<50 for t,d,a in ref),
+                    adjusted_band_rows=sum(40<=d-zero<50 for t,d,a in ref))
+    assert peak < 40 and peak-zero < 40
+    out[sex]['inference'] = 'no video coverage at target depth'
+print(json.dumps(out, indent=2))
+Path('noaa.json').write_text(json.dumps(out, indent=2)+'\n')
