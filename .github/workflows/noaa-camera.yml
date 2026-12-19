@@ -1,0 +1,22 @@
+name: NOAA chinstrap camera depth
+on:
+  push:
+    branches: [analysis/signy-camera-770]
+    paths: ['.github/workflows/noaa-camera.yml','research/signy_camera/noaa*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect NOAA accession 0239297
+        run: |
+          for url in https://www.ncei.noaa.gov/data/oceans/archive/arc0183/0239297/1.1/data/0-data/ https://www.ncei.noaa.gov/archive/arc0183/0239297/1.1/data/0-data/ https://www.nodc.noaa.gov/archive/arc0183/0239297/1.1/data/0-data/; do
+            curl -LsS --max-time 25 "$url" -o index.html -w '%{url_effective} %{http_code}\n' || continue
+            grep -Eoi 'href="[^"]+"' index.html | grep -E -i 'csv|txt|/$|/"' | head -50 || true
+          done
