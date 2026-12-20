@@ -1,6 +1,6 @@
-# Vertical ocean structure shapes how much familiar water breeding penguins can reach
+# Can breeding penguins track a changing ocean by diving deeper?
 
-Global Change Biology · Draft 08r2 for author review · 20 December 2026
+Global Change Biology · Draft 08r3 for author review · 20 December 2026
 
 |Document|Read|Edit|
 |---|---|---|
@@ -9,11 +9,17 @@ Global Change Biology · Draft 08r2 for author review · 20 December 2026
 |Cover letter|[PDF](mina_GCB_cover_letter.pdf)|[Word](mina_GCB_cover_letter.docx)|
 |Regional appendix unchanged from 06|[PDF](mina_GCB_regional_appendix.pdf)|[Word](mina_GCB_regional_appendix.docx)|
 
-## Revision 08r2 · Author review
+## Revision 08r3 · Author review
 
 [Internal reading guide and provisional reviewer list in Japanese](SUPERVISOR_REVIEW_JA.md) — exclude from submission. Conflicts have yet to be checked against the complete author list.
 
-The 204-word abstract and one-page cover letter ask how search depth changes physical exposure within a fixed radius. The manuscript is now 22 pages. Biology Supplement sections 11–14 retain regional detail and sensitivity analyses. No new analyses were run. The 99.9% result is conditional on recovery at another depth near Palmer. The scenario comparison uses the wider 90-tile region. Neither result predicts feeding success.
+How can a parent keep foraging near its chick as ocean conditions change? The 205-word abstract and cover letter compare deeper dives with longer journeys. In the Adélie comparison, increasing depth by 25% recovered 36.4% of conditions lost under high emissions alone, versus 8.2% for increasing radius by 25%. Both recovered less than 3% of conditions lost in both scenarios. These are projected opportunities, with no assumption of equal energetic cost.
+
+[Build 08r3](https://github.com/zuizui0223/mina/actions/runs/50596571403) · [Workflow](../../.github/workflows/gcb08-r3.yml) · [Ecological revision](ecology.py) · [08r2 archive](https://github.com/zuizui0223/mina/tree/4b1c3f632127c54823b26ae05ef43180a5d93d1d/manuscript/GCB-08)
+
+For 08r3, run ecology.py after streamline.py before rendering the documents using the 08r3 workflow.
+
+## Revision 08r2 The manuscript is now 22 pages. Biology Supplement sections 11–14 retain regional detail and sensitivity analyses. No new analyses were run. The 99.9% result is conditional on recovery at another depth near Palmer. The scenario comparison uses the wider 90-tile region. Neither result predicts feeding success.
 
 [Build 08r2](https://github.com/zuizui0223/mina/actions/runs/50590612689) · [Workflow](../../.github/workflows/gcb08-r2.yml) · [Editing script](streamline.py) · [Previous version 08r1](https://github.com/zuizui0223/mina/tree/f5233312d6b7e5793960d57789096e88d9bbc383/manuscript/GCB-08)
 
