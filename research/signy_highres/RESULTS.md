@@ -23,3 +23,5 @@ Run [50605501898](https://github.com/zuizui0223/mina/actions/runs/50605501898) s
 
 ## Independent trip cost replay
 [Run 50605769236](https://github.com/zuizui0223/mina/actions/runs/50605769236) succeeded. All 325 source hashes verified; exact original 23 chinstrap excursions, 19 deployment groups, three seasons, deployment-median incremental costs 172.40961490570527 and 9217.89482092285 s. Artifact 17357647963 contains only required deidentified per-trip parameters and grouping labels (no original animal tag IDs or coordinates); archive SHA256 independently matched 09f80e29d717464a90dd897ef9d92ae6d3be1e5e75d8c0409975574a029f4270. This makes scoring possible without redistributing BAS tracks or downloading them again. Climate replay remains in progress.
+
+[Cached-input scoring run 50606121918](https://github.com/zuizui0223/mina/actions/runs/50606121918) now waits for the climate job of 50605501898 and scores the same pre-fixed method immediately when the public fields become available. It consumes the exact full-precision deidentified cost inputs verified separately, so a second BAS timeout cannot prevent scoring. No results have been read yet.
