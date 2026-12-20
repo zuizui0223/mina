@@ -62,6 +62,7 @@ def climate(t):
         ne=np.searchsorted(raw,rr*1.25,side='right')
         common=np.ones(len(geom),bool)
         strict=common.copy()
+        coarse=common.copy()
         cache=[]
         for (a,wet,j) in fields:
             d=D[a['raw_index']]
@@ -77,12 +78,13 @@ def climate(t):
             cb=np.searchsorted(d[q],rr,side='right');ce=np.searchsorted(d[q],rr*1.25,side='right')
             ib=np.searchsorted(d[cells],rr,side='right')-1;ie=np.searchsorted(d[cells],rr*1.25,side='right')-1
             support=(cb>=5)&(cb>=.8*nb)&(ce>=5)&(ce>=.8*ne)
+            coarse&=support&(ib>=0)&(ie>=0)
             common&=support&(ib>=1)&(ie>=1)
             strict&=support&(ib>=2)&(ie>=2)
             cache.append((cells,w,ib,ie))
         else:
             ntiles+=1
-            ids=np.flatnonzero(common)
+            ids=np.flatnonzero(coarse)
             if not len(ids):continue
             for model,(a,wet,j),(cells,w,ib,ie) in zip(models,fields,cache):
                 depth=a['depth_m'];tol=np.array(cfg['MODELS'][model][1])
@@ -105,10 +107,10 @@ def climate(t):
                     gd=(wt*d_gain).sum(axis=0)
                     gr=(wt*r_gain).sum(axis=0)
                     assert (gd<=m+1e-10).all() and (gr<=m+1e-10).all()
-                    rows.extend((int(g),site.tile,model,status,float(m[k]),float(gd[k]),float(gr[k]),bool(strict[g])) for k,g in enumerate(ids))
+                    rows.extend((int(g),site.tile,model,status,float(m[k]),float(gd[k]),float(gr[k]),bool(common[g]),bool(strict[g])) for k,g in enumerate(ids))
             if ntiles%10==0:print('regional tiles',ntiles,'pairs',len(rows),flush=True)
     assert ntiles==90,ntiles
-    df=pd.DataFrame(rows,columns='geometry tile model status mass D R strict'.split())
+    df=pd.DataFrame(rows,columns='geometry tile model status mass D R primary strict'.split())
     if len(df):
         assert not df.duplicated(['geometry','tile','model','status']).any()
         assert (df.groupby(['geometry','tile']).size()==26).all()
@@ -160,17 +162,21 @@ def compact(x):
 
 def main():
     t,g=climate(costs())
-    p=paired(t,g)
-    out={'all':compact(p),'strict':compact(paired(t,g[g.strict]))}
+    p=paired(t,g[g.primary])
+    coarse=paired(t,g)
+    out={'all':compact(p),'strict':compact(paired(t,g[g.strict])),'coarse':compact(coarse)}
     # Same common support (not re-screened) for model deletions
     b=t.query("case=='primary' and species=='SIC' and N=='10'")
     lm={}
     for model in cfg['MODELS']:
-        d=paired(b,g[g.model!=model])
+        d=paired(b,g[(g.model!=model)&g.primary])
         lm[model]=compact(d)
     out['leave_model']=lm
+    out['leave_model_coarse']={m:compact(paired(b,g[g.model!=m])) for m in cfg['MODELS']}
     p0=p.query("case=='primary' and species=='SIC' and N=='10'")
     out['leave_season']={str(s):compact(p0[p0.season!=s]) for s in sorted(p0.season.unique())}
+    c0=coarse.query("case=='primary' and species=='SIC' and N=='10'")
+    out['leave_season_coarse']={str(s):compact(c0[c0.season!=s]) for s in sorted(c0.season.unique())}
     def clean(x):
         if isinstance(x,dict):return {str(k):clean(v) for k,v in x.items()}
         if isinstance(x,list):return [clean(v) for v in x]
@@ -180,5 +186,5 @@ def main():
     out=clean(out)
     Path('paired_results.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     print('PAIRED_PRIMARY')
-    print(json.dumps({k:[v for v in out[k] if v['case']=='primary' and v['species']=='SIC'] for k in ['all','strict']},indent=2,allow_nan=False))
+    print(json.dumps({k:[v for v in out[k] if v['case']=='primary' and v['species']=='SIC'] for k in ['all','strict','coarse']},indent=2,allow_nan=False))
 if __name__=='__main__':main()
