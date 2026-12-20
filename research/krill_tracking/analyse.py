@@ -40,7 +40,7 @@ def fit(df,x):
 def run():
     geo=Geod(ellps='WGS84')
     with netcdf_file('acrobat.nc',mmap=False) as f:
-        a={k:v.data.copy() for k,v in f.variables.items()}
+        a={k:np.asarray(v.data,dtype=float).copy() for k,v in f.variables.items()}
     tm=(a['mtime']-719529)*86400
     lat,lon=a['Latitude'],a['Longitude']
     T,S=a['Temperature'],a['Salinity']
