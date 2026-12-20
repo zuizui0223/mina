@@ -42,6 +42,10 @@ add(a[77],f"Coarsening the local model retained five baseline columns for only {
 change(a[84],"The same-field coarsening experiment shows why the spatial scale of movement matters. Averaging water properties and reducing distinct searchable columns can increase apparent loss and favour vertical over horizontal recovery under restrictive matching. The strong dependence of trip eligibility on grid origin also makes extrapolation from coarse fields to local movement problematic. This isolates a representation effect within one climate trajectory, not the fraction of the CESM-HR–CMIP6 contrast caused by resolution; changes in ocean dynamics, forcing and reference periods remain possible explanations. The regional ensemble addresses coastal opportunity at its own spatial scale rather than predicting the loss experienced on individual chinstrap trips.")
 change(a[94],"The key ecological prediction is thus not universally deeper diving. It is a shift in the balance between local vertical searches and longer journeys as prey distributions, environmental breadth and diving capacity change. Climate tracking in a central-place forager may occur without redistribution of the breeding range, making the grain of usable habitat relative to foraging distance important. Our estimates concern environmental opportunity, not prey intake, energetic return or an observed optimal strategy. Simultaneous prey profiles, tracking and chick provisioning could distinguish these alternatives.")
 change(a[99],a[99].text+" Same-field coarsening was reproduced in Actions run 50627859936; the code, anonymised excursion inputs, aggregate results and trip-level estimates accompany the supplement.")
+# Prevent a short source-licence tail from taking a full page before the figures.
+for p in a[106:148]:
+ p.paragraph_format.space_after=Pt(0.5)
+ p.paragraph_format.line_spacing=1.0
 d.save('mina_GCB_manuscript.docx')
 b=Document('mina_GCB_biology.docx');assert len(b.paragraphs)==175 and len(b.tables)==11;head(b)
 def h(t,l=2):return b.add_heading(t,l)
