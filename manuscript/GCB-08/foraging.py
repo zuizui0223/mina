@@ -101,7 +101,7 @@ def tab(title,headers,rows,widths):
         for j,(c,x) in enumerate(zip(cells,values)):
             c.width=Inches(widths[j]);c.text=str(x)
             for q in c.paragraphs:
-                q.paragraph_format.space_after=Pt(3);q.paragraph_format.space_before=Pt(2)
+                q.paragraph_format.space_after=Pt(1);q.paragraph_format.space_before=Pt(0)
                 for run in q.runs:run.font.size=Pt(9);run.bold=(i==0)
     return t
 def pv(v):return '—' if v is None else f(v)
