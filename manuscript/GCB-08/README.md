@@ -1,6 +1,6 @@
 # Vertical ocean structure shapes how much familiar water breeding penguins can reach
 
-Global Change Biology · Draft 08r1 for author review · 20 December 2026
+Global Change Biology · Draft 08r2 for author review · 20 December 2026
 
 |Document|Read|Edit|
 |---|---|---|
@@ -8,6 +8,16 @@ Global Change Biology · Draft 08r1 for author review · 20 December 2026
 |Biology supplement including Tables B4–B7|[PDF](mina_GCB_biology.pdf)|[Word](mina_GCB_biology.docx)|
 |Cover letter|[PDF](mina_GCB_cover_letter.pdf)|[Word](mina_GCB_cover_letter.docx)|
 |Regional appendix unchanged from 06|[PDF](mina_GCB_regional_appendix.pdf)|[Word](mina_GCB_regional_appendix.docx)|
+
+## Revision 08r2 · Author review
+
+[Internal reading guide and provisional reviewer list in Japanese](SUPERVISOR_REVIEW_JA.md) — exclude from submission. Conflicts have yet to be checked against the complete author list.
+
+The 204-word abstract and one-page cover letter ask how search depth changes physical exposure within a fixed radius. The manuscript is now 22 pages. Biology Supplement sections 11–14 retain regional detail and sensitivity analyses. No new analyses were run. The 99.9% result is conditional on recovery at another depth near Palmer. The scenario comparison uses the wider 90-tile region. Neither result predicts feeding success.
+
+[Build 08r2](https://github.com/zuizui0223/mina/actions/runs/50590612689) · [Workflow](../../.github/workflows/gcb08-r2.yml) · [Editing script](streamline.py) · [Previous version 08r1](https://github.com/zuizui0223/mina/tree/f5233312d6b7e5793960d57789096e88d9bbc383/manuscript/GCB-08)
+
+To rebuild 08r2, run build.py, revise_b2.py and streamline.py in order from this directory with the archived inputs and draft 06 templates. Follow the 08r2 workflow to render the three revised documents and verify the outputs. The regional appendix is unchanged.
 
 ## Revision 08r1 · Signy daily mixed-layer analysis
 
