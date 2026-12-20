@@ -36,11 +36,7 @@ jobs:
       - name: Calculate dive and commuting time costs
         working-directory: test8
         run: |
-          python ../research/signy_band/check.py
-          echo '### Signy deployment counts' >> "$GITHUB_STEP_SUMMARY"
-          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
-          cat band.csv >> "$GITHUB_STEP_SUMMARY"
-          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          OPENBLAS_NUM_THREADS=1 python ../research/signy_time_cost/analyse.py
       - uses: actions/upload-artifact@v4
         with:
           name: signy-time-cost
