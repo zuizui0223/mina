@@ -7,9 +7,38 @@ on:
 permissions:
   contents: read
 jobs:
-  highres:
+  climate:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/signy_highres
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 netCDF4 requests
+      - name: Read public native DJF climate fields independently of BAS
+        run: |
+          mkdir -p test8
+          cd test8
+          set -o pipefail
+          python -u ../research/signy_highres/source.py 2>&1 | tee highres_source.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signy-highres-public-subset
+          path: |
+            test8/highres_catalog.json
+            test8/highres_source.log
+            test8/highres_fields.npz
+            test8/highres_parts/
+          if-no-files-found: warn
+  paired:
+    needs: climate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,30 +51,30 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Prepare original BAS readers and native climate access
+      - name: Prepare original BAS readers
         run: |
-          python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2 netCDF4 requests
+          pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2 netCDF4 requests
           bash research/mina_b8_replay/setup.sh
-      - name: Native GDEX extraction and BAS replay
+      - uses: actions/download-artifact@v4
+        with:
+          name: signy-highres-public-subset
+          path: test8
+      - name: Retrieve BAS, retry transient collection timeouts and verify all 325 hashes
         working-directory: test8
         run: |
           set -e
-          python -u ../research/signy_highres/source.py > highres_source.log 2>&1 &
-          source_pid=$!
-          trap 'kill "$source_pid" 2>/dev/null || true; tail -80 highres_source.log' EXIT
-          python ../research/mina_b8_replay/bas.py --collections
+          for attempt in 1 2 3; do
+            if python ../research/mina_b8_replay/bas.py --collections; then break; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep $((attempt*15))
+          done
           python ../research/mina_b8_replay/pressure.py
           python ../research/mina_b8_replay/bas.py --offline
-          wait "$source_pid"
       - name: Score the identical 23 excursions
         working-directory: test8
         run: OPENBLAS_NUM_THREADS=1 python -u ../research/signy_highres/score.py
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: signy-native-highres-replay
-          path: |
-            test8/highres_catalog.json
-            test8/highres_source.log
-            test8/highres_results.json
-          if-no-files-found: warn
+          path: test8/highres_results.json
+          if-no-files-found: error
