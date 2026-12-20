@@ -1,0 +1,67 @@
+name: GCB 08r2 Signy manuscript and supplement
+on:
+  push:
+    branches: [review/gcb-08-r2]
+    paths: ['.github/workflows/gcb08-r2.yml','manuscript/GCB-08/streamline.py','manuscript/GCB-08/B2_report.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            manuscript/GCB-06
+            manuscript/GCB-08
+      - run: |
+          (cd manuscript/GCB-06 && sha256sum -c SHA256SUMS)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-liberation
+          pip install python-docx==1.2.0
+      - name: Rebuild from the 08 camera tables and the B2 aggregate record
+        working-directory: manuscript/GCB-08
+        run: |
+          set -e
+          python build.py
+          python revise_b2.py
+          python streamline.py
+          rm -f mina_GCB_{manuscript,biology,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/mina08b2 --headless --convert-to pdf mina_GCB_{manuscript,biology,cover_letter}.docx
+          for f in mina_GCB_{manuscript,biology,cover_letter}.pdf; do
+            pdfinfo "$f" | grep Pages
+            pdftotext -layout "$f" "$f.txt"
+          done
+          grep -F '45.5%' mina_GCB_manuscript.pdf.txt
+          grep -F '17.7%' mina_GCB_cover_letter.pdf.txt
+          grep -F '407' mina_GCB_biology.pdf.txt
+          grep -F '380' mina_GCB_biology.pdf.txt
+          grep -F 'Table B7' mina_GCB_biology.pdf.txt
+          rm *.pdf.txt
+          sha256sum *.docx *.pdf *.csv build.py replay.R streamline.py revise_b2.py B2_report.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r2
+          path: manuscript/GCB-08/
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/review/gcb-08-r2' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: manuscript/GCB-08
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r2
+          path: manuscript/GCB-08/
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f manuscript/GCB-08/mina_GCB_{manuscript,biology,cover_letter}.{docx,pdf} manuscript/GCB-08/SHA256SUMS
+          git diff --cached --quiet || git commit -m 'Render GCB-08r2 short manuscript, supplementary evidence and cover letter'
+          git push origin HEAD:review/gcb-08-r2
