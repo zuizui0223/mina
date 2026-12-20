@@ -1,13 +1,19 @@
-# Can breeding penguins track a changing ocean by diving deeper?
+# Vertical foraging flexibility can partly buffer climate exposure in breeding penguins
 
-Global Change Biology · Draft 08r4 for author review · 20 December 2026
+Global Change Biology · Draft 08r5 for author review · 20 December 2026
 
 |Document|Read|Edit|
 |---|---|---|
 |Main text|[PDF](mina_GCB_manuscript.pdf)|[Word](mina_GCB_manuscript.docx)|
-|Biology supplement including Tables B4–B9|[PDF](mina_GCB_biology.pdf)|[Word](mina_GCB_biology.docx)|
+|Biology supplement including Tables B4–B11|[PDF](mina_GCB_biology.pdf)|[Word](mina_GCB_biology.docx)|
 |Cover letter (08r3, unchanged)|[PDF](mina_GCB_cover_letter.pdf)|[Word](mina_GCB_cover_letter.docx)|
 |Regional appendix unchanged from 06|[PDF](mina_GCB_regional_appendix.pdf)|[Word](mina_GCB_regional_appendix.docx)|
+
+## Revision 08r5 · Same-model spatial grain
+
+The same 23 chinstrap trips and exact CESM-HR fields were scored at native grain and 0.25°, 0.5° and 1° wet-area aggregation, at two origins. Fixed native references, tolerance, trip geometry and time costs; no interpolation or change in model/scenarios. Native scores reproduced. Five-column support dropped from 19 to 6/3 at 0.25°, 1/1 at 0.5°, 0/0 at 1°. Under the standard q90 tolerance 0.25° paired median loss was unchanged. Under half-q90 tolerance, the two-column matched-trip paired loss increase at 0.25° was +3.9 [0.8, 7.0] or +6.0 [2.6, 9.1] percentage points (8 or 17 trips). Both origins had greater depth-over-radius efficiency advantage. This is a representation effect, not dynamic-model resolution attribution. Full results in section 16 and Tables B10–B11. The cover letter is unchanged and needs title alignment before submission.
+
+[Coarsening Actions run](https://github.com/zuizui0223/mina/actions/runs/50627859936) · [Analysis code](../../research/signy_highres/coarsen.py) · [Result JSON](coarsen_results.json) · [Trip scores](coarsen_trip_scores.csv) · [Integration script](grain.py)
 
 ## Revision 08r4 · Central-place foraging and optimal diving
 
