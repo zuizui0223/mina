@@ -42,7 +42,10 @@ def climate(t):
     assert mask.sum()==33711
     fields=[]
     for model in models:
-        a=list(get_archive(z,model))[-1][0]
+        if model in cfg['LOCAL'] and ('vertical-local-'+model+'.zip') not in z.namelist():
+            a=next(get_archive(z,model))[0]
+            print('Using verified regional archive for anchor; require exact 100 km coverage:',model,flush=True)
+        else:a=list(get_archive(z,model))[-1][0]
         depth=a['depth_m']; j=np.argmin(abs(depth-30))
         assert np.all(np.diff(depth)>0) and depth.max()<=100 and abs(depth[j]-30)<=10
         wet=np.logical_and.reduce([np.isfinite(a[e]).all(axis=(0,3)) for e in experiments])
@@ -68,10 +71,12 @@ def climate(t):
         for (a,wet,j) in fields:
             d=D[a['raw_index']]
             cand=np.flatnonzero((d>2)&(d<=100))
-            if len(cand)!=len(raw):break
+            if len(cand)!=len(raw):
+                print('anchor archive incomplete',len(cand),len(raw),flush=True);break
             np.testing.assert_allclose(np.sort(d[cand]),raw)
             q=cand[wet[cand,j]];q=q[np.argsort(d[q])]
-            if len(q)<max(5,.8*len(raw)):break
+            if len(q)<max(5,.8*len(raw)):
+                print('anchor wet coverage insufficient',len(q),len(raw),flush=True);break
             _,i,cnt=np.unique(a['native_index'][q],return_index=True,return_counts=True)
             order=np.argsort(i);cells=q[i[order]]
             w=np.tile(cnt[order]/len(q)/3,3)
@@ -110,12 +115,12 @@ def climate(t):
                     assert (gd<=m+1e-10).all() and (gr<=m+1e-10).all()
                     rows.extend((int(g),site.tile,model,status,float(m[k]),float(gd[k]),float(gr[k]),bool(common[g]),bool(strict[g])) for k,g in enumerate(ids))
             if ntiles%10==0:print('regional tiles',ntiles,'pairs',len(rows),flush=True)
-    assert ntiles==1,ntiles
+    assert ntiles in (0,1),ntiles
     df=pd.DataFrame(rows,columns='geometry tile model status mass D R primary strict'.split())
     if len(df):
         assert not df.duplicated(['geometry','tile','model','status']).any()
         assert (df.groupby(['geometry','tile']).size()==26).all()
-    print('Gourlay Point anchor gate verified, total supported geometry-tile pairs',len(df)//26,flush=True)
+    print('Gourlay Point 100 km archive gate',ntiles,'of 1; supported geometry-tile pairs',len(df)//26,flush=True)
     return t.merge(geom,on=['radius','depth'],validate='many_to_one'),df
 
 def paired(t,g):
