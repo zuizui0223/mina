@@ -1,0 +1,62 @@
+name: Signy high-resolution cached input scoring
+on:
+  push:
+    branches: [analysis/signy-highres-20261220]
+    paths: ['.github/workflows/signy-highres-cached-score.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - name: Wait for independent climate extraction, not BAS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 150); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/50605501898/jobs" --jq '.jobs[]|select(.name=="climate")|.status+":"+(.conclusion//"pending")')
+            echo "$state"
+            case "$state" in
+              completed:success) exit 0;;
+              completed:*) exit 1;;
+            esac
+            sleep 30
+          done
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/signy_highres
+            research/signy_paired_efficiency
+            research/mina_b8_replay
+            research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/depth_geography_20261216
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2 netCDF4 requests
+          bash research/mina_b8_replay/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50605501898
+          github-token: ${{ github.token }}
+          name: signy-highres-public-subset
+          path: test8
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50605769236
+          github-token: ${{ github.token }}
+          name: signy-highres-deidentified-costs
+          path: test8
+      - name: Score unchanged climate opportunity on the independently reproduced trips
+        working-directory: test8
+        run: OPENBLAS_NUM_THREADS=1 python -u ../research/signy_highres/resume/score_cached.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signy-highres-cached-score
+          path: test8/highres_results.json
+          if-no-files-found: error
