@@ -1,4 +1,6 @@
-# Native high-resolution source audit (2026-12-20)
+# Native high-resolution source and completed analysis (2026-12-20)
+
+**Current status: completed and independently reproduced.** See completed analysis section below; early entries are retained as execution history.
 
 [Grid audit run 50601378403](https://github.com/zuizui0223/mina/actions/runs/50601378403): **success**. Its artifact checksum was verified against GitHub's SHA256 digest before archiving grid_audit.json (abf4259ec04c119f39cb53c071ad7cfec03d9b7863068e6888eebf5a3f80bc0f).
 
@@ -49,3 +51,6 @@ Pre-specified narrower tolerance: high-only positive conditional difference 1862
 
 ### Ecological interpretation
 At genuine local spatial resolution, expanding the horizontal range now opens new water columns for nearly all trips, yet additional vertical access can provide more environmental opportunity per estimated extra time under relatively restrictive matching. Under broader historical variability, most excursions already have access to analogous water; behavioral flexibility has little to recover. Thus the plausible biological distinction is the breadth of usable water-mass conditions, not a universal optimal strategy. No prey abundance, ingestion, energy, or reproductive benefit was measured. This one RCP-forced CESM-HR member is a separate sensitivity, not the SSP multimodel ensemble. GCB-08 unchanged pending integration decisions.
+
+### Independent full raw-source replay
+The paired job of [50605501898](https://github.com/zuizui0223/mina/actions/runs/50605501898) also succeeded after re-fetching and verifying the original BAS data. Artifact 17357594116 SHA256 independently matched 76d09c587307b240a5edac9384dc6abed5c7d18b47f737c2338171a508b19cd8. Parsed JSON exactly equal to the independent cached-cost score (all resolution fields, all four tolerances, three native-cell support thresholds, bootstrap summaries and leave-season results). No analysis inputs or criteria altered after scoring.
