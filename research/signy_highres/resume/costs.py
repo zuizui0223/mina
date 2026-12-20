@@ -10,5 +10,5 @@ t["dep"]=t.dep.map({v:f"grp{i:02d}" for i,v in enumerate(sorted(t.dep.unique()))
 cols=["dep","season","case","N","species","radius","depth","cycle","time_radius","time_radius_path"]
 x=t[cols].copy()
 assert np.isfinite(x[["radius","depth","cycle","time_radius"]]).all().all()
-Path("highres_costs.json").write_text(x.to_json(orient="records",indent=2,double_precision=15)+"\n")
+Path("highres_costs.json").write_text(json.dumps(x.astype(object).where(x.notna(),None).to_dict("records"),indent=2,allow_nan=False)+"\n")
 print("Verified 23 same excursions, 19 deidentified deployment groups, 3 seasons; no GPS coordinates or animal tags exported.")
