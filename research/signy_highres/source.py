@@ -5,7 +5,9 @@ import xml.etree.ElementTree as ET
 import requests
 import numpy as np
 from netCDF4 import Dataset, num2date
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+import time
 BASE="https://tds.gdex.ucar.edu/thredds/"
 CASES={
  "historical":("d651007","b.e13.BHISTC5.ne120_t12.cesm-ihesp-hires1.0.30-1920-2005.003",1986,2005),
@@ -72,11 +74,36 @@ def fetch(task,geom):
         assert np.all(actual==months) or np.all(actual==months+1),(p,str(dates[0]),str(dates[-1]))
         lo,hi=CASES[case][2:]
         idx=np.flatnonzero((months//12>=lo)&(months//12<=hi))
-        # contiguous time request, then retain DJF; bounded regional subset only
-        sel=arr(v[idx[0]:idx[-1]+1,:len(dep),ys,xs])
-        key=months[idx]; djf=np.isin(key%12,[0,1,11])
-        print("Read",case,var,p.split("/")[-1],sel.shape,unit,flush=True)
-        return case,var,key[djf],sel[djf]
+        # Read only DJF, at most five same-calendar-month records per DAP request.
+        # Whole-decade slices previously failed on the remote server.
+        chunks=[]
+        for m in (0,1,11):
+            ii=idx[months[idx]%12==m]
+            for start in range(0,len(ii),5):
+                jj=ii[start:start+5]
+                if not len(jj):continue
+                sl=slice(int(jj[0]),int(jj[-1])+1,12)
+                try:
+                    sub=arr(v[sl,:len(dep),ys,xs])
+                except (RuntimeError,OSError) as err:
+                    print("Retry as individual monthly requests",p.split("/")[-1],jj.tolist(),str(err),flush=True)
+                    parts=[]
+                    for k in jj:
+                        last=None
+                        for attempt in range(3):
+                            try:
+                                with open_ds(p) as retry:
+                                    parts.append(arr(retry[var][int(k):int(k)+1,:len(dep),ys,xs]))
+                                break
+                            except (RuntimeError,OSError) as exc:
+                                last=exc;time.sleep(2**attempt)
+                        else:raise last
+                    sub=np.concatenate(parts,axis=0)
+                assert len(sub)==len(jj)
+                chunks.append((months[jj],sub))
+        key=np.concatenate([q[0] for q in chunks]);sel=np.concatenate([q[1] for q in chunks])
+        print("Read DJF",case,var,p.split("/")[-1],sel.shape,unit,flush=True)
+        return case,var,key,sel
 def main():
     allfiles={case:catalog(case) for case in CASES}
     Path("highres_catalog.json").write_text(json.dumps(allfiles,indent=2))
@@ -85,10 +112,13 @@ def main():
     ys,xs,lat,lon,dep,area=geom
     tasks=[(c,*v) for c,vals in allfiles.items() for v in vals]
     data={}
-    # serial netCDF4 access (HDF5/C library not thread-safe).
-    for task in tasks:
-        c,v,k,x=fetch(task,geom)
-        data.setdefault((c,v),[]).append((k,x))
+    # Separate processes to avoid netCDF C library thread-safety issues.
+    # Bound concurrency; persist verified public subsets to the artifact on failure.
+    Path("highres_parts").mkdir(exist_ok=True)
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        for c,v,k,x in pool.map(partial(fetch,geom=geom),tasks):
+            data.setdefault((c,v),[]).append((k,x))
+            np.savez_compressed(f"highres_parts/{c}_{v}_{int(k.min())}.npz",month=k,data=x)
     final=dict(lat=lat,lon=lon,depth=dep,area=area)
     for case,(_,_,lo,hi) in CASES.items():
         for var in ("TEMP","SALT"):
