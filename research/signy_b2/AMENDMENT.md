@@ -1,0 +1,5 @@
+# B2 implementation amendment | 20 December 2026
+
+Exploratory within-season method following the failure of the [pooled design](../signy_b_coverage_results/clock_support.md). Before accessing any response slope, freeze the original pair rules, WLS controls, deployment weights, four fixed seasons, 9,999 draws and 9,500 valid draw floor. Use the previously calibrated stratified bank, PCG64 seed 20261218, two-sided 2.5 and 97.5 percentiles, and omit each season for slope diagnostics. The target is change in median dive maximum per 10 m increase in daily mixed-layer thickness, within deployments and grid cells. The nominal interval was conservative in simulations.
+
+Rebuild and recalibrate supplied timestamps and a hypothetical joint +3 h shift (local UTC−03 to UTC). Do not choose the offset from the model. Check exact pair keys against wet-cell support and reproduce the previously recorded counts. Keep responses zero during calibration. Retain the UTC and 202311 comparison checks from the source review. The +3 h case is a design sensitivity only. Any new source convention requires explicit review. No change to the original test or manuscript.
