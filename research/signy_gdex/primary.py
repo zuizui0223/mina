@@ -1,4 +1,13 @@
-"""Public GLORYS12V1 route for the frozen Signy daily analysis."""
+"""Public GLORYS12V1 route for the frozen Signy daily analysis.
+
+2026-12-20 pre-score audit. BAS v2 header and deployment metadata did
+not establish UTC (Actions 50556593846). Run 50556491383 stopped before
+inference. https://gdex.ucar.edu/datasets/d010049/ identifies GLORYS12V1
+but does not establish the 202311 release for the analysed daily fields.
+Record independent release documentation or a reference comparison for
+all daily subsets under gdex_release in utc_evidence.json. Bind the review
+to the printed manifest digest. A matching digest alone is insufficient.
+"""
 from pathlib import Path
 import json,hashlib
 import numpy as np
@@ -9,21 +18,40 @@ from model import changes,estimate
 
 DAY=86400000000000
 
+def block_reason(proof,manifest):
+    """Validate documentation structure. Scientific review remains manual."""
+    evidence=json.loads(proof.read_text()) if proof.is_file() else {}
+    missing=[]
+    def documented(item):
+        return (item.get('reference','').startswith('https://') and
+                item.get('verification','').strip())
+    for source in ('gps','tdr','glorys'):
+        item=evidence.get(source,{})
+        if not (documented(item) and item.get('time_basis')=='UTC' and
+                sorted(item.get('seasons',[]))==[2011,2013,2015,2018]):
+            missing.append(source+' UTC evidence')
+    release=evidence.get('gdex_release',{})
+    digest=hashlib.sha256(manifest.read_bytes()).hexdigest()
+    print('GDEX manifest SHA256',digest)
+    if not (documented(release) and release.get('source')=='d010049' and
+            release.get('dataset')=='cmems_mod_glo_phy_my_0.083deg_P1D-m' and
+            release.get('version')=='202311' and release.get('equivalent') is True and
+            release.get('manifest_sha256')==digest):
+        missing.append('GDEX equivalence to CMEMS 202311 for this manifest')
+    return ', '.join(missing)
+
 def main():
     rows=read_rows()
     ys,xs,ocean,wet=audit.main([(s,t//DAY,xy,None) for _,s,t,xy,_,_ in rows])
     status=Path('status.txt')
     proof=Path('../research/signy_daily/utc_evidence.json')
-    if not proof.is_file():
-        msg='BLOCKED before inference: missing source UTC documentation. Only provisional coverage available.'
+    manifest=Path('gdex_manifest.csv')
+    reason=block_reason(proof,manifest)
+    if reason:
+        msg='BLOCKED before inference: '+reason+'. Only provisional coverage available.'
         status.write_text(msg+'\n')
         print('::warning::'+msg)
         return
-    evidence=json.loads(proof.read_text())
-    for source in ('gps','tdr','glorys'):
-        item=evidence[source]
-        assert item['time_basis']=='UTC' and item['reference'].startswith('https://')
-        assert item['verification'].strip() and sorted(item['seasons'])==[2011,2013,2015,2018]
     # Keep all supplied peaks. Dates outside candidate pairs stay missing.
     first=min(int(t.min())//DAY for _,_,t,*_ in rows if len(t))
     last=max(int(t.max())//DAY for _,_,t,*_ in rows if len(t))
