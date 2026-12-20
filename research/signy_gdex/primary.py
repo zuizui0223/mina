@@ -40,9 +40,35 @@ def block_reason(proof,manifest):
         missing.append('GDEX equivalence to CMEMS 202311 for this manifest')
     return ', '.join(missing)
 
+def support_ceiling(rows,wet):
+    """Necessary condition for full rank, conditional on supplied dates.
+    Use only the ID, season and later block. Never fit or read a response.
+    """
+    keys=sorted({(rows[h][0],s,t//7) for h,s,pairs in wet for t,c in pairs})
+    if not keys:
+        return
+    dep,season,block=map(np.asarray,zip(*keys))
+    dep=pd.factorize(dep,sort=True)[0]
+    block=pd.factorize(block,sort=True)[0]
+    season,labels=pd.factorize(season,sort=True)
+    rng=np.random.Generator(np.random.PCG64(20261218))
+    def present(idx):
+        n=idx.max()+1
+        return np.bincount(rng.integers(n,size=n),minlength=n)[idx]>0
+    missed=np.zeros(len(labels),dtype=int)
+    complete=0
+    for _ in range(9999):
+        keep=present(dep)&present(block)
+        absent=np.bincount(season[keep],minlength=len(labels))==0
+        missed+=absent
+        complete+=int(not absent.any())
+    print('Conditional upper bound on full-rank replicates',complete,'of 9999',
+          'required 9500. Missing season counts',dict(zip(map(str,labels),missed.tolist())))
+
 def main():
     rows=read_rows()
     ys,xs,ocean,wet=audit.main([(s,t//DAY,xy,None) for _,s,t,xy,_,_ in rows])
+    support_ceiling(rows,wet)
     status=Path('status.txt')
     proof=Path('../research/signy_daily/utc_evidence.json')
     manifest=Path('gdex_manifest.csv')
