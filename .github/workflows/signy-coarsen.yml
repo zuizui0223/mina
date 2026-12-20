@@ -1,0 +1,42 @@
+name: Signy same-model coarsening
+on:
+  push:
+    branches: [review/gcb-08-r5]
+    paths: ['.github/workflows/signy-coarsen.yml','research/signy_highres/coarsen.py','research/signy_highres/highres_costs.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/signy_highres
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: signy-highres-public-subset
+          run-id: 50605501898
+          github-token: ${{ github.token }}
+          path: replay
+      - name: Check original fields and score unchanged excursions
+        run: |
+          cp research/signy_highres/highres_costs.json replay/
+          cp research/signy_highres/highres_results.json replay/native_results.json
+          cd replay
+          OPENBLAS_NUM_THREADS=1 python -u ../research/signy_highres/coarsen.py
+          sha256sum coarsen_results.json coarsen_trip_scores.csv > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signy-same-model-coarsening
+          path: |
+            replay/coarsen_results.json
+            replay/coarsen_trip_scores.csv
+            replay/SHA256SUMS
+          if-no-files-found: error
