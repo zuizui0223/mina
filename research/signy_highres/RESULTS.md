@@ -1,0 +1,18 @@
+# Native high-resolution source audit (2026-12-20)
+
+[Grid audit run 50601378403](https://github.com/zuizui0223/mina/actions/runs/50601378403): **success**. Its artifact checksum was verified against GitHub's SHA256 digest before archiving grid_audit.json (abf4259ec04c119f39cb53c071ad7cfec03d9b7863068e6888eebf5a3f80bc0f).
+
+Actual model wet native cell centers, deeper than or equal to the model's 25-m layer, between 2 km and radius from Gourlay Point:
+| Radius km | Native cells |
+|---:|---:|
+| 10 | 12 |
+| 11.25 | 14 |
+| 14.31 | 21 |
+| 19.89 | 39 |
+| 20 | 41 |
+| 25 | 58 |
+| 100 | 1,047 |
+
+Median cell area within 100 km: 29.52 km² (equivalent square side 5.43 km). Native layer centers: 5–95 m, 10 m interval. Six files per experiment (three overlapping time blocks × two variables), 18 total. Actual sample profiles in each of the three experiments for both temperature and salinity were retrieved successfully, including correctly scaled salinity. These are *source feasibility* findings; common wet support for the 20-year climatologies and exact 23 excursions is measured in the paired replay.
+
+[Paired replay run 50601200213](https://github.com/zuizui0223/mina/actions/runs/50601200213): in progress at the last check. Full-period exact trip recovery efficiencies are **not yet available**. Manuscript GCB-08 unchanged.
