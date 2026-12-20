@@ -1,5 +1,7 @@
 # Signy B2 | Within-season bootstrap simulation · 20 December 2026
 
+**Outcome update, 20 December 2026.** [Both exploratory clock scenarios have now been scored](DUAL_RESULTS.md). Neither resolved the direction of association. The material below records the earlier simulation stage. BAS time remains unresolved. [Marine field comparison](SOURCE_STATUS.md) is complete for both designs.
+
 This is a post-design methodological diagnostic. The [original test](../signy_behaviour_plan/README.md) and [its clock sensitivity failure](../signy_b_coverage_results/clock_support.md) stand. No empirical regression, interval, season-omission slope or manuscript change. Source clock and product provenance remain open.
 
 **Decision, 20 December 2026.** Within-season resampling clears the numerical feasibility threshold on the 407 pairs under the supplied clock convention. The nominal 95% intervals were conservative in all four simulations. Retain B2 as an exploratory method for the four observed seasons. The original pooled test still fails. The estimated detection rates below describe assumed responses only.
