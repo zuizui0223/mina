@@ -1,0 +1,22 @@
+{
+  "glorys": {
+    "time_basis": "UTC",
+    "seasons": [
+      2011,
+      2013,
+      2015,
+      2018
+    ],
+    "reference": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.4/build/cf-conventions.html#time-coordinate",
+    "verification": "Actions 50587840415 verified CF-1.4 with Gregorian hours from 1950-01-01 00:00:00 (no zone, default UTC) for all 109 DAS hashes. Native times equal GDEX at 12:00 UTC on every selected date. Coordinate basis only."
+  },
+  "gdex_release": {
+    "source": "d010049",
+    "dataset": "cmems_mod_glo_phy_my_0.083deg_P1D-m",
+    "version": "202311",
+    "equivalent": true,
+    "manifest_sha256": "a4c73ed0ad45c164dec92d0c25b8e9a266b0dbea9dd0017ec9baf31e3ac924e3",
+    "reference": "https://github.com/zuizui0223/mina/actions/runs/50587968317",
+    "verification": "Only the 109 matched daily mlotst slices over the Signy grid (18 x 37). Native CMEMS service from 50587527543. 71,940 valid values exactly agree, 654 masked locations, 0 m maximum difference, coordinate tolerance 1e-5 degrees. No equivalence claim for complete files or other regions."
+  }
+}
