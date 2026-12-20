@@ -1,0 +1,46 @@
+name: Signy high-resolution independent trip cost replay
+on:
+  push:
+    branches: [analysis/signy-highres-20261220]
+    paths: ['.github/workflows/signy-highres-costs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  costs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/signy_highres
+            research/signy_paired_efficiency
+            research/mina_b8_replay
+            research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/depth_geography_20261216
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2
+          bash research/mina_b8_replay/setup.sh
+      - name: Fetch and verify same 325 BAS records
+        working-directory: test8
+        run: |
+          set -e
+          for attempt in 1 2 3; do
+            if python ../research/mina_b8_replay/bas.py --collections; then break; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep $((attempt*15))
+          done
+          python ../research/mina_b8_replay/pressure.py
+          python ../research/mina_b8_replay/bas.py --offline
+      - name: Replay identical trip costs
+        working-directory: test8
+        run: OPENBLAS_NUM_THREADS=1 python -u ../research/signy_highres/resume/costs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signy-highres-deidentified-costs
+          path: test8/highres_costs.json
+          if-no-files-found: error
