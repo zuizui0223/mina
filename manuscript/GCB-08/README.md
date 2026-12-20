@@ -1,13 +1,21 @@
 # Can breeding penguins track a changing ocean by diving deeper?
 
-Global Change Biology · Draft 08r3 for author review · 20 December 2026
+Global Change Biology · Draft 08r4 for author review · 20 December 2026
 
 |Document|Read|Edit|
 |---|---|---|
 |Main text|[PDF](mina_GCB_manuscript.pdf)|[Word](mina_GCB_manuscript.docx)|
-|Biology supplement including Tables B4–B7|[PDF](mina_GCB_biology.pdf)|[Word](mina_GCB_biology.docx)|
-|Cover letter|[PDF](mina_GCB_cover_letter.pdf)|[Word](mina_GCB_cover_letter.docx)|
+|Biology supplement including Tables B4–B9|[PDF](mina_GCB_biology.pdf)|[Word](mina_GCB_biology.docx)|
+|Cover letter (08r3, unchanged)|[PDF](mina_GCB_cover_letter.pdf)|[Word](mina_GCB_cover_letter.docx)|
 |Regional appendix unchanged from 06|[PDF](mina_GCB_regional_appendix.pdf)|[Word](mina_GCB_regional_appendix.docx)|
+
+## Revision 08r4 · Central-place foraging and optimal diving
+
+The introduction, abstract, methods, results and discussion now link central-place foraging and optimal diving to time costs in the *same* 23 Signy chinstrap excursions. The regional SSP ensemble remains primary for climate exposure; the single-member CESM-HR RCP test is a local sensitivity, not a replacement. At genuine local resolution, 22/23 excursions gained distinct native columns on horizontal expansion, and 19 met the five-column threshold. Under the pre-fixed primary local tolerance, 17/19 had no high-emissions loss to recover. With the pre-fixed narrower tolerance, high-only recovery was 83.9% for depth versus 21.4% for distance, and the deployment-weighted paired unconditional advantage was 116.5 percentage points per additional hour (95% interval 66.1–152.0). These are time-normalised physical opportunities, not prey intake or an energetic optimum. Supplement section 15, Tables B8–B9, presents all tolerance choices, sample support and season-deletion sensitivity. The regional appendix and 08r3 cover letter are unchanged.
+
+[Local high-resolution analysis](../../research/signy_highres/RESULTS.md) · [Direct replay](https://github.com/zuizui0223/mina/actions/runs/50605501898) · [Independent exact replay](https://github.com/zuizui0223/mina/actions/runs/50606121918) · [Integration script](foraging.py) · [Aggregate data](highres_results.json) · [Build workflow](../../.github/workflows/gcb08-r4.yml)
+
+To rebuild, run build.py, revise_b2.py, streamline.py, ecology.py, then foraging.py in this directory with the archived inputs. The script checks the aggregate checksum and primary denominators before editing. Render only the two revised files; keep the 08r3 cover letter and regional appendix unchanged.
 
 ## Revision 08r3 · Author review
 
