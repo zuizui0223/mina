@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   climate:
     runs-on: ubuntu-latest
@@ -19,12 +20,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy==2.3.5 netCDF4 requests
-      - name: Read public native DJF climate fields independently of BAS
+      - name: Restore six verified historical subsets from previous run
+        uses: actions/download-artifact@v4
+        with:
+          name: signy-highres-public-subset
+          run-id: 50602333313
+          github-token: ${{ github.token }}
+          path: test8
+      - name: Read remaining public native DJF climate fields independently of BAS
         run: |
           mkdir -p test8
           cd test8
           set -o pipefail
-          python -u ../research/signy_highres/source.py 2>&1 | tee highres_source.log
+          python -u ../research/signy_highres/resume/source.py 2>&1 | tee highres_source.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
