@@ -2,9 +2,30 @@
 
 This is a post-design methodological diagnostic. The [original test](../signy_behaviour_plan/README.md) and [its clock sensitivity failure](../signy_b_coverage_results/clock_support.md) stand. No empirical regression, interval, season-omission slope or manuscript change. Source clock and product provenance remain open.
 
-**Decision.** Stratification merits a conditional feasibility check. It did not provide uniformly calibrated 95% intervals in the synthetic scenarios. Do not use it as a confirmed replacement for B or extend inference to unobserved seasons.
+**Decision, 20 December 2026.** Within-season resampling clears the numerical feasibility threshold on the 407 pairs under the supplied clock convention. The nominal 95% intervals were conservative in all four simulations. Retain B2 as an exploratory method for the four observed seasons. The original pooled test still fails. The estimated detection rates below describe assumed responses only.
 
-The [provisional layout replay](https://github.com/zuizui0223/mina/actions/runs/50560385409) stopped during BAS retrieval on both attempts (curl connection timeout, exit 28). No result from the actual 407-pair layout is claimed. The archived clock table does not contain the required joint membership. The code is ready to replay when BAS is reachable. Record full-rank counts and calibration before any consideration of a dated exploratory amendment.
+## Verified layout and synthetic responses
+
+[Actions 50560385409, job 156092397652](https://github.com/zuizui0223/mina/actions/runs/50560385409/job/156092397652) at ff0681c2b2963c6841d57b1c0478f6564e520374 succeeded after two BAS connection failures. The runner verified 325 BAS files and metadata entries, 109 GDEX daily subsets and exact equality of the reconstructed pair keys to the wet-cell audit. All 407 pairs remained across 90 deployments, 89 later dates, 60 grid cells and 24 blocks. Of 338 distinct cell-day transitions, 253 reached 2 m absolute change. All selected response depths were zeroed before the marine join.
+
+| Method | Full rank / 9,999 | Missing 2011, 2013, 2015, 2018 | At least 9,500 |
+|---|---:|---|---|
+| Original pooled | 8,770 | 1,054 / 191 / 1 / 3 | No |
+| Within-season B2 | 9,778 | 206 / 15 / 0 / 0 | Yes |
+| Positive weights, sensitivity | 9,999 | 0 / 0 / 0 / 0 | Yes |
+
+Missing-season counts can overlap. B2 gained 1,008 valid draws relative to the original. The 2011/12 season still contains only four deployments across four blocks. Stratification does not create new replication.
+
+| B2 simulated errors | Coverage | False positive, either sign | Lower endpoint above zero at +3 | Median interval width |
+|---|---:|---:|---:|---:|
+| Independent | 99.65% | 0.35% | 91.50% | 3.88 |
+| Crossed | 99.35% | 0.65% | 83.65% | 4.25 |
+| Block-heavy | 98.85% | 1.15% | 75.55% | 4.43 |
+| Serial | 99.45% | 0.55% | 89.45% | 3.96 |
+
+Each row uses 2,000 simulated responses. Width and the assumed +3 slope are in metres per 10 m of mixed-layer change. [All 12 aggregate rows](as_supplied.csv) were transcribed programmatically from the successful job. [Workflow artifact](https://github.com/zuizui0223/mina/actions/runs/50560385409/artifacts/17350201940) ZIP SHA-256 32285bc688b71d9440e11cef2055e6fed4650e6228537fbbc09cc6beb3f41e04.
+
+Before any empirical analysis, resolve GPS, TDR and marine UTC evidence and release equivalence as documented in the [source review](../signy_daily/pre_score_review.md). Rebuild and recalibrate if these change the design. Preserve the failed original test and document B2 separately before looking at any empirical slope. Do not generalize to new seasons or interpret simulation results as observed behaviour.
 
 An [exact illustration](intersection.py) enumerates all 65,536 ordered stratified draw combinations for four deployments and four blocks. If each deployment belongs to a different single block, 1,812 draws (2.76%) have no intersection. In a hypothetical pattern where one deployment spans three blocks and all three others belong only to the fourth, 6,562 draws (10.01%) have none. Both patterns allow 16 pairs and the same cluster counts. Neither is asserted to be the Signy layout. Aggregate counts alone cannot establish feasibility.
 
