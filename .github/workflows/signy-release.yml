@@ -1,0 +1,57 @@
+name: Signy daily CF metadata and public release check
+on:
+  push:
+    paths: ['.github/workflows/signy-release.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signy-b2-calibration
+          run-id: 50560385409
+          github-token: ${{ github.token }}
+      - name: Verify each time reference and check public catalogue links
+        run: |
+          python - <<'PY'
+          import csv,hashlib,re,time,urllib.request as u,urllib.error as err
+          from concurrent.futures import ThreadPoolExecutor
+          from collections import Counter
+          from pathlib import Path
+          manifest=next(Path('.').rglob('gdex_manifest.csv'))
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          print('manifest',sha(manifest.read_bytes()))
+          rows=list(csv.DictReader(manifest.open()))
+          assert len(rows)==109
+          name=rows[0]['file']
+          dt=name.split('_')[3]
+          for link in ['https://s3.waw3-1.cloudferro.com/mdl-native-14/native/GLOBAL_MULTIYEAR_PHY_001_030/cmems_mod_glo_phy_my_0.083deg_P1D-m_202311/'+dt[:4]+'/'+dt[4:6]+'/'+name,
+                       'https://s3.waw3-1.cloudferro.com/mdl-arco-time-025/arco/GLOBAL_MULTIYEAR_PHY_001_030/cmems_mod_glo_phy_my_0.083deg_P1D-m_202311/timeChunked.zarr/.zmetadata']:
+              try:
+                  with u.urlopen(u.Request(link,headers={'Range':'bytes=0-100'}),timeout=25) as f:
+                      print('public reference',link.split('/')[-1],f.status,f.headers.get('Content-Range'),len(f.read(101)))
+              except err.HTTPError as e: print('reference HTTP',link.split('/')[-1],e.code)
+              except OSError as e: print(type(e).__name__)
+          def inspect(row):
+              name=row['file']
+              dt=name.split('_')[3]
+              url='https://tds.gdex.ucar.edu/thredds/dodsC/files/d010049/'+dt[:4]+'/'+name+'.das'
+              for n in range(4):
+                  try:
+                      b=u.urlopen(url,timeout=50).read()
+                      break
+                  except OSError:
+                      if n==3: raise
+                      time.sleep(4)
+              s=b.decode()
+              t=s.split('time {')[1].split('}')[0]
+              assert 'calendar "gregorian"' in t and 'units "hours since 1950-01-01 00:00:00"' in t
+              assert 'MERCATOR GLORYS12V1' in s and 'CMEMS product' in s
+              return (re.search('Conventions "([^"]+)"',s)[1],sha(b)==row['das_sha256'],'202311' in s)
+          with ThreadPoolExecutor(3) as pool:
+              print('CF, match prior DAS, release label',Counter(pool.map(inspect,rows)))
+          PY
