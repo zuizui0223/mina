@@ -25,3 +25,27 @@ Run [50605501898](https://github.com/zuizui0223/mina/actions/runs/50605501898) s
 [Run 50605769236](https://github.com/zuizui0223/mina/actions/runs/50605769236) succeeded. All 325 source hashes verified; exact original 23 chinstrap excursions, 19 deployment groups, three seasons, deployment-median incremental costs 172.40961490570527 and 9217.89482092285 s. Artifact 17357647963 contains only required deidentified per-trip parameters and grouping labels (no original animal tag IDs or coordinates); archive SHA256 independently matched 09f80e29d717464a90dd897ef9d92ae6d3be1e5e75d8c0409975574a029f4270. This makes scoring possible without redistributing BAS tracks or downloading them again. Climate replay remains in progress.
 
 [Cached-input scoring run 50606121918](https://github.com/zuizui0223/mina/actions/runs/50606121918) now waits for the climate job of 50605501898 and scores the same pre-fixed method immediately when the public fields become available. It consumes the exact full-precision deidentified cost inputs verified separately, so a second BAS timeout cannot prevent scoring. No results have been read yet.
+
+## Completed native CESM-HR 23-trip analysis (2026-12-20)
+Climate job 50605501898 succeeded: all 18 source files and exactly 60 DJF monthly fields for each variable/experiment (three experiments, 20 calendar years each) verified. Public subset artifact 17357638073 archive digest independently matched 487c135719290786e595c7494f34ccf5138c0a2ada0c7af63750401861d6341e. Cached score run 50606121918 succeeded; aggregate artifact 17358086634 digest matched 2270b9d0548a6bd9b4c864e0306cbea3f07ea54cb40684bde2b4a8c3bee13b62. Full result archived in highres_results.json. Original trip-level bootstrap design and pre-fixed tolerance choices unchanged.
+
+### Native spatial support
+1047 native wet reference columns within 2–100 km; 12 and 41 within 10 and 20 km respectively. For 23 trips, native baseline columns min/median/max 4/21/421; expanded radius 4/31/656; 22/23 trips add genuinely distinct cells. At least 2, 5, or 10 wet baseline cells: 23, 19, 17 trips. Primary >=5 thus improves spatial support from 2 coarse-model trips to 19.
+
+### Results (>=5 columns, deployment-weighted medians)
+| T/S tolerance (historical anomaly calibration) | Status | Trips with nonzero loss / spatially eligible | Depth recovery % | Distance recovery % | Depth conditional pp/hour | Distance conditional pp/hour |
+|---|---|---:|---:|---:|---:|---:|
+| Primary local q90 (1.228°C, 0.385 g/kg) | high-only | 2/19 | 100 | 0 | 2849.68 | 0 |
+| Primary local q90 | shared | 0/19 | NA | NA | NA | NA |
+| Half local q90 (0.614°C, 0.192 g/kg) | high-only | 19/19 | 83.91 | 21.41 | 1875.95 | 7.37 |
+| Half local q90 | shared | 15/19 | 53.82 | 2.91 | 1087.24 | 0.95 |
+| Original CESM2 tolerance | high-only | 4/19 | 100 | 2.45 | 4845.83 | 1.22 |
+| Original CESM2 tolerance | shared | 2/19 | 96.95 | 0 | 2788.50 | 0 |
+| 1.5× local q90 | both statuses | 0/19 each | NA | NA | NA | NA |
+
+Primary: 17/19 eligible excursions have no high-emission mismatch to recover under this model and tolerance. Two remaining high-only cases in separate seasons recover all their missing reference conditions by 25% greater dive depth, none by 25% greater radius. Insufficient conditional units for an interval; unconditional median paired difference zero. No shared losses. This is an informative absence of exposure mismatch in a tolerant matching definition, not evidence against vertical recovery.
+
+Pre-specified narrower tolerance: high-only positive conditional difference 1862.89 pp/h (season-stratified deployment bootstrap 95% interval 1029.35–2261.68); unconditional paired difference 116.50 pp/h (66.09–152.04). All-season deletions retain a positive high-only conditional interval, including deletion of 2018 (111.22–2091.39). Deployment counts 14 depth wins, 1 tie, 1 radius win. Shared loss shows conditional difference 1084.05 pp/h (631.55–2011.43); all 12 nonzero-loss deployments favor depth. When dropping 2018, shared unconditional interval includes zero. The 2- and 10-cell support sensitivities retain positive intervals for both statuses in the half-tolerance analysis. Do not promote this sensitivity to primary after seeing the result.
+
+### Ecological interpretation
+At genuine local spatial resolution, expanding the horizontal range now opens new water columns for nearly all trips, yet additional vertical access can provide more environmental opportunity per estimated extra time under relatively restrictive matching. Under broader historical variability, most excursions already have access to analogous water; behavioral flexibility has little to recover. Thus the plausible biological distinction is the breadth of usable water-mass conditions, not a universal optimal strategy. No prey abundance, ingestion, energy, or reproductive benefit was measured. This one RCP-forced CESM-HR member is a separate sensitivity, not the SSP multimodel ensemble. GCB-08 unchanged pending integration decisions.
