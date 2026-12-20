@@ -7,7 +7,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 p=argparse.ArgumentParser()
-p.add_argument('--result',type=Path,default=Path('../../research/signy_highres/highres_results.json'))
+p.add_argument('--result',type=Path,default=Path('highres_results.json'))
 args=p.parse_args()
 raw=args.result.read_bytes()
 assert hashlib.sha256(raw).hexdigest()=='5e05e069cc68aad506730366b1125827be52e72ad15e87d83b00112252b8ce4b'
