@@ -2,12 +2,21 @@
 
 Current title: **Vertical foraging flexibility can partly buffer climate exposure in breeding penguins**
 
-- [Build workflow](../../.github/workflows/gcb08-r6.yml) / [Revision code](submit_r6.py) / [Actions run](https://github.com/zuizui0223/mina/actions/runs/50995610337).
+- [Build workflow](../../.github/workflows/gcb08-r6.yml) / [Revision code](submit_r6.py) / [Actions run](https://github.com/zuizui0223/mina/actions/runs/50996028772).
 - Source: checksum-verified 08r5 artifact, no new climate or movement estimates. Four numbered main figures focus on vertical displacement, observed foraging depth, directional opportunity and time, and residual exposure/spatial support. Original main figures 3–6 are preserved in extended supporting figures E1–E4.
 - Main text, Biology supplement, regional appendix, extended figures and cover letter are rendered by Actions. Download its artifact after the run succeeds.
-- Author-review status: author names/affiliations/contact, ORCID, funding, competing interests, authorship/contributions, AI disclosure verification, conflict checks for provisional reviewers, and permanent archive DOI/licence/permissions remain pending. The separately referenced original physical supplement must be included and cross-checked in the submission package.
+- Author-review status: author names/affiliations/contact, ORCID, funding, competing interests, authorship/contributions, AI disclosure verification, conflict checks for provisional reviewers, and permanent archive DOI/licence/permissions remain pending. The original 30-page physical supplement is included unchanged by the current workflow. Its machine-readable tables and source versions remain at [physical supplement table index](../GCB-02/support/v0.23/TABLE_INDEX.csv); check these links and permissions in the final submission package.
 - GCB checklist: https://onlinelibrary.wiley.com/pb-assets/assets/13652486/docs/GCB-initial-submission-checklist-DEC%202025-1764746800740.pdf
 - No submission, public data deposit, or reviewer contact was undertaken.
+
+## Supporting information reading guide
+
+1. Physical supplement: original ST/SR definitions and Tables S1–S14, including S6–S7 source inventory; [original PDF](../GCB-02/support/v0.23/mina_v023_supporting_information.pdf).
+2. Biology supplement: B1–B11 (including B1a), observed dive/feeding data, B2 null and time budgets; sections 15–16 contain the local native/coarsened results.
+3. Regional appendix: geographic and physical sensitivity, including Ross Sea Table R1.
+4. Extended figures E1–E4: repeated-dive sensitivity and broad surface context previously in main Figures 3–6.
+
+These files preserve distinct reference populations. They are not independent replicates or a single pooled analysis. SI compression and final citation/permission checks remain author-review tasks.
 
 ## Previous versions (historical record)
 
