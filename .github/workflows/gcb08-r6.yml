@@ -14,7 +14,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: manuscript/GCB-08
+          sparse-checkout: |
+            manuscript/GCB-08
+            manuscript/GCB-02/support/v0.23
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
           name: GCB-08r5
@@ -58,6 +63,8 @@ jobs:
               assert Path(f+'.pdf').stat().st_size>10000
           PY
           rm *.pdf.txt
+          cp ../manuscript/GCB-02/support/v0.23/mina_v023_supporting_information.pdf mina_GCB_physical_supplement.pdf
+          pdfinfo mina_GCB_physical_supplement.pdf | grep Pages
           sha256sum *.docx *.pdf *.csv *.py *.json Figure*.png REPRODUCTION_AND_DEPOSIT.md REVIEWER_SOURCES.md > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
