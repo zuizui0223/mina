@@ -1,3 +1,17 @@
+# GCB-08r7 · Consolidated supporting information (author review)
+
+**Vertical foraging flexibility can partly buffer climate exposure in breeding penguins**
+
+The reviewer-facing SI is now a single PDF with a linked contents page: physical and regional methods summary, complete biological analyses (including null results and all sensitivity analyses), and directly cited supporting figures and table. The full four r6 appendices (76 original pages) remain intact in the separately bookmarked technical archive. Source r6 is frozen on its own branch. No climate, movement or statistical estimates have been changed.
+
+- [Main manuscript PDF](mina_GCB_manuscript.pdf) · [Word](mina_GCB_manuscript.docx)
+- [Consolidated SI](mina_GCB_supporting_information.pdf) · [Technical archive](mina_GCB_technical_archive.pdf) · [Editable biological section](mina_GCB_biology_review.docx)
+- [Submission responses](mina_GCB_cover_letter.pdf) · [Manifest](SI_MANIFEST.json) · [Build code](consolidate_si.py) · [Actions](https://github.com/zuizui0223/mina/actions/runs/51001690559)
+- Correction: 36.4% versus 8.2% is the paired 25% depth/radius comparison across **12** Adélie deployments; the distinct repeated-dive analysis has **11** qualifying deployments. Corrected abstract, results and Figure 3, not estimates.
+- For submission, use the consolidated SI as the primary supplement and make the technical archive and indexed original tables accessible to reviewers; if access to GitHub is restricted, upload them as additional reviewer-accessible material. Permanent DOI, reuse permissions, licence, author declarations and final author approval remain pending. No external deposit or journal submission was made.
+
+## Historical r6 record
+
 # GCB-08r6 · Submission candidate (author review)
 
 Current title: **Vertical foraging flexibility can partly buffer climate exposure in breeding penguins**
