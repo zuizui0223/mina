@@ -2,7 +2,7 @@
 
 Current title: **Vertical foraging flexibility can partly buffer climate exposure in breeding penguins**
 
-- [Build workflow](../../.github/workflows/gcb08-r6.yml) / [Revision code](submit_r6.py) / [Actions run](https://github.com/zuizui0223/mina/actions/runs/50996028772).
+- [Build workflow](../../.github/workflows/gcb08-r6.yml) / [Revision code](submit_r6.py) / [Actions run](https://github.com/zuizui0223/mina/actions/runs/50996376977).
 - Source: checksum-verified 08r5 artifact, no new climate or movement estimates. Four numbered main figures focus on vertical displacement, observed foraging depth, directional opportunity and time, and residual exposure/spatial support. Original main figures 3–6 are preserved in extended supporting figures E1–E4.
 - Main text, Biology supplement, regional appendix, extended figures and cover letter are rendered by Actions. Download its artifact after the run succeeds.
 - Author-review status: author names/affiliations/contact, ORCID, funding, competing interests, authorship/contributions, AI disclosure verification, conflict checks for provisional reviewers, and permanent archive DOI/licence/permissions remain pending. The original 30-page physical supplement is included unchanged by the current workflow. Its machine-readable tables and source versions remain at [physical supplement table index](../GCB-02/support/v0.23/TABLE_INDEX.csv); check these links and permissions in the final submission package.
