@@ -1,0 +1,85 @@
+name: GCB 08r6 submission candidate
+on:
+  push:
+    branches: [review/gcb-08-r6]
+    paths: ['.github/workflows/gcb08-r6.yml','manuscript/GCB-08/submit_r6.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: manuscript/GCB-08
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r5
+          run-id: 50628392495
+          github-token: ${{ github.token }}
+          path: output
+      - name: Verify source and prepare rendering
+        run: |
+          (cd output && sha256sum -c SHA256SUMS)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-liberation
+          pip install python-docx==1.2.0 matplotlib==3.10.3
+      - name: Revise and validate
+        run: |
+          cp manuscript/GCB-08/{submit_r6.py,README.md} output/
+          cd output
+          python submit_r6.py
+          rm mina_GCB_*.pdf
+          libreoffice -env:UserInstallation=file:///tmp/mina08r6 --headless --convert-to pdf mina_GCB_*.docx
+          for f in mina_GCB_*.pdf; do pdfinfo "$f" | grep Pages; pdftotext -layout "$f" "$f.txt"; done
+          python - <<'PY'
+          from docx import Document
+          from pathlib import Path
+          import re
+          m=Document('mina_GCB_manuscript.docx')
+          s=' '.join(p.text for p in m.paragraphs)
+          for v in ['36.4%','8.2%','17.7%','13.5%','154 min','3.9','6.0','Pygoscelis adeliae','Pygoscelis antarcticus','Pygoscelis papua','Fig. E1','Fig. E2','Figure 3','Figure 4']:
+              assert v in s,v
+          assert len(m.sections[0]._sectPr.xpath('./w:lnNumType'))==1
+          assert all((q.paragraph_format.line_spacing==2.0) for q in m.paragraphs if q.text.startswith('Breeding penguins must'))
+          assert len(next(p.text for p in m.paragraphs if p.text.startswith('Breeding penguins must')).split())<=300
+          assert len(m.inline_shapes)==5, len(m.inline_shapes)
+          e=Document('mina_GCB_extended_figures.docx')
+          assert len(e.inline_shapes)==4
+          c=Document('mina_GCB_cover_letter.docx')
+          qs=[p for p in c.paragraphs if p.style.name=='Heading 2']
+          assert len(qs)==7
+          for p in c.paragraphs:
+              if p.style.name=='Normal': assert len(p.text.split())<=50
+          for f in ['mina_GCB_manuscript','mina_GCB_biology','mina_GCB_regional_appendix','mina_GCB_extended_figures','mina_GCB_cover_letter']:
+              assert Path(f+'.pdf').stat().st_size>10000
+          PY
+          rm *.pdf.txt
+          sha256sum *.docx *.pdf *.csv *.py *.json Figure*.png REPRODUCTION_AND_DEPOSIT.md REVIEWER_SOURCES.md > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r6
+          path: output/
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/review/gcb-08-r6' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r6
+          path: output
+      - run: |
+          cp output/mina_GCB_*.{docx,pdf} output/Figure*.png output/{REPRODUCTION_AND_DEPOSIT.md,REVIEWER_SOURCES.md,SHA256SUMS} manuscript/GCB-08/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f manuscript/GCB-08/mina_GCB_*.{docx,pdf} manuscript/GCB-08/Figure*.png manuscript/GCB-08/{REPRODUCTION_AND_DEPOSIT.md,REVIEWER_SOURCES.md,SHA256SUMS}
+          git diff --cached --quiet || git commit -m 'Publish GCB-08r6 author-review submission candidate'
+          git push origin HEAD:review/gcb-08-r6
