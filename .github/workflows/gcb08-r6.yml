@@ -82,4 +82,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f manuscript/GCB-08/mina_GCB_*.{docx,pdf} manuscript/GCB-08/Figure*.png manuscript/GCB-08/{REPRODUCTION_AND_DEPOSIT.md,REVIEWER_SOURCES.md,SHA256SUMS}
           git diff --cached --quiet || git commit -m 'Publish GCB-08r6 author-review submission candidate'
+          git pull --rebase origin review/gcb-08-r6
           git push origin HEAD:review/gcb-08-r6
