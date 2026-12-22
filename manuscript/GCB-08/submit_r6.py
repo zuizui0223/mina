@@ -29,7 +29,7 @@ def revise_header(doc):
     for sec in doc.sections:
         for para in sec.header.paragraphs:
             if '08r' in para.text:
-                replace(para,re.sub(r'08r[345]', '08r6',para.text))
+                replace(para,re.sub(r'08r[345]', '08r6',para.text).replace('20 DEC 2026','22 DEC 2026'))
 def rename_refs(s):
     # Simultaneous substitution: retained original maps become Fig. 4;
     # original directional panels become Fig. 1; former figures 3–6 become E1–E4.
@@ -190,6 +190,10 @@ for fn in ['mina_GCB_biology.docx','mina_GCB_regional_appendix.docx']:
         new=re.sub(r'(?i)main (Fig(?:ure)?\.?\s*)E([1-4])',r'Supporting \1E\2',new)
         new=re.sub(r'(?i)main (Fig(?:ure)?\.?\s*)1([d-g])',r'main \g<1>2\2',new)
         if new!=old: replace(q,new)
+    if fn.endswith('regional_appendix.docx'):
+        for sh in s.inline_shapes:
+            sh.width=int(sh.width*.88)
+            sh.height=int(sh.height*.88)
     revise_header(s);s.save(fn)
 # GCB checklist: seven items; first five responses each <=50 words.
 cover=Document('mina_GCB_cover_letter.docx')
@@ -207,6 +211,12 @@ qs=[
 for h,a in qs:
     assert len(a.split())<=50,(h,len(a.split()))
     cover.add_heading(h,level=2);cover.add_paragraph(a)
+for q in cover.paragraphs:
+    q.paragraph_format.line_spacing=1.04
+    q.paragraph_format.space_before=Pt(4 if q.style.name=='Heading 2' else 0)
+    q.paragraph_format.space_after=Pt(4)
+    if q.style.name=='Normal':
+        for run in q.runs: run.font.size=Pt(11)
 revise_header(cover);cover.save('mina_GCB_cover_letter.docx')
 Path('REVIEWER_SOURCES.md').write_text('# Provisional reviewers — verify author and data conflicts before submission\n\n- Kyle Elliott: https://www.mcgill.ca/macdonald/kyle-elliott\n- Malin Pinsky: https://campusdirectory.ucsc.edu/cd_detail?uid=mpinsky\n- Scott Shaffer: https://www.sjsu.edu/people/scott.shaffer/index.html\n- Alexa Fredston: https://directory.ucsc.edu/cd_detail?guid=G097258264\n- Emily Shepard: https://www1-jetnexus.swan.ac.uk/staff/e.l.c.shepard/\n',encoding='utf-8')
 print('Abstract words:',len(p[3].text.split()))
