@@ -1,0 +1,69 @@
+name: GCB 08r7 consolidated supporting information
+on:
+  push:
+    branches: [review/gcb-08-r7]
+    paths: ['.github/workflows/gcb08-r7.yml','manuscript/GCB-08/consolidate_si.py']
+  workflow_dispatch:
+permissions: {contents: read, actions: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: manuscript/GCB-08
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r6
+          run-id: 50996376977
+          github-token: ${{ github.token }}
+          path: source
+      - run: |
+          (cd source && sha256sum -c SHA256SUMS)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-liberation
+          pip install python-docx==1.2.0 matplotlib==3.10.3 pymupdf==1.26.6 reportlab==4.4.10
+      - run: |
+          cp manuscript/GCB-08/consolidate_si.py source/
+          cd source
+          python consolidate_si.py
+          mkdir -p ../output/submission ../output/reproduction
+          cp submission/* ../output/submission/
+          cp reproduction/mina_GCB_technical_archive.pdf reproduction/biology_review.docx ../output/reproduction/
+          cp SI_MANIFEST.json consolidate_si.py Figure3_directional_cost.png ../output/
+          cp REPRODUCTION_AND_DEPOSIT.md REVIEWER_SOURCES.md B2_report.json highres_results.json coarsen_results.json coarsen_trip_scores.csv ../output/reproduction/
+          cd ../output
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r7
+          path: output/
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/review/gcb-08-r7' && github.event_name == 'push'
+    permissions: {contents: write}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r7
+          path: output
+      - run: |
+          d=manuscript/GCB-08
+          cp output/submission/* "$d/"
+          cp output/reproduction/mina_GCB_technical_archive.pdf "$d/"
+          cp output/reproduction/biology_review.docx "$d/mina_GCB_biology_review.docx"
+          cp output/{SI_MANIFEST.json,Figure3_directional_cost.png} "$d/"
+          (cd "$d" && sha256sum mina_GCB_manuscript.{docx,pdf} mina_GCB_cover_letter.{docx,pdf} mina_GCB_supporting_information.pdf mina_GCB_technical_archive.pdf mina_GCB_biology_review.docx SI_MANIFEST.json Figure3_directional_cost.png consolidate_si.py > SHA256SUMS)
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$d"/{mina_GCB_manuscript.docx,mina_GCB_manuscript.pdf,mina_GCB_cover_letter.docx,mina_GCB_cover_letter.pdf,mina_GCB_supporting_information.pdf,mina_GCB_technical_archive.pdf,mina_GCB_biology_review.docx,SI_MANIFEST.json,Figure3_directional_cost.png,SHA256SUMS}
+          git diff --cached --quiet || git commit -m 'Publish GCB-08r7 consolidated reviewer package'
+          git pull --rebase origin review/gcb-08-r7
+          git push origin HEAD:review/gcb-08-r7
