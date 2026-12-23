@@ -1,0 +1,74 @@
+name: GCB 08r8 submission preflight
+on:
+  push:
+    branches: [review/gcb-08-r8]
+    paths: ['.github/workflows/gcb08-r8.yml','manuscript/GCB-08/finalize_r8.py','manuscript/GCB-08/deposit_preflight.py']
+  workflow_dispatch:
+permissions: {contents: read, actions: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r6
+          run-id: 50996376977
+          github-token: ${{ github.token }}
+          path: source
+      - run: |
+          (cd source && sha256sum -c SHA256SUMS)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-liberation fonts-dejavu-core imagemagick
+          pip install python-docx==1.2.0 matplotlib==3.10.3 pymupdf==1.26.6 reportlab==4.4.10
+      - run: |
+          cp manuscript/GCB-08/finalize_r8.py source/
+          cd source
+          python finalize_r8.py
+          mkdir -p ../output/submission ../output/reproduction ../output/author_review
+          cp submission/* ../output/submission/
+          cp reproduction/mina_GCB_technical_archive.pdf reproduction/biology_review.docx ../output/reproduction/
+          cp reproduction/Figure2_biology.png reproduction/Figure4cd_geography.png ../output/
+          cp SI_MANIFEST.json finalize_r8.py Figure3_directional_cost.png ../output/
+          cp REPRODUCTION_AND_DEPOSIT.md REVIEWER_SOURCES.md B2_report.json highres_results.json coarsen_results.json coarsen_trip_scores.csv ../output/reproduction/
+      - run: |
+          python manuscript/GCB-08/deposit_preflight.py . output/author_review
+          cp manuscript/GCB-08/deposit_preflight.py output/author_review/
+          cd output
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r8
+          path: output/
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/review/gcb-08-r8' && github.event_name == 'push'
+    permissions: {contents: write}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r8
+          path: output
+      - run: |
+          d=manuscript/GCB-08
+          cp output/submission/* "$d/"
+          cp output/reproduction/mina_GCB_technical_archive.pdf "$d/"
+          cp output/reproduction/biology_review.docx "$d/mina_GCB_biology_review.docx"
+          cp output/{SI_MANIFEST.json,Figure3_directional_cost.png,Figure2_biology.png,Figure4cd_geography.png} "$d/"
+          mkdir -p "$d/author_review"
+          cp output/author_review/*.csv output/author_review/*.json "$d/author_review/"
+          (cd "$d" && sha256sum mina_GCB_manuscript.{docx,pdf} mina_GCB_cover_letter.{docx,pdf} mina_GCB_supporting_information.pdf mina_GCB_technical_archive.pdf mina_GCB_biology_review.docx SI_MANIFEST.json Figure3_directional_cost.png Figure2_biology.png Figure4cd_geography.png finalize_r8.py deposit_preflight.py author_review/*.csv author_review/*.json > SHA256SUMS)
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$d"/{mina_GCB_manuscript.docx,mina_GCB_manuscript.pdf,mina_GCB_cover_letter.docx,mina_GCB_cover_letter.pdf,mina_GCB_supporting_information.pdf,mina_GCB_technical_archive.pdf,mina_GCB_biology_review.docx,SI_MANIFEST.json,Figure3_directional_cost.png,Figure2_biology.png,Figure4cd_geography.png,SHA256SUMS} "$d/author_review"
+          git diff --cached --quiet || git commit -m 'Publish GCB-08r8 preflight package'
+          git pull --rebase origin review/gcb-08-r8
+          git push origin HEAD:review/gcb-08-r8
