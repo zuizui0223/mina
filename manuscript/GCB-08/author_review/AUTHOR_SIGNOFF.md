@@ -32,3 +32,9 @@
 5. Freeze the final files only after author sign-off; no journal submission or public deposit made at this stage.
 
 GCB author instructions: https://onlinelibrary.wiley.com/page/journal/13652486/homepage/forauthors.html (checked 2026-12-23): initial submission is free format with essential elements and separate SI; cover prompts six answers (maximum 50 words each); data and code archive requirements apply to final publication, with a data availability statement at submission.
+
+## Cover question 6 — publisher records verified 2026-12-23
+- Rizzi et al. (2026), *Ecological Indicators*, 188, 115018. https://doi.org/10.1016/j.ecolind.2026.115018 — 3D ocean climate velocity.
+- Krumhardt et al. (2026), *Nature Climate Change*, 16, 364–371. https://doi.org/10.1038/s41558-026-02561-9 — Antarctic marine ecosystems and emerging climate change signals.
+- Gruenburg et al. (2025), *Nature Climate Change*, 15, 656–664. https://doi.org/10.1038/s41558-025-02300-6 — vertical climate velocity and species shifts.
+All three titles, publishing years and DOIs match the publisher records. These are relevant recent papers, not an exhaustive claim that no more recent related study exists. Author confirms the final selection.
