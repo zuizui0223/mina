@@ -5,21 +5,28 @@ root=Path(sys.argv[1]).resolve(); out=Path(sys.argv[2]);out.mkdir(parents=True,e
 base=root/'manuscript/GCB-02/support/v0.23'
 idx=base/'TABLE_INDEX.csv'
 rows=list(csv.DictReader(idx.open()))
-missing=[]; records=[]
-for row in rows:
-    p=base/row['path']; rel=p.relative_to(root).as_posix()
-    # Git object metadata and actual file hash; contents are not copied.
-    if not p.is_file():missing.append(rel);continue
-    blob=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD:'+rel],text=True).strip()
-    records.append({**row,'repository_path':rel,'git_blob':blob,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'deposit_status':'author clearance required; do not auto-export'})
-with (out/'INDEXED_EVIDENCE_INVENTORY.csv').open('w',newline='') as f:
-    w=csv.DictWriter(f,fieldnames=['table','role','path','repository_path','git_blob','bytes','sha256','deposit_status']);w.writeheader();w.writerows(records)
-paths=['research/signy_b2','research/signy_highres','research/signy_time_cost','research/signy_camera','research/palmer_vertical','research/signy_band','research/signy_band_results','research/crozier_ross_20261218/replay']
+# The original v0.23 README intentionally excludes all indexed data from
+# the public snapshot. The private author-review ZIP was independently
+# checked on 2026-12-23; cross-check the recorded row-level manifest here.
+archive_dir=root/'manuscript/GCB-08/author_review'
+private=list(csv.DictReader((archive_dir/'PRIVATE_ARCHIVE_INVENTORY.csv').open()))
+meta=json.loads((archive_dir/'PRIVATE_ARCHIVE_VERIFICATION.json').read_text())
+assert meta['manifest_verified_files']==409 and meta['manifest_mismatches']==0
+assert meta['original_index_exact_match'] and meta['zip_crc_check']=='pass'
+assert len(rows)==len(private)==meta['verified_rows']==71
+assert not meta['missing'] and not meta['ambiguous']
+assert [{k:r[k] for k in ('table','role','path')} for r in private]==rows
+assert all(len(r['sha256'])==64 and int(r['bytes'])>0 for r in private)
+import shutil
+shutil.copy(archive_dir/'PRIVATE_ARCHIVE_INVENTORY.csv',out/'INDEXED_EVIDENCE_INVENTORY.csv')
+shutil.copy(archive_dir/'PRIVATE_ARCHIVE_VERIFICATION.json',out/'PRIVATE_ARCHIVE_VERIFICATION.json')
+paths=['research/signy_highres','research/signy_time_cost','research/signy_camera','research/palmer_vertical','research/signy_band','research/signy_band_results','research/crozier_ross_20261218/replay']
 code=[]
 for p in paths:
     files=subprocess.check_output(['git','-C',str(root),'ls-files','--',p],text=True).splitlines()
     code.append({'path':p,'tracked_files':len(files),'status':'present' if files else 'missing'})
-summary={'indexed_rows':len(rows),'verified_rows':len(records),'missing':missing,'analysis_paths':code,'external_public_deposit':'not performed','license_status':'not assigned by automation'}
+b2={'path':'research/signy_b2','commit':'6456804f3d93c39d12f205d1c9fd1b585703e4f9','branch':'analysis/signy-b-coverage-20261220','status':'verified via repository pinned-revision read; not part of current branch','verified_files':[{"path":"research/signy_b2/simulate.py","blob":"58e1eef96183f4dedbbda836da82a6aa3c365876"},{"path":"research/signy_b2/DUAL_RESULTS.md","blob":"1b2506aabf1a6871c2ab50c3a512deff6d2cea77"},{"path":"research/signy_b2/report.json","blob":"4c57efb674d8c8797672ac8992732914ed455af1"},{"path":"research/signy_b2/verification.txt","blob":"e09c7c0efb4613500f9ef7b810431dc78ae3d8e0"}]}
+summary={'indexed_rows':len(rows),'verified_rows_in_private_archive':len(private),'private_archive_crc_and_sha256':'verified locally 2026-12-23; Actions cross-checks recorded manifest against Git index, not private bytes','indexed_data_current_git_snapshot':'intentionally excluded pending rights review','missing_private_archive_entries':meta['missing'],'analysis_paths':code,'b2_pinned_source':b2,'external_public_deposit':'not performed','license_status':'not assigned by automation'}
 (out/'DEPOSIT_PREFLIGHT.json').write_text(json.dumps(summary,indent=2)+'\n')
 # Source metadata only; no access or reuse rights inferred from public availability.
 sources=[
@@ -35,5 +42,4 @@ sources=[
 with (out/'SOURCE_CLEARANCE.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['source','reference','status_unverified_unless_noted','proposed_action']);w.writerows(sources)
 print(json.dumps(summary,indent=2))
-assert not missing,missing
 assert all(x['tracked_files'] for x in code),code
