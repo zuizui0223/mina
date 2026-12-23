@@ -6,7 +6,7 @@ The scientific estimates and r7 compact SI structure are frozen. This revision h
 
 - [Manuscript PDF](mina_GCB_manuscript.pdf) · [Word](mina_GCB_manuscript.docx) · [Consolidated SI](mina_GCB_supporting_information.pdf) · [Technical archive](mina_GCB_technical_archive.pdf)
 - [Cover responses](mina_GCB_cover_letter.pdf) · [Author sign-off (internal)](author_review/AUTHOR_SIGNOFF.md) · [Source clearance](author_review/SOURCE_CLEARANCE.csv) · [Indexed evidence inventory](author_review/INDEXED_EVIDENCE_INVENTORY.csv) · [Deposit preflight](author_review/DEPOSIT_PREFLIGHT.json)
-- [Build and verification](https://github.com/zuizui0223/mina/actions/runs/51288937096). See Actions before using generated files.
+- [Build and verification](https://github.com/zuizui0223/mina/actions/runs/51289768284). The first preflight correctly detected that the public snapshot intentionally omits its data files. The private `mina_v023_author_review.zip` was recovered and independently checked (409/409 original manifest hashes, 71/71 indexed rows; no missing entries). The revised build cross-checks the local verification metadata against the index; no private data are uploaded. B2 code is pinned to `6456804f3d93c39d12f205d1c9fd1b585703e4f9` on its analysis branch. See Actions before using generated files.
 - No journal submission or public persistent deposit has been performed. Author approval, permissions, code licence, DOI and reviewer access remain unresolved. GCB submission is free format; see [author instructions](https://onlinelibrary.wiley.com/page/journal/13652486/homepage/forauthors.html) for current requirements.
 
 ## Historical r7 record
