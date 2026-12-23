@@ -25,7 +25,7 @@
 | Approval of derived-data release, third-party terms and final DOI | |
 
 ## Archive workflow
-1. Use `INDEXED_EVIDENCE_INVENTORY.csv` to locate and validate all existing physical evidence. Use `SOURCE_CLEARANCE.csv` to review each source-specific licence and attribution. Neither file is a licence grant.
+1. Use `INDEXED_EVIDENCE_INVENTORY.csv` to locate all 71 indexed entries in the author's saved `mina_v023_author_review.zip`. All 409 checksum-manifest entries and ZIP CRC checks passed locally on 2026-12-23. The archive is not in the public snapshot; the Actions preflight validates the recorded metadata against the Git index, not the private bytes. Use `SOURCE_CLEARANCE.csv` to review each source-specific licence and attribution. Neither file is a licence grant.
 2. Select author-owned code and permitted derived data, with README, dependencies, checksums and exact source metadata. Do not publish raw third-party data or identifying deployment-level records without reviewing source terms.
 3. Create a persistent archive draft after author approval, confirm DOI, then replace the pending data-availability text with its verified link and formal citation.
 4. Check that editors/reviewers can actually retrieve the archive and indexed tables, independent of temporary Actions artifacts.
