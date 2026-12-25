@@ -1,0 +1,60 @@
+name: GCB-08r11 integrated warming and Palmer
+on:
+  push:
+    branches: ['review/gcb-08-r11-integrated']
+    paths: ['.github/workflows/gcb-08r11-integrated.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ROOT: research/gcb_integrated_20261225
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify r10 and independent Palmer scores
+        run: |
+          set -euo pipefail
+          mkdir -p inputs output palmer
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17837397519/zip" > inputs/r10.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17830380909/zip" > inputs/palmer.zip
+          echo '671aa830cf091756dfdc43ab67e8b755213c6398c5d500bab4fe7ff10ed23ce7  inputs/r10.zip' | sha256sum -c -
+          echo '05226dacb86cf1a8a2f574e88869b829524a73f98ac557bd593df83792c80e4f  inputs/palmer.zip' | sha256sum -c -
+          unzip -q inputs/r10.zip -d output
+          unzip -q inputs/palmer.zip -d palmer
+          (cd output && sha256sum -c SHA256SUMS)
+          echo 'da4debee300074b7aa2c405f819cacb24f11edf8a15694440a127cc14182b119  palmer/palmer_recovery_summary.json' | sha256sum -c -
+      - name: Run paired model diagnostics and integrate verified text
+        run: |
+          python -m pip install pandas==2.2.3 numpy python-docx reportlab pypdf
+          python "$ROOT/path_diagnostic.py" output/reproduction/warming/model_all.csv diagnostic
+          python "$ROOT/revise_r11.py" output palmer diagnostic
+          cp "$ROOT/"*.py output/reproduction/integrated/
+      - name: Render and validate the consolidated submission
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+          rm output/submission/mina_GCB_{manuscript,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb-r11-lo --headless --convert-to pdf --outdir output/submission output/submission/mina_GCB_manuscript.docx output/submission/mina_GCB_cover_letter.docx
+          pdftotext output/submission/mina_GCB_manuscript.pdf /tmp/r11.txt
+          grep -q '10.15784/602035' /tmp/r11.txt
+          grep -q '48.2%' /tmp/r11.txt
+          grep -q '7.3 percentage points' /tmp/r11.txt
+          pdftotext output/submission/mina_GCB_supporting_information.pdf /tmp/r11si.txt
+          grep -q 'Table S18' /tmp/r11si.txt
+          grep -q 'Table S19' /tmp/r11si.txt
+          cd output
+          grep -vE 'submission/mina_GCB_(manuscript|cover_letter)\.(docx|pdf)$|submission/mina_GCB_supporting_information\.pdf$|SI_MANIFEST\.json$' SHA256SUMS | sha256sum -c -
+          mv SHA256SUMS SHA256SUMS.r10
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r11-integrated
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
