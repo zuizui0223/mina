@@ -26,7 +26,17 @@ import fsspec
 from pyproj import Geod
 def open_tas(r):
     url=r["zstore"].replace("gs://","https://storage.googleapis.com/").rstrip("/")
-    return xr.open_zarr(fsspec.get_mapper(url),consolidated=True,decode_times=True,use_cftime=True)
+    try:
+        return xr.open_zarr(fsspec.get_mapper(url),consolidated=True,decode_times=True,use_cftime=True)
+    except ValueError as e:
+        if "cannot reshape" not in str(e):raise
+        # Same pinned store, direct array metadata rather than stale consolidated index.
+        import urllib.request
+        direct={}
+        for key in (".zattrs","time/.zarray","time/.zattrs","tas/.zarray","tas/.zattrs"):
+            with urllib.request.urlopen(url+"/"+key,timeout=60) as f:direct[key]=sha(f.read())
+        print("Direct metadata fallback",json.dumps(dict(store=url,hashes=direct,error=str(e))),flush=True)
+        return xr.open_zarr(fsspec.get_mapper(url),consolidated=False,decode_times=True,use_cftime=True)
 def gmst(row):
     url=row["zstore"].replace("gs://","https://storage.googleapis.com/").rstrip("/")
     import urllib.request
@@ -38,16 +48,25 @@ def gmst(row):
         lat=ds.lat.values; lon=ds.lon.values
         assert len(lat)>2 and np.all(np.diff(lat)>0) and len(lon)>2
         dl=np.diff(np.sort(lon%360));assert np.allclose(dl,dl[0]) and np.isclose(dl[0]*len(lon),360)
-        # Exact latitude-strip weights from bounds when supplied, otherwise regular midpoints.
-        b=ds.lat.attrs.get("bounds")
-        if b in ds:
-            bounds=ds[b].values
-            assert bounds.shape==(len(lat),2)
+        # Gaussian latitude weights are exact quadrature on sin(latitude).
+        from scipy.special import roots_legendre
+        nodes,gauss=roots_legendre(len(lat))
+        if np.allclose(np.sin(np.deg2rad(lat)),nodes,atol=2e-6,rtol=0):
+            weights=gauss
+            print("GMST Gaussian grid",row["source_id"],len(lat),flush=True)
         else:
-            assert np.allclose(np.diff(lat),np.diff(lat)[0])
-            mid=(lat[1:]+lat[:-1])/2; bounds=np.stack([np.r_[-90,mid],np.r_[mid,90]],1)
-        assert np.isclose(bounds[0,0],-90) and np.isclose(bounds[-1,1],90) and np.allclose(bounds[:-1,1],bounds[1:,0])
-        w=xr.DataArray(np.diff(np.sin(np.deg2rad(bounds)),axis=1).ravel(),dims="lat",coords={"lat":ds.lat})
+            b=ds.lat.attrs.get("bounds")
+            if b in ds:
+                bounds=np.sort(np.asarray(ds[b].values,float),axis=1)
+                assert bounds.shape==(len(lat),2)
+            else:
+                assert np.allclose(np.diff(lat),np.diff(lat)[0])
+                mid=(lat[1:]+lat[:-1])/2; bounds=np.stack([np.r_[-90,mid],np.r_[mid,90]],1)
+            assert np.isclose(bounds[0,0],-90,atol=1e-4) and np.isclose(bounds[-1,1],90,atol=1e-4) and np.allclose(bounds[:-1,1],bounds[1:,0],atol=1e-4,rtol=0)
+            assert np.all((lat>=bounds[:,0])&(lat<=bounds[:,1]))
+            weights=np.diff(np.sin(np.deg2rad(bounds)),axis=1).ravel()
+        assert np.all(weights>0) and np.isclose(weights.sum(),2,atol=1e-6)
+        w=xr.DataArray(weights,dims="lat",coords={"lat":ds.lat})
         out=[]
         for start in range(0,ds.sizes["time"],120):
             chunk=x.isel(time=slice(start,start+120)).load()
@@ -65,7 +84,7 @@ def windows(rows):
     baseline=avg(h,1850,1900)
     all_years=pd.concat([h[h.year<=2014],f[f.year>=2015]])
     candidates={start:avg(all_years,start,start+19)-baseline for start in range(2015,2082)}
-    w=[dict(start=l,end=l+19,warming=candidates[l],label="calendar") for l in (2021,2041,2061,2081)]
+    w=[dict(start=l,end=l+19,warming=candidates[l],label=f"calendar_{l}") for l in (2021,2041,2061,2081)]
     for level in (1.5,2,3,4):
         cross=next((s for s,v in candidates.items() if v>=level),None)
         if cross is not None:w.append(dict(start=cross,end=cross+19,warming=candidates[cross],label="gwl_"+str(level)))
@@ -92,6 +111,34 @@ def main():
         n=[p for p in z.namelist() if Path(p).name=="vertical_fields.npz"]; assert len(n)==1
         with np.load(io.BytesIO(z.read(n[0])),allow_pickle=False) as x: base=dict(x)
     assert np.array_equal(base["raw_index"],use) and np.array_equal(base["native_index"],old["native_index"][use])
+    # Rebuild the original 9-surface mapping exactly, no wet/deep rescue.
+    surface={(r["variable_id"],r["experiment_id"]):r for r in inv["original_surface_stores"] if r["source_id"]==MODEL}
+    assert len(surface)==9
+    prev={(r["variable"],r["experiment"]):r for r in rec["sources"]}
+    for k,r in surface.items():assert prev[k]["metadata_sha256"]==r["metadata_sha256"] and prev[k]["zstore"]==r["zstore"]
+    gs={};maps={};surface_base=("siconc","historical")
+    for key in [surface_base]+sorted(set(surface)-{surface_base}):
+        v,e=key
+        with native.open_store(surface[key]) as ds:
+            la,lo,_=native.geometry(ds,v);g=c.unique_centers(la,lo);c.timeindices(ds,e)
+        gs[key]=g
+        if key==surface_base:ref=g;maps[key]=np.arange(len(g["y"]));continue
+        m,stat=c.correspondence(ref,g);assert stat["match_fraction"]>=.95;maps[key]=m
+    wet=np.logical_and.reduce([x>=0 for x in maps.values()])
+    for v in c.AXES:
+        key=(v,"historical");g=gs[key];sel=np.flatnonzero(wet);j=maps[key][sel]
+        with native.open_store(surface[key]) as ds:
+            ii=c.timeindices(ds,"historical")
+            a=native.normalize(ds[v].isel(time=ii[:3]).values,v,ds[v].attrs["units"])
+        wet[sel[~np.isfinite(a[:,g["y"][j],g["x"][j]]).all(0)]]=False
+    ids=np.flatnonzero(wet);tree=cKDTree(ref["xyz"][ids]);_,j=tree.query(native.xyz(old["lat"],old["lon"]));mapped=ids[j]
+    md=native.GEOD.inv(old["lon"],old["lat"],ref["lon"][mapped],ref["lat"][mapped])[2]/1000
+    ok=np.isfinite(md)&(md<=100);selected=np.unique(mapped[ok]);back=np.searchsorted(selected,mapped);back[~ok]=0
+    assert np.array_equal(back,old["native_index"])
+    assert np.allclose(md,old["mapping_km"],atol=1e-7,rtol=0,equal_nan=True)
+    basecells=mapped[use]
+    np.savez_compressed(O/"native_geometry.npz",lat=ref["lat"][basecells],lon=ref["lon"][basecells])
+    print("Original native geometry verified",MODEL,len(basecells),flush=True)
     new=json.loads(Path("catalog_rows.json").read_text()); rows=[r for r in new if r["source_id"]==MODEL]
     tas={r["experiment_id"]:r for r in rows if r["variable_id"]=="tas" and r["status"]=="verified_metadata"}
     assert {"historical",SCEN}<=set(tas), "missing same-member tas"
@@ -126,32 +173,7 @@ def main():
     total=sum(j["decoded_bytes"] for j in budget)
     (O/"budget.json").write_text(json.dumps(dict(model=MODEL,scenario=SCEN,decoded_bytes=total,items=budget),indent=2))
     assert total<=100e9,("scenario decoded budget",total)
-    # Rebuild the original 9-surface mapping exactly, no wet/deep rescue.
-    surface={(r["variable_id"],r["experiment_id"]):r for r in inv["original_surface_stores"] if r["source_id"]==MODEL}
-    assert len(surface)==9
-    prev={(r["variable"],r["experiment"]):r for r in rec["sources"]}
-    for k,r in surface.items():assert prev[k]["metadata_sha256"]==r["metadata_sha256"] and prev[k]["zstore"]==r["zstore"]
-    gs={};maps={};base=("siconc","historical")
-    for key in [base]+sorted(set(surface)-{base}):
-        v,e=key
-        with native.open_store(surface[key]) as ds:
-            la,lo,_=native.geometry(ds,v);g=c.unique_centers(la,lo);c.timeindices(ds,e)
-        gs[key]=g
-        if key==base:ref=g;maps[key]=np.arange(len(g["y"]));continue
-        m,stat=c.correspondence(ref,g);assert stat["match_fraction"]>=.95;maps[key]=m
-    wet=np.logical_and.reduce([x>=0 for x in maps.values()])
-    for v in c.AXES:
-        key=(v,"historical");g=gs[key];sel=np.flatnonzero(wet);j=maps[key][sel]
-        with native.open_store(surface[key]) as ds:
-            ii=c.timeindices(ds,"historical")
-            a=native.normalize(ds[v].isel(time=ii[:3]).values,v,ds[v].attrs["units"])
-        wet[sel[~np.isfinite(a[:,g["y"][j],g["x"][j]]).all(0)]]=False
-    ids=np.flatnonzero(wet);tree=cKDTree(ref["xyz"][ids]);_,j=tree.query(native.xyz(old["lat"],old["lon"]));mapped=ids[j]
-    md=native.GEOD.inv(old["lon"],old["lat"],ref["lon"][mapped],ref["lat"][mapped])[2]/1000
-    ok=np.isfinite(md)&(md<=100);selected=np.unique(mapped[ok]);back=np.searchsorted(selected,mapped);back[~ok]=0
-    assert np.array_equal(back,old["native_index"])
-    assert np.allclose(md,old["mapping_km"],atol=1e-7,rtol=0,equal_nan=True)
-    basecells=mapped[use];valid=np.ones(len(use),bool);vmap={};stats=[]
+    valid=np.ones(len(use),bool);vmap={};stats=[]
     for key,g in vd.items():
         mm,stat=c.correspondence(ref,g);assert stat["match_fraction"]>=.95,stat
         a=mm[basecells];valid&=a>=0;vmap[key]=a;stats.append(dict(variable=key[0],experiment=key[1],**stat))
