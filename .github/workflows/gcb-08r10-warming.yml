@@ -1,0 +1,59 @@
+name: GCB-08r10 warming levels and historical validation
+on:
+  push:
+    branches: ['review/gcb-08-r10-warming']
+    paths: ['.github/workflows/gcb-08r10-warming.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ROOT: research/gcb_warming_20261225
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact pinned source archives
+        run: |
+          set -euo pipefail
+          mkdir -p inputs output
+          for id in 17834336290 17836207263 17836393788 17827634403; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/$id.zip"
+          done
+          echo '98904fe0ca1638d78b81abfc223c1187b6f29f3fb340d0e248ebdd599b33d017  inputs/17827634403.zip' | sha256sum -c -
+          unzip -q inputs/17827634403.zip -d output
+          (cd output && sha256sum -c SHA256SUMS)
+      - name: Reaggregate 39 actual cases and revise manuscript, figure, SI
+        run: |
+          python -m pip install pandas==2.2.3 numpy matplotlib python-docx reportlab pypdf
+          python "$ROOT/aggregate_complete.py" inputs output/reproduction/warming
+          python "$ROOT/revise_r10.py" output output/reproduction/warming
+          cp "$ROOT/"*.py output/reproduction/warming/
+      - name: Render author-review PDFs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+          rm output/submission/mina_GCB_{manuscript,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb-r10-lo --headless --convert-to pdf --outdir output/submission output/submission/mina_GCB_manuscript.docx output/submission/mina_GCB_cover_letter.docx
+          pdftotext output/submission/mina_GCB_manuscript.pdf /tmp/r10.txt
+          grep -q 'Figure 5' /tmp/r10.txt
+          grep -q '29.5%' /tmp/r10.txt
+          grep -q 'WOA23' /tmp/r10.txt
+          pdftotext output/submission/mina_GCB_supporting_information.pdf /tmp/r10si.txt
+          grep -q 'Table S17d' /tmp/r10si.txt
+          pdfinfo output/submission/mina_GCB_manuscript.pdf | grep Pages
+          pdfinfo output/submission/mina_GCB_supporting_information.pdf | grep Pages
+          cd output
+          grep -vE 'submission/mina_GCB_(manuscript|cover_letter)\.(docx|pdf)$|submission/mina_GCB_supporting_information\.pdf$|SI_MANIFEST\.json$' SHA256SUMS | sha256sum -c -
+          mv SHA256SUMS SHA256SUMS.r9
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r10-warming
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
