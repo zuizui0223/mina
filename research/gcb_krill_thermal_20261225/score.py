@@ -41,6 +41,11 @@ def g(t,offset=0):return .0078*(t+offset)-.0101*(t+offset)**2
 assert g(1.0)>g(2.0) and g(-1.0)<g(0.0) and g(1)==g(1)
 assert np.allclose(inter(np.array([[[1.,3.]]]),np.ones((1,2),bool),np.array([20.,40.]),30),2)
 assert np.isnan(inter(np.array([[[1.,3.]]]),np.ones((1,2),bool),np.array([20.,40.]),50)).all()
+# Multiple cells and months: guard against NumPy advanced-index axis reordering.
+test=np.arange(3*5*2*2).reshape(3,5,2,2)
+selected=np.take(test[...,0],[1,3,4],axis=1)
+assert selected.shape==(3,3,2) and np.array_equal(selected[:,1,:],test[:,3,:,0])
+assert inter(selected,np.ones((3,2),bool),np.array([20.,40.]),30).shape==(3,3)
 G=Geod(ellps="WGS84");rows=[]
 for case in roster:
     model,scenario=case["model"],case["scenario"]
@@ -49,21 +54,25 @@ for case in roster:
     j=int(np.argmin(abs(z-30)));assert abs(z[j]-30)<=10
     wet=np.logical_and.reduce([np.isfinite(a[e]).all(axis=(0,3)) for e in ("historical","ssp245","ssp585")]);wet&=wet[:,0,None]
     _,first,iv=np.unique(a["native_index"],return_index=True,return_inverse=True)
-    H=a["historical"][:,first,:,0];W=wet[first]
+    H=np.take(a["historical"][...,0],first,axis=1);W=wet[first]
+    assert H.shape==(3,len(first),len(z)) and W.shape==(len(first),len(z))
     F=arr(fetch(case),"future_fields.npz");win=js(fetch(case),"warming_windows.json")["windows"]
     for A in [a["historical"],*F.values()]:np.testing.assert_array_equal(A,A[:,first[iv]])
     rec=js(fetch(case),"receipt.json");assert rec["model"]==model and rec["scenario"]==scenario
+    queries=[]
+    for t in f.itertuples():
+        d=G.inv(np.full(len(iv),t.lon),np.full(len(iv),t.lat),a["lon"],a["lat"])[2]/1000
+        q0=np.flatnonzero((d>2)&(d<=100));q=q0[wet[q0,j]]
+        assert len(q)>=5 and len(q)>=.8*len(q0)
+        qs,cnt=np.unique(iv[q],return_counts=True)
+        queries.append((t,qs,np.broadcast_to(cnt[None,:],(3,len(qs))).astype(float)))
     for w in win:
         s=w["start"]
         if s is None:continue
-        Y=F[str(s)][:,first,:,0];assert Y.shape==H.shape
+        Y=np.take(F[str(s)][...,0],first,axis=1);assert Y.shape==H.shape
         assert np.nanmax(abs(Y))<50 and np.nanmax(abs(H))<50
         v={d:(inter(H,W,z,d),inter(Y,W,z,d)) for d in [30,45,75,100]}
-        for t in f.itertuples():
-            d=G.inv(np.full(len(iv),t.lon),np.full(len(iv),t.lat),a["lon"],a["lat"])[2]/1000
-            q0=np.flatnonzero((d>2)&(d<=100));q=q0[wet[q0,j]]
-            assert len(q)>=5 and len(q)>=.8*len(q0)
-            qs,cnt=np.unique(iv[q],return_counts=True);weight=np.broadcast_to(cnt[None,:],(3,len(qs))).astype(float)
+        for t,qs,weight in queries:
             for target in [45,75,100]:
                 h30,y30=v[30];hd,yd=v[target]
                 h0,h1,y0,y1=[x[:,qs] for x in (h30,hd,y30,yd)]
