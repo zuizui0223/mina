@@ -38,6 +38,7 @@ def parse(d,t):
  return pd.to_datetime(str(d)+' '+str(t),errors='coerce',format='mixed')+pd.Timedelta(hours=3)
 audit=[]; trips=[]; desc=[]
 window=int(sys.argv[3]) if len(sys.argv)>3 else 30
+mode=sys.argv[4] if len(sys.argv)>4 else 'strict5'
 for file in sorted(root.glob('*.parquet')):
  print(file.name,flush=True)
  df=pd.read_parquet(file)
@@ -53,12 +54,16 @@ for file in sorted(root.glob('*.parquet')):
   dz=g.loc[g.Depth_m.notna(),['ts','Depth_m']].groupby('ts',sort=True).median().reset_index()
   if len(gps)<3 or len(dz)<3:log['reason']='missing_channel';continue
   T=secs(gps.ts);Zt=secs(dz.ts);Z=dz.Depth_m.to_numpy();lat=gps.Latitude.to_numpy();lon=gps.Longitude.to_numpy()
-  # remove isolated jumps only; recalculate after each pass
-  for _ in range(3):
+  if mode=='r8':
    v=dist(lat[1:],lon[1:],lat[:-1],lon[:-1])*1000/np.diff(T)
-   mask=np.r_[False,(v[:-1]>5)&(v[1:]>5)&(dist(lat[2:],lon[2:],lat[:-2],lon[:-2])*1000/(T[2:]-T[:-2])<=5),False]
-   if not mask.any():break
-   T,lat,lon=T[~mask],lat[~mask],lon[~mask]
+   good=np.r_[False,v<=15]|np.r_[v<=15,False]
+   T,lat,lon=T[good],lat[good],lon[good]
+  else:
+   for _ in range(3):
+    v=dist(lat[1:],lon[1:],lat[:-1],lon[:-1])*1000/np.diff(T)
+    mask=np.r_[False,(v[:-1]>5)&(v[1:]>5)&(dist(lat[2:],lon[2:],lat[:-2],lon[:-2])*1000/(T[2:]-T[:-2])<=5),False]
+    if not mask.any():break
+    T,lat,lon=T[~mask],lat[~mask],lon[~mask]
   if len(T)<3:log['reason']='gps_screen';continue
   if T[0]-int(start.timestamp())>window*60 or int(stop.timestamp())-T[-1]>window*60 or dist(lat[-1],lon[-1],lat[0],lon[0])>1:log['reason']='anchor_missing_or_disagree';continue
   log['anchors']=1
@@ -79,7 +84,7 @@ for file in sorted(root.glob('*.parquet')):
    row={**base,'trip_start_utc':str(pd.to_datetime(T[a],unit='s')),'duration_h':(T[b]-T[a])/3600,'status':'','n_cycles':0}
    trips.append(row)
    dt=np.diff(T[a:b+1]);v=dist(lat[a+1:b+1],lon[a+1:b+1],lat[a:b],lon[a:b])*1000/dt
-   if max(dt)>3600 or max(v)>5:row['status']='gps_gap_or_jump';continue
+   if max(dt)>3600 or (mode!='r8' and max(v)>5):row['status']='gps_both' if max(dt)>3600 and max(v)>5 and mode!='r8' else ('gps_gap' if max(dt)>3600 else 'gps_jump');continue
    ia,ib=np.searchsorted(Zt,[T[a],T[b]])
    tt=Zt[ia:ib]; nmin=len(np.unique(tt//60)); required=(T[b]-T[a])/60
    if len(tt)==0 or tt[0]-T[a]>300 or T[b]-tt[-1]>300 or nmin/required<.9:row['status']='depth_coverage';continue
@@ -94,8 +99,8 @@ for file in sorted(root.glob('*.parquet')):
    if len(bins)<2 or H<bins[0,0] or 1.25*H>bins[-1,0]:row['status']='depth_curve_support';continue
    D=10*(np.interp(1.25*H,bins[:,0],bins[:,1])-np.interp(H,bins[:,0],bins[:,1]))/60
    split=int(np.argmax(Rseries)); dr=np.diff(Rseries)*1000/dt
-   vout=dr[:split][(dr[:split]>0)&(dt[:split]<=600)]
-   vin=-dr[split:][(dr[split:]<0)&(dt[split:]<=600)]
+   vout=dr[:split][(dr[:split]>0)&(dt[:split]<=600)&(v[:split]<=(15 if mode=='r8' else 5))]
+   vin=-dr[split:][(dr[split:]<0)&(dt[split:]<=600)&(v[split:]<=(15 if mode=='r8' else 5))]
    if len(vout)<3 or len(vin)<3:row['status']='radial_speed_support';continue
    L=.25*R*1000*(1/np.median(vout)+1/np.median(vin))/60
    if not (np.isfinite(D) and np.isfinite(L) and D>0 and L>0):row['status']='nonpositive_cost';continue
