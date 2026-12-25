@@ -28,16 +28,27 @@ def name(task):
 def verify(task,k,x,geom):
     np.testing.assert_array_equal(np.sort(k),expected(task))
     assert x.shape==(len(k),len(geom[4]),*geom[2].shape),x.shape
-    wet=np.isfinite(x)
+    native=geom[6][None,None,:,:]>=np.arange(1,len(geom[4])+1)[None,:,None,None]
+    finite=np.isfinite(x)
+    lo,hi=(-5,40) if task[1]=="TEMP" else (0,45)
+    bad=finite & ((x<=lo)|(x>=hi))
+    wet=finite&native
     assert wet.any()
-    vals=x[wet]
-    if task[1]=="TEMP":assert vals.min()>-5 and vals.max()<40
-    else:assert vals.min()>0 and vals.max()<45
+    print("QC",task[0],task[1],int(np.min(k)), "raw min/max",float(x[finite].min()),float(x[finite].max()),
+          "wet min/max",float(x[wet].min()),float(x[wet].max()),"bad dry/wet",int((bad&~native).sum()),int((bad&native).sum()),
+          "missing wet",int((~finite&native).sum()),flush=True)
+    if (bad&native).any():
+        target=Path("quarantine")/name(task).name
+        target.parent.mkdir(exist_ok=True)
+        np.savez_compressed(target,month=k,data=x,kmt=geom[6],lat=geom[2],lon=geom[3],depth=geom[4])
+        raise AssertionError("Range violation within authoritative KMT wet cells; quarantined, not used")
+    # POP KMT is the native wet geometry; values outside it cannot enter matching.
+    return np.where(native,x,np.nan)
 def worker(task,geom):
     for attempt in range(3):
         try:
             c,v,k,x=s.fetch(task,geom)
-            verify(task,k,x,geom)
+            x=verify(task,k,x,geom)
             # Persist immediately, including tasks finishing after another task fails.
             target=name(task)
             tmp=target.with_suffix(".tmp.npz")
@@ -56,7 +67,9 @@ def main():
     assert all(len(v)==6 for v in allfiles.values())
     catalog.write_text(json.dumps(allfiles,indent=2))
     geom=s.grid(next(x[1] for x in allfiles["historical"] if x[0]=="TEMP"))
-    ys,xs,lat,lon,dep,area=geom
+    ys,xs,lat,lon,dep,area,kmt=geom
+    # The prior run recorded these exact source slices; no cached data if crop changes.
+    assert (ys.start,ys.stop,xs.start,xs.stop)==(297,351,433,488)
     tasks=[(c,*v) for c,vals in allfiles.items() for v in vals]
     Path("highres_parts").mkdir(exist_ok=True)
     todo=[]
@@ -76,14 +89,14 @@ def main():
                 errors.append((fs[f][2],repr(exc)))
                 print("FAILED",errors[-1],flush=True)
     if errors:raise RuntimeError(errors)
-    final=dict(lat=lat,lon=lon,depth=dep,area=area)
+    final=dict(lat=lat,lon=lon,depth=dep,area=area,kmt=kmt)
     for c,(_,_,lo,hi) in s.CASES.items():
         for v in ("TEMP","SALT"):
             ks=[];xs1=[]
             for t in tasks:
                 if t[:2]!=(c,v):continue
                 with np.load(name(t),allow_pickle=False) as z:
-                    k,x=z["month"],z["data"];verify(t,k,x,geom);ks.append(k);xs1.append(x)
+                    k,x=z["month"],z["data"];x=verify(t,k,x,geom);ks.append(k);xs1.append(x)
             k=np.concatenate(ks);x=np.concatenate(xs1);idx=np.argsort(k)
             np.testing.assert_array_equal(k[idx],np.array([y*12+m for y in range(lo,hi+1) for m in [0,1,11]]))
             final[c+"_"+v]=x[idx].reshape(20,3,*x.shape[1:])
