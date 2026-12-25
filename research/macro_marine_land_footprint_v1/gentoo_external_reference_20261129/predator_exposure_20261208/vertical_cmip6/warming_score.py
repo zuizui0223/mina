@@ -54,6 +54,7 @@ for t in f.itertuples():
                     return cKDTree(cand/tol).query(x/tol,p=np.inf)[0]<=1+1e-10
                 b=match(100,"same");z25=match(100,depth[j]*1.25);r25=match(125,"same");z50=match(100,50);z100=match(100,100);r300=match(300,"same");capref=match(100,depth[j]);capradius=match(125,depth[j])
                 assert all(np.all(~b|v) for v in (z25,r25,z50,z100,r300))
+                assert np.all(~capref|z25) and np.all(~capref|capradius)
                 vals.append([float(weight@~v) for v in (b,z25,r25,z50,z100,r300,capref,capradius)])
             los=np.mean(vals,axis=0);b=los[0]
             row=dict(**common,status="SCORED",method=method,q=len(q),candidate100=len(cells[100]),candidate125=len(cells[125]),baseline_loss=b)
