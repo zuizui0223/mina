@@ -89,7 +89,7 @@ for file in sorted(root.glob('*.parquet')):
    tt=Zt[ia:ib]; nmin=len(np.unique(tt//60)); required=(T[b]-T[a])/60
    if len(tt)==0 or tt[0]-T[a]>300 or T[b]-tt[-1]>300 or nmin/required<.9:row['status']='depth_coverage';continue
    log['coverage_pass']+=1
-   K=C[(C[:,0]>=T[a])&(C[:,1]<=T[b])] if len(C) else C
+   K=C[(C[:,0]>=T[a])&(C[:,0]+C[:,4]<=T[b])] if len(C) else C
    row['n_cycles']=len(K)
    Rseries=dist(lat[a:b+1],lon[a:b+1],lat[a],lon[a]);R=float(max(Rseries))
    row['R_km']=R
