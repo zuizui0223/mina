@@ -1,0 +1,86 @@
+name: GCB-08r14.3 prey thermal integration
+on:
+  push:
+    branches: [analysis/gcb-krill-thermal-depth-20261225]
+    paths: ['.github/workflows/gcb-08r14-3-prey.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+  ROOT: research/gcb_krill_thermal_20261225
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify original r14.2 and scored thermal archives
+        run: |
+          set -euo pipefail
+          mkdir -p inputs output thermal
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17846522789/zip" > inputs/r14.2.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17847523051/zip" > inputs/thermal.zip
+          echo '499e5dbd723d5930b5a09b017b361fb7ce7d52fa6cdf233ded1971fa99550d02  inputs/r14.2.zip' | sha256sum -c -
+          echo '7ed8e93cdcb79fa89aa6b451f27b761a4aaad475a61c420593504515c3a80936  inputs/thermal.zip' | sha256sum -c -
+          unzip -q inputs/r14.2.zip -d output
+          unzip -q inputs/thermal.zip -d thermal
+          (cd output && sha256sum -c SHA256SUMS)
+          (cd thermal && sha256sum -c SHA256SUMS)
+          cp output/submission/mina_GCB_manuscript.docx inputs/prior.docx
+          cp output/submission/mina_GCB_supporting_information.pdf inputs/prior-si.pdf
+      - name: Integrate thermal results and complete SI
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: python-docx==1.2.0 pymupdf==1.26.6 pandas==2.2.3 numpy==2.3.5
+          python "$ROOT/integrate_r14_3.py" output thermal
+          cp "$ROOT/integrate_r14_3.py" output/reproduction/krill_thermal/
+      - name: Render and validate scientific contents
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+          rm output/submission/mina_GCB_{manuscript,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb-r14-3-lo --headless --convert-to pdf --outdir output/submission output/submission/mina_GCB_manuscript.docx output/submission/mina_GCB_cover_letter.docx
+          python - <<'PY'
+          from docx import Document
+          from pathlib import Path
+          import re,fitz,zipfile,hashlib
+          a=Path('inputs/prior.docx');b=Path('output/submission/mina_GCB_manuscript.docx')
+          x=[p.text for p in Document(a).paragraphs];y=[p.text for p in Document(b).paragraphs]
+          assert len(y)==len(x)+1
+          assert [i for i in range(84) if x[i]!=y[i]]==[40,60,69]
+          assert all(y[i].startswith(x[i]) for i in [40,60,69])
+          assert y[85:]==x[84:] and y[84].startswith('Atkinson, A.')
+          def media(p):
+              with zipfile.ZipFile(p) as z:return {n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.startswith('word/media/')}
+          assert media(a)==media(b)
+          prior=fitz.open('inputs/prior-si.pdf');s=fitz.open('output/submission/mina_GCB_supporting_information.pdf')
+          def norm(p):
+              t=re.sub(r'GCB-08r14\.[23]','',p.get_text())
+              return re.sub(r'SI\s*\|\s*\d+\s*/\s*3[34]','',t).strip()
+          assert len(s)==34 and all(norm(s[i])==norm(prior[i]) for i in range(1,33))
+          assert '20  Krill thermal growth component by depth' in s[-1].get_text()
+          assert '9% of paired weight' in s[-1].get_text()
+          m=fitz.open('output/submission/mina_GCB_manuscript.pdf')
+          text=' '.join(p.get_text() for p in m).replace('\n',' ')
+          for claim in ['not detectably deeper','0.046 versus 0.014','10.4319/lo.2006.51.2.0973']:
+              assert claim.replace(' ','') in re.sub(r'\s+','',text),claim
+          assert all(p.get_text().strip() for p in m)
+          print('PASS unchanged existing evidence and figures, title, abstract; 34 SI pages, thermal evidence included')
+          PY
+          cd output
+          grep -vE 'submission/mina_GCB_(manuscript|cover_letter)\.(docx|pdf)$|submission/mina_GCB_supporting_information\.pdf$|SI_MANIFEST\.json$' SHA256SUMS | sha256sum -c -
+          mv SHA256SUMS SHA256SUMS.r14.2
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r14.3-prey-thermal
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
