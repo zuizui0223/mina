@@ -53,15 +53,20 @@ def grid(p):
         dep=arr(ds["z_t"][:]); assert ds["z_t"].units.lower() in ("centimeters","cm","centimeter"),ds["z_t"].units
         dep=dep/100; nz=int((dep<=100).sum()); assert nz>=5
         area=arr(ds["TAREA"][ys,xs])
+        kmt=np.nan_to_num(arr(ds["KMT"][ys,xs]),nan=0.0)
+        assert np.isfinite(kmt).all() and (kmt>=0).all() and (kmt<=len(dep)).all() and np.all(kmt==np.floor(kmt)), (kmt.min(),kmt.max())
+        kmt=kmt.astype(np.int16)
+        print("KMT native wet columns by layer",[(int(i+1),int((kmt>=i+1).sum())) for i in range(nz)],flush=True)
         print("Grid",ys,xs,"depth",dep[:nz],"cells within 10,20,100km",[(distance(lat,lon)<=r).sum() for r in (10,20,100)],flush=True)
-        return ys,xs,lat,lon,dep[:nz],area
+        return ys,xs,lat,lon,dep[:nz],area,kmt
 def fetch(task,geom):
     case,var,p,a,b,c,d=task
-    ys,xs,lat,lon,dep,area=geom
+    ys,xs,lat,lon,dep,area,kmt=geom
     with open_ds(p) as ds:
         np.testing.assert_allclose(arr(ds["TLAT"][ys,xs]),lat)
         np.testing.assert_allclose(arr(ds["TLONG"][ys,xs]),lon)
         np.testing.assert_allclose(arr(ds["z_t"][:len(dep)])/100,dep)
+        np.testing.assert_array_equal(np.nan_to_num(arr(ds["KMT"][ys,xs]),nan=0.0),kmt)
         v=ds[var]; assert v.dimensions[:2]==("time","z_t"),v.dimensions
         unit=getattr(v,"units","")
         if var=="TEMP":assert unit.lower() in ("degc","degrees c","degrees_celsius","degree_celsius","celsius","degree c","degrees celsius","deg c"),unit
@@ -109,7 +114,7 @@ def main():
     Path("highres_catalog.json").write_text(json.dumps(allfiles,indent=2))
     print("Source file counts",{k:len(v) for k,v in allfiles.items()},flush=True)
     geom=grid(next(x[1] for x in allfiles["historical"] if x[0]=="TEMP"))
-    ys,xs,lat,lon,dep,area=geom
+    ys,xs,lat,lon,dep,area,kmt=geom
     tasks=[(c,*v) for c,vals in allfiles.items() for v in vals]
     data={}
     # Separate processes to avoid netCDF C library thread-safety issues.
@@ -119,7 +124,7 @@ def main():
         for c,v,k,x in pool.map(partial(fetch,geom=geom),tasks):
             data.setdefault((c,v),[]).append((k,x))
             np.savez_compressed(f"highres_parts/{c}_{v}_{int(k.min())}.npz",month=k,data=x)
-    final=dict(lat=lat,lon=lon,depth=dep,area=area)
+    final=dict(lat=lat,lon=lon,depth=dep,area=area,kmt=kmt)
     for case,(_,_,lo,hi) in CASES.items():
         for var in ("TEMP","SALT"):
             rows=data[(case,var)]
