@@ -1,4 +1,4 @@
-name: Palmer native CESM-HR climate extraction
+name: Palmer native CESM-HR climate extraction (KMT resume)
 on:
   push:
     branches: ['analysis/palmer-highres-20261225']
@@ -18,13 +18,21 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - run: pip install numpy==2.3.5 netCDF4 requests
+      - name: Restore 9 independently hash-verified temperature subsets
+        uses: actions/download-artifact@v4
+        with:
+          name: palmer-native-climate
+          run-id: 51735188545
+          github-token: ${{ github.token }}
+          path: palmer_climate
       - name: Fetch 60 DJF fields per experiment and variable from native model
         shell: bash
         run: |
           mkdir -p palmer_climate
+          test $(find palmer_climate/highres_parts -name '*TEMP*' | wc -l) -eq 9
           cd palmer_climate
           set -o pipefail
-          OPENBLAS_NUM_THREADS=1 python -u ../research/palmer_highres/resume.py 2>&1 | tee source.log
+          OPENBLAS_NUM_THREADS=1 python -u ../research/palmer_highres/resume.py 2>&1 | tee source_resume.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
