@@ -1,0 +1,57 @@
+name: Palmer same-trip environmental recovery
+on:
+  push:
+    branches: ['analysis/palmer-highres-20261225']
+    paths: ['.github/workflows/palmer-native-score.yml']
+  workflow_dispatch:
+    inputs:
+      climate_run:
+        description: 'Successful Palmer native climate workflow run ID'
+        required: true
+        default: '51735188545'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLIMATE_RUN: ${{ inputs.climate_run || '51735188545' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/palmer_highres
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.3.5 pandas
+      - name: Wait for exact native climate extraction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 100); do
+            state=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CLIMATE_RUN}" --jq '.status + " " + (.conclusion // "")')
+            echo "$state"
+            if [ "$state" = "completed success" ]; then exit 0; fi
+            if [[ "$state" == completed* ]]; then exit 1; fi
+            sleep 20
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: palmer-native-climate
+          run-id: ${{ env.CLIMATE_RUN }}
+          github-token: ${{ github.token }}
+          path: palmer_climate
+      - name: Score exact paired excursions
+        run: |
+          mkdir -p palmer_results
+          sha256sum palmer_climate/highres_fields.npz | tee palmer_results/source_sha256.txt
+          OPENBLAS_NUM_THREADS=1 python -u research/palmer_highres/score.py palmer_climate/highres_fields.npz research/palmer_highres palmer_results
+          cp research/palmer_highres/{PROTOCOL.md,trip_inputs.csv,colony_centres.json,score.py} palmer_results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: palmer-native-recovery-results
+          path: palmer_results/
+          if-no-files-found: error
+          retention-days: 30
