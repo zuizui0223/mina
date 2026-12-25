@@ -67,7 +67,7 @@ jobs:
           assert len(s)==34 and all(norm(s[i])==norm(prior[i]) for i in range(1,33))
           for i in range(1,33):
               # Header/footer redraw changes extraction order, not the rendered scientific page body.
-              aimg=prior[i].get_pixmap(clip=fitz.Rect(0,35,prior[i].rect.width,810));bimg=s[i].get_pixmap(clip=fitz.Rect(0,35,s[i].rect.width,810))
+              aimg=prior[i].get_pixmap(clip=fitz.Rect(0,35,prior[i].rect.width,prior[i].rect.height-30));bimg=s[i].get_pixmap(clip=fitz.Rect(0,35,s[i].rect.width,s[i].rect.height-30))
               assert aimg.samples==bimg.samples, i+1
           assert '20  Krill thermal growth component by depth' in s[-1].get_text()
           assert '9% of paired weight' in s[-1].get_text()
