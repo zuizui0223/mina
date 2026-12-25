@@ -8,7 +8,7 @@ on:
       climate_run:
         description: 'Successful Palmer native climate workflow run ID'
         required: true
-        default: '51735188545'
+        default: '51737536652'
 permissions:
   contents: read
   actions: read
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      CLIMATE_RUN: ${{ inputs.climate_run || '51735188545' }}
+      CLIMATE_RUN: ${{ inputs.climate_run || '51737536652' }}
     steps:
       - uses: actions/checkout@v4
         with:
