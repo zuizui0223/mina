@@ -1,0 +1,34 @@
+name: Palmer native CESM-HR climate extraction
+on:
+  push:
+    branches: ['analysis/palmer-highres-20261225']
+    paths: ['.github/workflows/palmer-native-climate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  climate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/palmer_highres
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.3.5 netCDF4 requests
+      - name: Fetch 60 DJF fields per experiment and variable from native model
+        shell: bash
+        run: |
+          mkdir -p palmer_climate
+          cd palmer_climate
+          set -o pipefail
+          OPENBLAS_NUM_THREADS=1 python -u ../research/palmer_highres/resume.py 2>&1 | tee source.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-native-climate
+          path: palmer_climate/
+          if-no-files-found: error
+          retention-days: 30
