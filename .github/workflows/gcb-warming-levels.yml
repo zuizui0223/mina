@@ -1,4 +1,4 @@
-name: GCB 13-model warming-level trajectories and WOA23
+name: GCB 13-model warming-level trajectories and WOA23 (corrected replay)
 on:
   push:
     branches: [analysis/gcb-warming-levels-20261225]
@@ -339,6 +339,8 @@ jobs:
           paths=list(p.rglob("tile_recovery.csv"))
           status=[dict(model=m,scenario=s,artifact=(p/f"warming-{m}-{s}").exists(),scored=(p/f"warming-{m}-{s}"/"tile_recovery.csv").exists(),obs=(p/f"warming-{m}-{s}"/"woa_bias_summary.csv").exists()) for m in expected for s in ("ssp126","ssp245","ssp585")]
           pd.DataFrame(status).to_csv(o/"job_support.csv",index=False)
+          obs=list(p.rglob("woa_bias_summary.csv"))
+          if obs:pd.concat([pd.read_csv(x) for x in obs]).to_csv(o/"woa_bias_summary.csv",index=False)
           if not paths: raise SystemExit("No actual climate scores; inspect artifacts")
           d=pd.concat([pd.read_csv(x) for x in paths],ignore_index=True);d.to_csv(o/"tile_all.csv",index=False)
           d.groupby(["model","scenario","label","status"],dropna=False).tile.nunique().reset_index(name="tiles").to_csv(o/"support.csv",index=False)
@@ -349,7 +351,10 @@ jobs:
               keys=["model","tile","label","method"]
               q=d.groupby(keys).scenario.nunique().reset_index(name="n").query("n==3")[keys]
               common=d.merge(q,on=keys)
-              for tag,a in [("available",d),("common_three_ssp",common)]:
+              pair=d[d.scenario.isin(["ssp245","ssp585"])]
+              qp=pair.groupby(keys).scenario.nunique().reset_index(name="n").query("n==2")[keys]
+              paired=pair.merge(qp,on=keys)
+              for tag,a in [("available",d),("common_three_ssp",common),("common_245_585",paired)]:
                   if not len(a):continue
                   bm=a.groupby(["model","scenario","label","method"],as_index=False)[metrics+["warming"]].mean()
                   bm.to_csv(o/f"model_{tag}.csv",index=False)
