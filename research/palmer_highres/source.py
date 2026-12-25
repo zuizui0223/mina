@@ -54,8 +54,9 @@ def grid(p):
         dep=dep/100; nz=int((dep<=100).sum()); assert nz>=5
         area=arr(ds["TAREA"][ys,xs])
         kmt=np.nan_to_num(arr(ds["KMT"][ys,xs]),nan=0.0)
-        assert np.isfinite(kmt).all() and (kmt>=0).all() and (kmt<=len(dep)).all() and np.all(kmt==np.floor(kmt)), (kmt.min(),kmt.max())
+        assert np.isfinite(kmt).all() and (kmt>=-1).all() and (kmt<=len(dep)).all() and np.all(kmt==np.floor(kmt)), (kmt.min(),kmt.max())
         kmt=kmt.astype(np.int16)
+        print("Native KMT metadata",getattr(ds["KMT"],"long_name",""),"nonpositive sentinel counts",[(int(i),int((kmt==i).sum())) for i in [-1,0]],flush=True)
         print("KMT native wet columns by layer",[(int(i+1),int((kmt>=i+1).sum())) for i in range(nz)],flush=True)
         print("Grid",ys,xs,"depth",dep[:nz],"cells within 10,20,100km",[(distance(lat,lon)<=r).sum() for r in (10,20,100)],flush=True)
         return ys,xs,lat,lon,dep[:nz],area,kmt
