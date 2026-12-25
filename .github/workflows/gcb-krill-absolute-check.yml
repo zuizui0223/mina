@@ -1,0 +1,51 @@
+name: GCB krill absolute historical comparison
+on:
+  push:
+    branches: [review/gcb-08-r14.4-final]
+    paths: ['.github/workflows/gcb-krill-absolute-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  ROOT: research/gcb_krill_thermal_20261225
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay frozen inputs and add paired temporal contrasts
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 pyproj==3.8.0
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17847523051/zip" > prior.zip
+          echo '7ed8e93cdcb79fa89aa6b451f27b761a4aaad475a61c420593504515c3a80936  prior.zip' | sha256sum -c -
+          unzip -q prior.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS)
+          cmp prior/artifact_roster.json "$ROOT/artifact_roster.json"
+          python "$ROOT/score_absolute.py"
+          python - <<'PY'
+          import pandas as pd
+          for f in ['tile_scores.csv','model_scores.csv','ensemble_scores.csv']:
+              a=pd.read_csv('prior/'+f); b=pd.read_csv('krill_output/'+f)
+              pd.testing.assert_frame_equal(a,b[a.columns],check_exact=True)
+              print('UNCHANGED',f)
+          a=pd.read_csv('krill_output/model_scores.csv').query("target==45 and label=='calendar_2081'")
+          assert len(a)==39
+          cols=['abs30','absdeep','vs_old30','uniform_change','change','historical_temp30','historical_tempdeep','temp30','tempdeep','screen_vs_old30']
+          print(a.groupby('scenario')[cols].mean().to_string())
+          print(a.groupby('scenario')[['abs30','absdeep','vs_old30']].agg(lambda x:(x>0).sum()).to_string())
+          PY
+          cp "$ROOT"/{score_absolute.py,artifact_roster.json,PROTOCOL.md} krill_output/
+          (cd krill_output && sha256sum *.csv *.py *.json *.md > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krill-thermal-absolute-check
+          path: krill_output/
+          retention-days: 30
+          if-no-files-found: error
