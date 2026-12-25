@@ -1,0 +1,63 @@
+name: DJF offshore three-model common support
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-offshore-common-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Verify completed exact model artifacts and frozen coast
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p inputs models result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15456910411/zip" > roster.zip
+          echo 'f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197  roster.zip' | sha256sum -c -
+          unzip -q roster.zip -d roster
+          (cd roster; sha256sum -c SHA256SUMS)
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > model.zip
+            echo "$pin  model.zip" | sha256sum -c -
+            mkdir "models/$name"; unzip -q model.zip -d "models/$name"
+            (cd "models/$name"; sha256sum -c SHA256SUMS)
+            jq -e '.status=="EXECUTED" and .model=="'"$name"'"' "models/$name/receipt.json"
+          done <<'EOF'
+          BCC-CSM2-MR 15681976876 82083b40b2796b34c4810265cf51cf88ce9b458ab3b8f71006d916b7df638df6
+          ACCESS-CM2 15681892420 454ecd0e01ea88593e1a80890df4ab1a1b443b9671b43097d5b016200966b899
+          CESM2 15682931509 6bd23f727a8611ad550552b743e48631d026d26bae81d6098d4867bc9f3d0bea
+          EOF
+      - name: Recompute on exact same marine cells at fixed mapping thresholds
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          for C in 100 75 50; do
+            python "$D/ecological_connection/cmip6_offshore_common_support.py" inputs roster models "result/mapping-$C" "$C"
+          done
+          python -m pip freeze > result/software.txt
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/SHA256SUMS; cp /tmp/SHA256SUMS .)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: djf-offshore-common-three-model
+          path: result/
+          retention-days: 30

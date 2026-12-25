@@ -1,0 +1,53 @@
+name: Signy CESM-HR native grid source audit
+on:
+  push:
+    branches: [analysis/signy-highres-20261220]
+    paths: ['.github/workflows/signy-highres-grid.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/signy_highres
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install numpy netCDF4 requests
+      - name: Confirm actual Signy cells and paired 3D profiles
+        run: |
+          cd research/signy_highres
+          python -u - <<'PY'
+          import json,numpy as np
+          from source import catalog,grid,open_ds,arr,distance
+          from pathlib import Path
+          cats={e:catalog(e) for e in ['historical','rcp45','rcp85']}
+          p=next(x[1] for x in cats['historical'] if x[0]=='TEMP')
+          ys,xs,lat,lon,dep,area=grid(p)
+          d=distance(lat,lon)
+          with open_ds(p) as ds:
+              k=arr(ds['KMT'][ys,xs])
+              km2=area/1e10
+          out={'files':{e:len(cats[e]) for e in cats},'native_depth_m':dep.tolist(),
+               'grid_counts':{str(r):int(((d>2)&(d<=r)&(k>=3)).sum()) for r in [10,11.25,14.31,19.89,20,25,100]},
+               'cell_area_km2_median':float(np.median(km2[(d<=100)&(k>=3)]))}
+          print(json.dumps(out,indent=2),flush=True)
+          Path('grid_audit.json').write_text(json.dumps(out,indent=2))
+          for e in cats:
+              for var in ['TEMP','SALT']:
+                  f=next(x[1] for x in cats[e] if x[0]==var)
+                  with open_ds(f) as ds:
+                      v=arr(ds[var][0,:len(dep),ys,xs]); print(e,var,v.shape,float(np.nanmin(v)),float(np.nanmax(v)),flush=True)
+                      assert np.isfinite(v).any()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signy-native-grid-audit
+          path: research/signy_highres/grid_audit.json
+          if-no-files-found: warn

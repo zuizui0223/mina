@@ -1,0 +1,39 @@
+name: GCB additional-member source gate
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-cmip6-members-catalog.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/additional_member_catalog.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Freeze exact preselected member stores
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > catalog.zip
+          echo 'eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47  catalog.zip' | sha256sum -c -
+          unzip -q catalog.zip -d catalog
+          (cd catalog; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15456910411/zip" > roster.zip
+          echo 'f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197  roster.zip' | sha256sum -c -
+          unzip -q roster.zip -d roster
+          (cd roster; sha256sum -c SHA256SUMS)
+          python "$D/ensemble_expansion/additional_member_catalog.py" catalog roster/roster.json members
+          (cd members; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: additional-member-metadata
+          path: members/
+          retention-days: 30

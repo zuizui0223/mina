@@ -1,0 +1,83 @@
+name: GCB 08r5 spatial-grain integration
+on:
+  push:
+    branches: [review/gcb-08-r5]
+    paths: ['.github/workflows/gcb08-r5.yml','manuscript/GCB-08/grain.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: manuscript/GCB-08
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r4
+          run-id: 50607558406
+          github-token: ${{ github.token }}
+          path: output
+      - uses: actions/download-artifact@v4
+        with:
+          name: signy-same-model-coarsening
+          run-id: 50627859936
+          github-token: ${{ github.token }}
+          path: results
+      - run: |
+          (cd output && sha256sum -c SHA256SUMS)
+          (cd results && sha256sum -c SHA256SUMS)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-liberation
+          pip install python-docx==1.2.0
+      - name: Integrate and validate final manuscript
+        run: |
+          cp results/coarsen_results.json results/coarsen_trip_scores.csv output/
+          cp manuscript/GCB-08/{grain.py,README.md} output/
+          cd output
+          python grain.py
+          rm mina_GCB_{manuscript,biology}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/mina08r5 --headless --convert-to pdf mina_GCB_{manuscript,biology}.docx
+          for f in mina_GCB_{manuscript,biology}.pdf; do
+            pdfinfo "$f" | grep Pages
+            pdftotext -layout "$f" "$f.txt"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          m=re.sub(r'\s+',' ',Path('mina_GCB_manuscript.pdf.txt').read_text())
+          b=re.sub(r'\s+',' ',Path('mina_GCB_biology.pdf.txt').read_text())
+          for term in ['08r5','36.4%','8.2%','17.7%','13.5%','154 min','3.9','6.0','central-place','Coarsening the same fields']:
+              assert term.lower() in m.lower(),term
+          for term in ['08r5','Table B8','Table B9','Table B10','Table B11','0.25°','0.5°','50627859936','407','380']:
+              assert term.lower() in b.lower(),term
+          PY
+          rm *.pdf.txt
+          sha256sum *.docx *.pdf *.csv build.py replay.R ecology.py streamline.py revise_b2.py foraging.py grain.py B2_report.json highres_results.json coarsen_results.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r5
+          path: output/
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/review/gcb-08-r5' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r5
+          path: output
+      - run: |
+          cp output/mina_GCB_{manuscript,biology}.{docx,pdf} output/{coarsen_results.json,coarsen_trip_scores.csv,SHA256SUMS} manuscript/GCB-08/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f manuscript/GCB-08/mina_GCB_{manuscript,biology}.{docx,pdf} manuscript/GCB-08/{coarsen_results.json,coarsen_trip_scores.csv,SHA256SUMS}
+          git diff --cached --quiet || git commit -m 'Publish GCB-08r5 and verified spatial-grain results'
+          git push origin HEAD:review/gcb-08-r5

@@ -1,0 +1,32 @@
+name: Figure 3 exact tracking source recovery
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-figure3-source-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [bas, raatd]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy pyproj h5py
+      - name: Reacquire exact original data and audit original reader support
+        run: |
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/thermohaline_tracks/source_recovery/recover_tracks.py "${{ matrix.source }}" "$RUNNER_TEMP/track_source" "build/figure3_source_receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figure3-source-recovery-${{ matrix.source }}
+          path: build/figure3_source_receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 90

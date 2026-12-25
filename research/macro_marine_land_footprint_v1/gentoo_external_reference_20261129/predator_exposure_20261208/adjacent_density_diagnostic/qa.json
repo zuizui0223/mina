@@ -1,0 +1,1180 @@
+{
+  "background_tile_rows": 6240,
+  "selected_tile_rows": 16640,
+  "support_rows": 520,
+  "background_model_rows": 468,
+  "selected_model_rows": 1248,
+  "background_summary_rows": 144,
+  "selected_summary_rows": 384,
+  "background_change_model_rows": 468,
+  "background_change_summary_rows": 144,
+  "models": 13,
+  "institutions": 10,
+  "all_partitions_and_density_decompositions": "PASS",
+  "selection_denominator": "conditional ratios formed after averaging numerator/denominator masses",
+  "numerical_sign_zero": 1e-08,
+  "model_qa_files": {
+    "checkpoints/BCC-CSM2-MR_qa.json": "dd960e35868ed258348dfe9f556a76063dd77596fae3056bb788098455af485c",
+    "checkpoints/CESM2-WACCM_qa.json": "ff754ba75f94ec2158b250a06d461a69ee110b1ebdfd0ff4366674652c641ffc",
+    "checkpoints/CESM2_qa.json": "654f72133d543dce58912c9df42c7502a2b79c5ff350ac628afb4a08355770b5",
+    "checkpoints/CIESM_qa.json": "92f89ce8c18e6b494081a2af2d8da3b6cbd1f832ec33335b4cf9d079b7ef9e6f",
+    "checkpoints/CMCC-CM2-SR5_qa.json": "16ad17ae61171767ad37681642e558c7d498488649e8c1a9350a8736303cdfc0",
+    "checkpoints/CanESM5-CanOE_qa.json": "cee2dd2de5a75dc20437367bf2ed83b6c5d96dfc89918c680ec5293aecc035c5",
+    "checkpoints/CanESM5_qa.json": "254436a4d4054872f164e2b96e5a529d6e0acf8a292833c038d56d530d02b96f",
+    "checkpoints/EC-Earth3-Veg-LR_qa.json": "3b48a110fb19d4d9352163473bdd6168d5f28a6ae1d01f3cfb1d5e03d87d17e9",
+    "checkpoints/EC-Earth3_qa.json": "93cff95b459d1f93477406c46b0c6f4e5f42f022c67aac6db93b40e4536d863d",
+    "checkpoints/FGOALS-g3_qa.json": "675c9aa5b64bd74c644deb3f095dd0a396f8023c552a076f7c3491e78b56cd40",
+    "checkpoints/HadGEM3-GC31-LL_qa.json": "fc8da671e280c02339c8b1844ed89cd156c159327c1070ff56eda9af2156680a",
+    "checkpoints/MPI-ESM1-2-LR_qa.json": "cc1a8b4c1734dd4894c5870a504143d55a0f900ab2cad070cad4255c88f0a350",
+    "checkpoints/MRI-ESM2-0_qa.json": "2e1198144f2dde4e7030673cfc654e3fd6044a86d97725d85decac96ba905891"
+  },
+  "output_sha256": {
+    "TableS6_CMIP6_model_roster.csv": "e4c987b8ca1638d7e3563c91e3f1a7e61e5501754342d9052b0c7e2d0bd1b8b9",
+    "background_summary.csv": "d68c47da3d5dcb26b591572c51a527bceac3b1118ceb36c47d78e8864a2d7167",
+    "selected_summary.csv": "c76aeb5f69859f5fb2623ddc9eb13b614ecf7deea77237c751bab74681574055",
+    "background_tile.csv.gz": "42dc4e1d9ddab4206c1434636a32d7e06be9f6e112a6a52d46ecd5cd782b7286",
+    "TableS10_primary.csv": "0a378d7b2ff26e64d67e13149010402a0fa134906f8659bcecbe9a69c09f4e1b",
+    "background_model.csv": "d4c989cbe0cd58b23fdcf8679db555d5c57e00010711802248bf0ae44ec750fc",
+    "selected_model.csv": "22c579735e676e019b0880be408a866a2d43366f4de7e59996a4f70d4ca747c4",
+    "selected_tile.csv.gz": "a5f4774ffac219dc050bc2e27761930224ada106f16ac19dd9ea6a48c6c1d487",
+    "background_change_summary.csv": "9e678ab7a1ad2135812f60329c8665c3da9197fc8d89d61bd518eea380620d8c",
+    "background_change_model.csv": "a52b8ca9fd2720d0f3efb5b14951cb2ec5ee775db72c1ccfbc45035106b41891",
+    "support.csv": "bfc47e284e68cfa2a7e16d45d5ff6c09c0b73b912943bd5172ebfea7a9c4c140"
+  },
+  "scoring_qa": [
+    {
+      "model": "BCC-CSM2-MR",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-BCC-CSM2-MR.zip": "526ac7ef416b93147a773162b8d4c1fa178bcc7d93bd30e263253827304a3b41"
+      },
+      "internal_member_checks": 15,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "a3dbf00c6ebdeb7bc8ad3d928768c09a3d96304c7cf1d3591d4a6bc0446c1cdc",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5424,
+      "density_input_evaluations": 14472,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 3618,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 1809,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 1809,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 1809,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 1809,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 1809,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 1809,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 1809,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 1809,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.0002323451290067169,
+      "max_density_contrast_exact_error": 0.00010011259973907727,
+      "max_thermal_exact_error": 9.957928182302567e-05,
+      "max_haline_exact_error": 3.042286266463634e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 14472
+      },
+      "outputs_sha256": {
+        "BCC-CSM2-MR_density_inputs.csv.gz": "1d834f3cfa4bee42f88cbc535d16786605e5367fd69cbf1bef245a36f978fad8",
+        "BCC-CSM2-MR_selected.csv": "a08f000e7ac723f911b203dbf05001d35c0e7da036161cac5ff825d587dc6c40",
+        "BCC-CSM2-MR_background.csv": "353dea25c580828204cc4422db3ea1d4fda6ed2a58e248d8f0f02ddc29d1306b",
+        "BCC-CSM2-MR_support.csv": "61f077788dc56fbbf4299f42ff060e1469456703611ca39e5efb58ac06dbe8cb"
+      }
+    },
+    {
+      "model": "CESM2-WACCM",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-CESM2-WACCM.zip": "03a8439d49e705686e242c42f1879e724133f7ac3f098791f6174b95aad6a479"
+      },
+      "internal_member_checks": 19,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "dfa5100962a2a847fe8681b739224da981eb184e6d085cfb7ba79907f4c1caa8",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5696,
+      "density_input_evaluations": 20016,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 5004,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 2502,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00024252259709101054,
+      "max_density_contrast_exact_error": 5.370625308387389e-05,
+      "max_thermal_exact_error": 4.888111948275764e-05,
+      "max_haline_exact_error": 6.863937414891552e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 20016
+      },
+      "outputs_sha256": {
+        "CESM2-WACCM_selected.csv": "a234c9fa042ba7817f63bbbf80ac597f584dd896f52eb712d0fdf9d8edfdee6f",
+        "CESM2-WACCM_support.csv": "877a11152f164710345584bdf3363cb47434268184cc480e122b62123a947178",
+        "CESM2-WACCM_background.csv": "e1a6f11366c85b0d0beeea1463bca6955e652471f6e07388360738227e438060",
+        "CESM2-WACCM_density_inputs.csv.gz": "43c74c6271d1d49fcd6466a2dee51449e94c5ec34a9ce1025665c81b996327a2"
+      }
+    },
+    {
+      "model": "CESM2",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-CESM2.zip": "c0bb49ba61201e8bb288a1da2e3b93c26d0b483e23239e3047770c0175f50e69"
+      },
+      "internal_member_checks": 15,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "2621bc6769c38f1dfdd8889b257d20cd706472463ce13739194920027152e88e",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5696,
+      "density_input_evaluations": 20016,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 5004,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 2502,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00024012263065742445,
+      "max_density_contrast_exact_error": 6.327005462480884e-05,
+      "max_thermal_exact_error": 6.054797734122985e-05,
+      "max_haline_exact_error": 6.95049561727501e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 20016
+      },
+      "outputs_sha256": {
+        "CESM2_density_inputs.csv.gz": "2a5b1aaac840ffb7a05568fedaafdbf2361272c6cff55beb09c33277ccc90ff9",
+        "CESM2_support.csv": "7c7a6c87826ebb0e0f280408bb75628fb7a53a9f5646a0cf2c8d70d8a5bf4506",
+        "CESM2_selected.csv": "8ddb4f972e47033dbdbec50f18095bf6e8b981bd953987027ebfd0ad58d971ea",
+        "CESM2_background.csv": "c06d02308480fb9932f6612ad7670e15f24b6722d353af8d3bc5840179151c0a"
+      }
+    },
+    {
+      "model": "CIESM",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-regional-CIESM.zip": "38b6a10c3b44eccd48cd3fbf98f25b4cc976b0cdc4178edf66004236982f5da1",
+        "vertical-local-CIESM.zip": "3e83df13a776f466b86b3de71aead1fc950992282c77c740d74c13115abe93a3"
+      },
+      "internal_member_checks": 18,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "7ec1d1a7889d8965ab5898243d12342fac961e7cce0bae9e39188c9cf1d772e1",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5696,
+      "density_input_evaluations": 20016,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 5004,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 2502,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 2502,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00019560376949812053,
+      "max_density_contrast_exact_error": 0.00013836697803526476,
+      "max_thermal_exact_error": 0.00013462139372677484,
+      "max_haline_exact_error": 1.0731728025348275e-05,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 20016
+      },
+      "outputs_sha256": {
+        "CIESM_selected.csv": "09914fa834aac0d6e98e9cd1b6d87a62ca15784aba74f221148bd4300bb3dc8e",
+        "CIESM_support.csv": "d3f8af6df2f4c5fa54e0ee00492ee32c12c2bdcdc1ceca82ff9f1d6e5ff5232c",
+        "CIESM_background.csv": "b47c82b14295ff24cc4cae79ca816ccf5ed0563a0ece615d9054aafb41752cf8",
+        "CIESM_density_inputs.csv.gz": "f68b360741073069e723d9c705e22969d0d10f7fef1602b9163203e3cee169d8"
+      }
+    },
+    {
+      "model": "CMCC-CM2-SR5",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-CMCC-CM2-SR5.zip": "177e918ef97b77e6b6c8617bf7e0c9d33c0ad291a1e53a34926914a09912fbe0"
+      },
+      "internal_member_checks": 19,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "772e131f0ef9ddc04edd59991234ea7a521a4a0d6517538a285d4ba9b629c8f5",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 6016,
+      "density_input_evaluations": 31824,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 7956,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 6,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3978,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3978,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3978,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3978,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3978,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3978,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3978,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3978,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.0002377608336701087,
+      "max_density_contrast_exact_error": 3.7492010051209945e-05,
+      "max_thermal_exact_error": 3.6328800547380524e-05,
+      "max_haline_exact_error": 4.216408342472278e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 31824
+      },
+      "outputs_sha256": {
+        "CMCC-CM2-SR5_support.csv": "9039a575312684a73313704d411a256b684cc8c0a952db1ab5df49442270e029",
+        "CMCC-CM2-SR5_density_inputs.csv.gz": "7fe1b432e27cfe6543e45a4a33caf7abda7ab0f6c368eac3fe64b0742e38d04e",
+        "CMCC-CM2-SR5_background.csv": "1364d61684b4ce6d2836d717f428395517ba4acf5b2c087bb95600b4ecea7b3f",
+        "CMCC-CM2-SR5_selected.csv": "0adde2e131e9204dcb56518ff5cb52b7f4b6f4d55fa4f0b90ccbba186b0768d9"
+      }
+    },
+    {
+      "model": "CanESM5-CanOE",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-CanESM5-CanOE.zip": "d69547f825fb59e6f9e90d10918fece7d4435e06021aa6dd036fa3b062893fca"
+      },
+      "internal_member_checks": 19,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "776fe792c2790fe0d6947575c44e0c8a7c60c94258f86b8477c8f658b13aa1b3",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 6032,
+      "density_input_evaluations": 31896,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 7974,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3987,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3987,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00023885267069090332,
+      "max_density_contrast_exact_error": 6.106070622990956e-05,
+      "max_thermal_exact_error": 5.894021501262614e-05,
+      "max_haline_exact_error": 8.858233854880382e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 31896
+      },
+      "outputs_sha256": {
+        "CanESM5-CanOE_background.csv": "568bcf718a1041443dc82017235bd3250089dde05ba3ae9ca01422fedb1ee19a",
+        "CanESM5-CanOE_support.csv": "abc208c064de88cfe732d4d457b02dd9f39025af1e1588c8a244046aa93d8b29",
+        "CanESM5-CanOE_density_inputs.csv.gz": "2107fc4e1f3b36f535360eab080bcb0bebed430f1c7fc2d86979bd9117344936",
+        "CanESM5-CanOE_selected.csv": "0d53dfb0a9ae18c2373c36b0b8ebf191970d2405dee04444ab2d209f01a4425c"
+      }
+    },
+    {
+      "model": "CanESM5",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-CanESM5.zip": "3b00638aad56639c0e8e8e0f26af5169cf261a0e2efaa220121f031406128137"
+      },
+      "internal_member_checks": 19,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "eb4de59022de8f8c5465acb71bd82ad951d17127d5db836d635157ff2ded880d",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 6032,
+      "density_input_evaluations": 31896,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 7974,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3987,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3987,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3987,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00024150976378223277,
+      "max_density_contrast_exact_error": 5.779086654911225e-05,
+      "max_thermal_exact_error": 5.5813654057601525e-05,
+      "max_haline_exact_error": 7.740194064354e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 31896
+      },
+      "outputs_sha256": {
+        "CanESM5_density_inputs.csv.gz": "2c637feef310b600f78536a4eaf5540b3052f55058a4011c4a3f5d2fe67c3a87",
+        "CanESM5_background.csv": "b536d4a2e35a01e2f8e4a5a0c760933bd31a56711b7b65b2bfda18b30f2fe4d4",
+        "CanESM5_support.csv": "8c994b93a50129115b22bdb4786326afcbf0b96e7f7dd193249513936cc2b37d",
+        "CanESM5_selected.csv": "b0ca5855f0374cef956b668ed46e3f10ff2a79deffd2c5f7c7c37fdebed8caac"
+      }
+    },
+    {
+      "model": "EC-Earth3-Veg-LR",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-EC-Earth3-Veg-LR.zip": "4e66c0c56d52739d2c19b92473b8a18e11a397ae67c049325207b5e164d04957"
+      },
+      "internal_member_checks": 15,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "c8d00d4354fbb6764804037d599d499c95c37de6e01baecc8a2b108216c775e0",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5968,
+      "density_input_evaluations": 30024,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 7506,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 25,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3753,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3753,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00018628136422194075,
+      "max_density_contrast_exact_error": 0.00014100076555223495,
+      "max_thermal_exact_error": 0.0001387771374083968,
+      "max_haline_exact_error": 2.843172183020215e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 30024
+      },
+      "outputs_sha256": {
+        "EC-Earth3-Veg-LR_support.csv": "9749444f71d9ff26baf175d27aa6a9cc4958b9ec0109690584abe2b4063930d9",
+        "EC-Earth3-Veg-LR_selected.csv": "2b4ff184a65e914e99162c8d1ec402f4de1c629f5470ef3586f8974b1592fb55",
+        "EC-Earth3-Veg-LR_background.csv": "6808c34d38463f6e60e38225fcea8ce0af14537446e5a6dbe9b3c3fce6f2fc8b",
+        "EC-Earth3-Veg-LR_density_inputs.csv.gz": "bc6381facdd5b851eaf91f28d3cb84a379072308504b05166c5a3bcd09b50ecc"
+      }
+    },
+    {
+      "model": "EC-Earth3",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-EC-Earth3.zip": "1bfc3414410b2790a29729c1af20c6bce66c8f5b1d860574f080dea071abc645"
+      },
+      "internal_member_checks": 15,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "d941686d0c27f0c1a1fd8bbf8fb0be54979fec6afc135880b1bafa61417598b9",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5968,
+      "density_input_evaluations": 30024,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 7506,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 16,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3753,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3753,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3753,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00020920596512041811,
+      "max_density_contrast_exact_error": 9.882845506581361e-05,
+      "max_thermal_exact_error": 9.690549211427424e-05,
+      "max_haline_exact_error": 2.716267999858246e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 30024
+      },
+      "outputs_sha256": {
+        "EC-Earth3_density_inputs.csv.gz": "4fa071055b120ced653b02e0856623993f59fd450c06ea56743660d93e97b9cd",
+        "EC-Earth3_background.csv": "857f2bd1c5d32cfb5064943950200f66632105b49e7f91722184077e045d4c75",
+        "EC-Earth3_support.csv": "5adab1c68552725551618bc44fd75b2daef1c6acc33f5ac568eb4ab3021ca8fa",
+        "EC-Earth3_selected.csv": "1ddde79698977fedcd3925ce1020be15c3b56e61d50ff674bedcd81cb65ded4d"
+      }
+    },
+    {
+      "model": "FGOALS-g3",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-regional-FGOALS-g3.zip": "b0b76c5265fa252f29118492221bdc4a2d09b7b8feba1bae91d6306fb33bf7d0",
+        "vertical-local-FGOALS-g3.zip": "aff70b0d9258c9d27548a7b375041e9849513163b02f4bb61e46fe661baabbcd"
+      },
+      "internal_member_checks": 10,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "045389d22ca2f4624c7981b82c1fb41b6b242115dacb54c686e31d6225a585f4",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5760,
+      "density_input_evaluations": 24912,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 6228,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3114,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3114,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3114,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3114,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3114,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3114,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3114,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3114,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.0002239217837995966,
+      "max_density_contrast_exact_error": 1.819420640458702e-05,
+      "max_thermal_exact_error": 1.8404025013296632e-05,
+      "max_haline_exact_error": 4.008842211078445e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 24912
+      },
+      "outputs_sha256": {
+        "FGOALS-g3_support.csv": "58c78445e7af4b39ac8e515661e38f9f46cc2400f97c8355352679ccbe07a09b",
+        "FGOALS-g3_selected.csv": "044ac8182689bd66224993a6818b684895271fdb38dc503b45b06f17bbd1f4e5",
+        "FGOALS-g3_background.csv": "e841ffa2e9f5a786f97f0cb0f26e5fa8a81d6f2006a2ac84e2571eda0bb84423",
+        "FGOALS-g3_density_inputs.csv.gz": "d8ddbb47263fd7786bde355206116d79d68285d7859c7cdcfd40d628f2c7228c"
+      }
+    },
+    {
+      "model": "HadGEM3-GC31-LL",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-HadGEM3-GC31-LL.zip": "5fd68bf02e508c05115b44437529335bb3dd7e7b6d86118a8ec825e80a76717c"
+      },
+      "internal_member_checks": 19,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "5fc042b78ba49ca75b696de0692acd59be9c2a17b4b72033942e6eac3b8bd634",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5856,
+      "density_input_evaluations": 26928,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 6732,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3366,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3366,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3366,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3366,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3366,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3366,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3366,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3366,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.0002366345784139412,
+      "max_density_contrast_exact_error": 4.805058233614545e-05,
+      "max_thermal_exact_error": 4.622901110451494e-05,
+      "max_haline_exact_error": 1.9102594706055243e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 26928
+      },
+      "outputs_sha256": {
+        "HadGEM3-GC31-LL_density_inputs.csv.gz": "c929895e19a5779b8b468c47870f8cb3fc10785a571064c94ee911e34ab9a515",
+        "HadGEM3-GC31-LL_selected.csv": "88ebd724d0a63e8328a0d58ed6d5be3919006723d31c1bb3713c823b4a0ed710",
+        "HadGEM3-GC31-LL_background.csv": "71573c94a6378df7d07bdfe75f60cb1bfc7847bff404595cf67c542fb2bde839",
+        "HadGEM3-GC31-LL_support.csv": "9bc08c324258fa4974de7075b3b650faa244496fd4d139e47c5d888d7271f92a"
+      }
+    },
+    {
+      "model": "MPI-ESM1-2-LR",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-regional-MPI-ESM1-2-LR.zip": "7edbfd0423318ffd8d542e9649dd29b8d06f0626d79644cf7d72184a7d716648",
+        "vertical-local-MPI-ESM1-2-LR.zip": "75d14e4b674e7a28413453f02aa6b5812948ef5f1709bae40549e28e09523ca4"
+      },
+      "internal_member_checks": 18,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "e68ba59c4ddcec36c623c00297c5c4ddc9da94ec4af80c1401a9e643556e4899",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 5456,
+      "density_input_evaluations": 16776,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 4194,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 0,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 2097,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 2097,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 2097,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 2097,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 2097,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 2097,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 2097,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 2097,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00023682707501393452,
+      "max_density_contrast_exact_error": 0.0001636076228805905,
+      "max_thermal_exact_error": 0.0001568181611446562,
+      "max_haline_exact_error": 7.311419835787092e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 16776
+      },
+      "outputs_sha256": {
+        "MPI-ESM1-2-LR_density_inputs.csv.gz": "6d0a1fe07ca4724fae9186dbf9cf068b086f13e989528b5d36887fc1e0696175",
+        "MPI-ESM1-2-LR_support.csv": "f052f87e3d87699e1ed32c1b8b15de3375b8782c82fe293018d7e72b6b97282a",
+        "MPI-ESM1-2-LR_selected.csv": "0549aae4dbb9afe0f2750296110eb8e0a5105d2205fe6c0e2229e006ef364516",
+        "MPI-ESM1-2-LR_background.csv": "dd7424f1c0e158b39af35d8b1d1591951558b582204c514719f6ab48456b6229"
+      }
+    },
+    {
+      "model": "MRI-ESM2-0",
+      "archive_sha256": {
+        "original_surface_geometry.zip": "8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc",
+        "regional_frame.zip": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+        "vertical_inventory_original.zip": "7cde44d958bf402e0abd06b23e6a7b817d717330e145a83020536fbd0084a3d1",
+        "vertical-local-MRI-ESM2-0.zip": "f6ebfc48a654a932093332a9decd64afe351bef0390eb976fd179c74bbd7f947"
+      },
+      "internal_member_checks": 15,
+      "frozen_design_commit": "4c92ab1036c89f465c2d5666ef0544461222157b",
+      "frozen_design_sha256": "0de361eb21bdcf29260a98ec8b38abd02e2883488c62e12179a88cea7a135e36",
+      "scorer_sha256": "81ccf017d010a65f637cbbd7dc7d7bc7fb36261039e5e2099ffb1ffc572dd786",
+      "prior_checkpoint_sha256": "fa0baf9321b3d145cc743a73f19c76a5ceb030f19a070cd776b25d6a129661d7",
+      "official_gsw_example": {
+        "source": "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+        "max_error": 0.0,
+        "n": 6
+      },
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pyproj": "3.8.0",
+        "gsw": "3.6.23"
+      },
+      "prior_endpoint_comparisons": 1920,
+      "prior_max_error": 1.1102230246251565e-16,
+      "independent_boolean_checks": 6000,
+      "density_input_evaluations": 31680,
+      "outside_funnel_evaluations": 0,
+      "density_contrast_evaluations": 7920,
+      "density_exact_sign_changes": 0,
+      "thermal_exact_sign_changes": 0,
+      "haline_exact_sign_changes": 0,
+      "exact_haline_dominance_changes": 7,
+      "funnel_by_convention_pair": {
+        "CT_rr": {
+          "n": 3960,
+          "outside": 0
+        },
+        "CT_rd": {
+          "n": 3960,
+          "outside": 0
+        },
+        "CT_dr": {
+          "n": 3960,
+          "outside": 0
+        },
+        "CT_dd": {
+          "n": 3960,
+          "outside": 0
+        },
+        "pt0_rr": {
+          "n": 3960,
+          "outside": 0
+        },
+        "pt0_rd": {
+          "n": 3960,
+          "outside": 0
+        },
+        "pt0_dr": {
+          "n": 3960,
+          "outside": 0
+        },
+        "pt0_dd": {
+          "n": 3960,
+          "outside": 0
+        }
+      },
+      "max_sigma0_exact_error": 0.00021780430779472226,
+      "max_density_contrast_exact_error": 7.614927949362027e-05,
+      "max_thermal_exact_error": 7.343810284510255e-05,
+      "max_haline_exact_error": 2.7452293807073147e-06,
+      "output_rows": {
+        "background": 480,
+        "selected": 1280,
+        "support": 40,
+        "density_inputs": 31680
+      },
+      "outputs_sha256": {
+        "MRI-ESM2-0_support.csv": "1e6281cb459dd789ffee2f0f0f1245e1f1525d7ac32e44bac093dfa267c17674",
+        "MRI-ESM2-0_background.csv": "be2392189343a776516576e6f67ee56c79237048a6ea30ef89f1c9431ed916c8",
+        "MRI-ESM2-0_selected.csv": "6105c0f2e4f7a60b12b601ec89f6f1ae0392bda287cbee014f4e3916c61d80c0",
+        "MRI-ESM2-0_density_inputs.csv.gz": "02de5f15e96311c29f0f262e79e3ccd89a3847d2e6a8855f0208da967c85d0e1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: Coastal trend exposure
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths: ['.github/workflows/coastal-trend-exposure.yml', 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/diagnostics/trend_exposure.py']
+  workflow_dispatch:
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj
+      - run: |
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          unzip -q "$D/bioval/offline_inputs.zip" -d /tmp/offline
+          F=$(find /tmp/replication -name future.zip -print -quit)
+          R=$(find /tmp/offline -path '*/raw/release.json' -print -quit)
+          test -n "$F" && test -n "$R"
+          python "$D/diagnostics/trend_exposure.py" "$(dirname "$F")" "$(dirname "$R")" trend_exposure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coastal-trend-exposure
+          path: trend_exposure/

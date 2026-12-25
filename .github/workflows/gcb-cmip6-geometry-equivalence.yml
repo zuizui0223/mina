@@ -1,0 +1,57 @@
+name: GCB CMIP6 geometry equivalence repair
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-cmip6-geometry-equivalence.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/geometry_equivalence.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  equivalent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        model: [CNRM-CM6-1,CNRM-CM6-1-HR,CNRM-ESM2-1,EC-Earth3,EC-Earth3-Veg,EC-Earth3-Veg-LR,IPSL-CM6A-LR,MPI-ESM1-2-LR,CIESM,CESM2-WACCM,CMCC-CM2-SR5,NESM3,NorESM2-LM,NorESM2-MM,FGOALS-f3-L,FGOALS-g3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4'
+      - name: Check physical equivalence and extract unchanged native values
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL: ${{ matrix.model }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir -p inputs result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15454259117/zip" > catalog.zip
+          echo 'eae51a0c9d9307654e95ba0feee5756095143970100715c6f15293a26f6bfc47  catalog.zip' | sha256sum -c -
+          unzip -q catalog.zip -d catalog
+          (cd catalog; sha256sum -c SHA256SUMS)
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit)
+            test -n "$F"
+            cp "$F" "inputs/$S.zip"
+          done
+          python "$D/ensemble_expansion/geometry_equivalence.py" inputs catalog/metadata_receipt.json result "$MODEL"
+      - name: Hash result or hold
+        if: always()
+        run: |
+          mkdir -p result
+          if find result -type f | grep -q .; then
+            (cd result; sha256sum * > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: equivalent-native-${{ matrix.model }}
+          path: result/
+          retention-days: 30
+          if-no-files-found: warn

@@ -1,0 +1,71 @@
+name: GCB expanded v02 figures and environmental diagnostic
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-expanded-v02-figures.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/render_expanded_v02.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj xarray fsspec matplotlib pillow
+      - name: Replay physical environmental categories and render figures from fixed results
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir inputs models result
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > archive.zip
+            echo "$2  archive.zip" | sha256sum -c -
+            unzip -q archive.zip -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch_zip 15456910411 f833f340d24ffe96b0245ae2a875809105878a03500e632d61f9573e79285197 roster
+          fetch_zip 15457205010 1fad20adeb6ea970a92011c31c78edd865dedec2be9878b404851bd9e7dcdfe5 projection
+          fetch_zip 15453338589 24f7406999ab133e1a942284fdfeb06b8d4fab32021ba168f1cfedc834eee027 gcb01
+          jq -r '.accepted[].folder' roster/roster.json | while read -r name; do
+            read -r id found digest < <(awk -v s="$name" '$2==s{print}' roster/model_artifacts.txt)
+            test "$found" = "$name"
+            fetch_zip "$id" "${digest#sha256:}" "models/$name"
+          done
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          for S in frame future; do
+            F=$(find /tmp/replication -name "$S.zip" -print -quit); test -n "$F"; cp "$F" "inputs/$S.zip"
+          done
+          python "$D/ensemble_expansion/render_expanded_v02.py" inputs models roster projection result
+          cp gcb01/Fig1_*.png gcb01/Fig1_*.svg gcb01/Fig2_*.png gcb01/Fig2_*.svg result/
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          from xml.etree import ElementTree as ET
+          import json
+          paths=sorted(Path('result').glob('Fig*.png'))
+          assert len(paths)==7 and len(list(Path('result').glob('Fig*.svg')))==7
+          rec=[]
+          for p in paths:
+              with Image.open(p) as im:
+                  assert im.width>1000 and im.height>500
+                  rec.append(dict(file=p.name,width=im.width,height=im.height))
+                  im.verify()
+              ET.parse(p.with_suffix('.svg'))
+          Path('result/figure_qa.json').write_text(json.dumps({'status':'PASS','files':rec,'visual_inspection':'not performed; PNG structure and SVG parse verified'},indent=2))
+          print('FIGURE_FILE_QA',json.dumps(rec))
+          PY
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-v02-expanded-figures
+          path: result/
+          retention-days: 30

@@ -1,0 +1,34 @@
+name: Signy tracking public download discovery
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-signy-source-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect public provider file listing, no login
+        run: |
+          python - <<'PY'
+          import urllib.request,json,re,urllib.parse,concurrent.futures
+          from html.parser import HTMLParser
+          ids={'ADPE':'55b4d36f-c5e1-4d64-bb14-0b832dcd4b88','CHPE':'8f8ccba5-01af-4b00-8a3b-c3c85b24bf92','GEPE':'9cb04ca6-f88f-4368-b715-45ff73ff81eb'}
+          def read(u):
+              with urllib.request.urlopen(u,timeout=30) as f: return f.read(3000000).decode('utf8','replace')
+          class Links(HTMLParser):
+              def __init__(self): super().__init__();self.a=[]
+              def handle_starttag(self,tag,attrs):
+                  d=dict(attrs)
+                  if tag in ('a','script','iframe','form','button'):self.a.append((tag,{k:v for k,v in d.items() if k in ('href','src','action','onclick','id','title','name')}))
+          for sp,id in ids.items():
+              u='https://ramadda.data.bas.ac.uk/repository/entry/show?entryid='+id
+              try:
+                  s=read(u);p=Links();p.feed(s)
+                  print('BAS_LINKS',sp,json.dumps(p.a))
+                  print('BAS_SNIPPETS',sp,json.dumps([q[:600] for q in s.splitlines() if re.search(r'download|entryid|\.csv|\.zip',q,re.I)][:60]))
+              except Exception as e:print('ERROR',sp,repr(e))
+          PY

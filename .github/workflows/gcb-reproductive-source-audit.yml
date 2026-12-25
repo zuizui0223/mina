@@ -1,0 +1,35 @@
+name: GCB reproductive source support audit
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths: ['.github/workflows/gcb-reproductive-source-audit.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge/audit_reproductive_sources.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [noaa,signy_adelie,signy_chinstrap,dryad]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 openpyxl pandas
+      - name: Audit original provider source keys without fitting outcomes
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/gcb_reproductive_bridge
+          python "$D/audit_reproductive_sources.py" "$SOURCE" audit
+          (cd audit; sha256sum audit.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproductive-support-${{ matrix.source }}
+          path: audit/
+          retention-days: 30

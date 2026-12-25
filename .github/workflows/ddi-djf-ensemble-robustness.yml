@@ -1,0 +1,88 @@
+name: DJF ensemble threshold and institution robustness
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-djf-ensemble-robustness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - name: Verify exact aggregate and cross-endpoint artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15683382670/zip" > aggregate.zip
+          echo 'eb22da2d78e647643da4df4c21a451ccfe5061a4a347587f98e36aca9731c44a  aggregate.zip' | sha256sum -c -
+          unzip -q aggregate.zip -d aggregate
+          (cd aggregate; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15688662111/zip" > joint.zip
+          echo '4c95382746d543e3d7a9a2e743fc6fdb59ffbc790e1a1f6a76cd6da670880de3  joint.zip' | sha256sum -c -
+          unzip -q joint.zip -d joint
+          (cd joint; sha256sum -c SHA256SUMS)
+      - name: Audit fixed tolerances, leave-institution-out, and matched cutoff subsets
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import numpy as np
+          import pandas as pd
+          j=pd.read_csv('joint/joint_tiles.csv')
+          j=j[(j.mapping_cutoff_km==100)&(j.weighting=='model_equal')&(j.multiplier==1)][['tile','block','recorded_any','recorded_ADPE','recorded_CHPE','recorded_GEPE']].drop_duplicates()
+          assert len(j)==1334 and j.tile.is_unique
+          tables={};summaries=[];loo=[];subset=[]
+          for cutoff in (100,75,50):
+              p=Path('aggregate')/f'mapping-{cutoff}'
+              rec=json.loads((p/'summary.json').read_text())
+              assert rec['status']=='EXECUTED' and len(rec['models'])==27
+              d=pd.read_csv(p/'common_tile_accessibility.csv').merge(j,on='tile',validate='many_to_one')
+              tables[cutoff]=d
+              assert d.tile.nunique()==rec['tiles']
+              for group,mask in [('all',np.ones(len(d),bool)),('recorded',d.recorded_any.astype(bool))]:
+                  for (period,f),g in d.loc[mask & d.scenario.isin(['ssp245','ssp585'])].groupby(['period','multiplier']):
+                      by=g.groupby(['model','institution','scenario']).none300.mean().unstack()
+                      assert len(by)==27 and by.index.get_level_values('institution').nunique()==16
+                      delta=by.ssp585-by.ssp245
+                      inst=by.groupby('institution').mean()
+                      inst_delta=inst.ssp585-inst.ssp245
+                      iloo=[float(inst_delta.drop(i).mean()) for i in inst_delta.index]
+                      mloo=[float(delta.drop(i).mean()) for i in delta.index]
+                      block=g.groupby(['model','institution','scenario','block']).none300.mean().groupby(['model','institution','scenario']).mean().unstack()
+                      summaries.append(dict(cutoff=cutoff,group=group,period=period,multiplier=float(f),tiles=g.tile.nunique(),moderate=float(by.ssp245.mean()),high=float(by.ssp585.mean()),delta=float(delta.mean()),positive_models=int((delta>1e-12).sum()),zero_models=int((abs(delta)<=1e-12).sum()),positive_institutions=int((inst_delta>1e-12).sum()),institution_delta=float(inst_delta.mean()),block_equal_delta=float((block.ssp585-block.ssp245).mean()),model_delta_min=float(delta.min()),model_delta_max=float(delta.max()),leave_institution_delta_min=min(iloo),leave_institution_delta_max=max(iloo),leave_model_delta_min=min(mloo),leave_model_delta_max=max(mloo)))
+                      loo.extend(dict(cutoff=cutoff,group=group,period=period,multiplier=float(f),institution=i,delta_without=float(inst_delta.drop(i).mean())) for i in inst_delta.index)
+          # Same stricter geographic subset, compare 100km and stricter
+          # recalculated values. Distinguish attrition from altered grid support.
+          for cutoff in (75,50):
+              x=tables[cutoff]
+              for group in ('all','recorded'):
+                  tiles=set(x.loc[x.recorded_any.astype(bool) if group=='recorded' else np.ones(len(x),bool),'tile'])
+                  for c in (100,cutoff):
+                      g=tables[c]
+                      g=g[g.tile.isin(tiles)&g.scenario.isin(['ssp245','ssp585'])&g.period.eq('2081-2100')]
+                      for f,y in g.groupby('multiplier'):
+                          by=y.groupby(['model','scenario']).none300.mean().unstack()
+                          assert len(by)==27 and y.tile.nunique()==len(tiles)
+                          subset.append(dict(strict_cutoff=cutoff,calculation_cutoff=c,group=group,tiles=len(tiles),multiplier=float(f),moderate=float(by.ssp245.mean()),high=float(by.ssp585.mean()),delta=float((by.ssp585-by.ssp245).mean())))
+          pd.DataFrame(summaries).to_csv('out/robustness.csv',index=False)
+          pd.DataFrame(loo).to_csv('out/leave_institution.csv',index=False)
+          pd.DataFrame(subset).to_csv('out/matched_subset.csv',index=False)
+          print('DJF_ROBUSTNESS',json.dumps([x for x in summaries if x['period']=='2081-2100'],allow_nan=False),flush=True)
+          print('DJF_MATCHED_SUBSET',json.dumps(subset,allow_nan=False),flush=True)
+          PY
+          (cd out; sha256sum *.csv > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: djf-ensemble-robustness
+          path: out/
+          retention-days: 30

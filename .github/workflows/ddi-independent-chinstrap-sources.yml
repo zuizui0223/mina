@@ -1,0 +1,87 @@
+name: Independent CHPE GPS archive acquisition
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-independent-chinstrap-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Read exact Zenodo records, verify archive bytes and inspect R/CSV structure
+        run: |
+          mkdir -p out raw
+          python - <<'PY'
+          import concurrent.futures,hashlib,json,urllib.request,zipfile,tarfile,io
+          from pathlib import Path
+          def get(url,limit):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Antarctic-research-reproducibility/1.0'}),timeout=65) as f:
+                  b=f.read(limit+1)
+              assert len(b)<=limit
+              return b
+          def work(id):
+              result={'record':id}
+              try:
+                  r=json.loads(get('https://zenodo.org/api/records/'+id,3000000))
+                  m=r['metadata']
+                  result.update(title=m.get('title'),doi=m.get('doi'),license=m.get('license'),rights=m.get('rights'),access_right=m.get('access_right'),description=m.get('description'),files=[])
+                  for f in r.get('files',[]):
+                      k=f['key']; size=f['size']; check=f.get('checksum',''); u=f['links'].get('self') or f['links'].get('download')
+                      item=dict(key=k,size=size,checksum=check,url=u)
+                      result['files'].append(item)
+                      if size>100000000 or not u: item['status']='size_or_link_hold';continue
+                      if Path(k).suffix.lower() not in ('.zip','.gz','.rdata','.rda','.rds','.csv','.txt','.xlsx','.tsv','.pdf','.r','.nc'):item['status']='unsupported_suffix';continue
+                      b=get(u,100000000)
+                      assert len(b)==size,(k,len(b),size)
+                      if check:
+                          alg,val=check.split(':',1);assert hashlib.new(alg,b).hexdigest()==val,k
+                      d=Path('raw')/id;d.mkdir(exist_ok=True);dest=d/Path(k).name;dest.write_bytes(b)
+                      item.update(status='VERIFIED',sha256=hashlib.sha256(b).hexdigest())
+                      if zipfile.is_zipfile(io.BytesIO(b)):
+                          with zipfile.ZipFile(io.BytesIO(b)) as z:item['members']=[dict(name=x.filename,size=x.file_size) for x in z.infolist()]
+                      elif k.lower().endswith(('.txt','.csv','.tsv','.r')):
+                          item['header_preview']=b.decode('utf-8','replace')[:4000]
+                  result['status']='CATALOG_AND_FILES_AUDITED'
+              except Exception as e:result['error']=repr(e);result['status']='HOLD'
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:res=list(ex.map(work,['4120512','3786242']))
+          Path('out/receipt.json').write_text(json.dumps(res,indent=2,ensure_ascii=False))
+          for r in res:print('INDEPENDENT_CHPE_SOURCE',json.dumps(r,ensure_ascii=False))
+          PY
+      - name: Inspect R data objects without exporting position rows
+        run: |
+          Rscript - <<'RS'
+          files <- list.files("raw", recursive=TRUE, full.names=TRUE)
+          for (p in files[grepl("\\.(rdata|rda|rds)$",files,ignore.case=TRUE)]) {
+            e <- new.env(parent=emptyenv())
+            tryCatch({
+              if(grepl("\\.rds$",p,ignore.case=TRUE)) {e$obj <- readRDS(p)} else {load(p,envir=e)}
+              for(n in ls(e)) {
+                a <- e[[n]]
+                cat("R_SCHEMA",p,n,"class",paste(class(a),collapse=","),"dim",paste(dim(a),collapse=","),"length",length(a),"\n")
+                cat("R_FIELDS",p,n,paste(names(a),collapse=" | "),"\n")
+                if(is.list(a) && !is.data.frame(a)) for(j in seq_len(min(length(a),3))) {
+                  b <- a[[j]];cat("R_CHILD",p,n,j,"class",paste(class(b),collapse=","),"dim",paste(dim(b),collapse=","),"fields",paste(names(b),collapse=" | "),"\n")
+                }
+                if(is.data.frame(a)) {
+                  fields <- grep("stage|status|species|colony|site|sex|deploy|date|time|trip|bird|id",names(a),ignore.case=TRUE,value=TRUE)
+                  for(k in fields) {
+                    u<-unique(a[[k]])
+                    cat("R_META",p,n,k,"n_unique",length(u),"missing",sum(is.na(a[[k]])),"\n")
+                    if(length(u)<=20 && grepl("stage|status|species|colony|site|sex",k,ignore.case=TRUE)) print(table(a[[k]],useNA="always"))
+                  }
+                }
+              }
+            },error=function(e)cat("R_SCHEMA_ERROR",p,conditionMessage(e),"\n"))
+          }
+          RS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-independent-chinstrap-sources
+          path: |
+            out/
+            raw/
+          retention-days: 14

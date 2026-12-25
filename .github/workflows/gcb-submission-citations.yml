@@ -1,0 +1,35 @@
+name: GCB submission citation crosswalk
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-submission-citations.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/submission_gate/cmip6_collection_citations.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  citation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15463913938/zip" > v02.zip
+          echo '1c9f9cfac4c0407e0eb8888e706b1ab9a6f7e7bcd469de0b62edf77dc7c204bc  v02.zip' | sha256sum -c -
+          unzip -q v02.zip -d v02
+          (cd v02; sha256sum -c SHA256SUMS)
+          python "$D/ensemble_expansion/submission_gate/cmip6_collection_citations.py" v02/numerical_evidence/accepted_441_source_stores.csv "$D/manuscript_v01/CMIP6_STORE_CITATIONS_v07.csv" citations
+          (cd citations; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-cmip6-collection-citations
+          path: citations/
+          retention-days: 30

@@ -1,0 +1,41 @@
+name: Integrated coastal manuscript v04
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths:
+      - '.github/workflows/integrated-coastal-manuscript-v04.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/make_figures_v04.py'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/audit_v04.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy matplotlib pyproj
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir inputs figures
+          for id in 15249745700 15249532378 15249889624 15312730576 15318290508 15312268840 15331151547; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/github-actions-artifact-$id.zip"
+            ln "inputs/github-actions-artifact-$id.zip" "inputs/$id.zip"
+          done
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01
+          python "$D/audit_v04.py" inputs figures/audit_v04.json
+          python "$D/make_figures_v04.py" inputs figures
+          cp "$D/MANUSCRIPT_INTEGRATED_v04.md" "$D/REVIEW_V04.md" "$D/EVIDENCE_LEDGER.md" "$D/EVIDENCE_LEDGER_V02_ADDENDUM.md" "$D/LITERATURE_POSITIONING_20261130.md" figures/
+          cat figures/audit_v04.json
+          cat figures/receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-manuscript-v04
+          path: figures/

@@ -1,0 +1,33 @@
+name: GCB expanded CMIP6 catalog metadata gate
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-cmip6-catalog.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/catalog_gate.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect official QC catalog and exact source metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15250056990/zip" > original_gate.zip
+          python "$D/ensemble_expansion/catalog_gate.py" "$D/manuscript_v01/CMIP6_STORE_CITATIONS_v07.csv" original_gate.zip catalog
+          (cd catalog; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-cmip6-source-catalog
+          path: catalog/
+          retention-days: 30
+          if-no-files-found: error

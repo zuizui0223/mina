@@ -1,0 +1,3 @@
+# Separate distance sensitivity
+
+Added before the spatial scores, after locating species-specific GPS summaries in DDI_tracking_bridge_20261202.zip. Use median_max_km per species as scenarios only. These are medians of deployment maxima in an earlier GPS audit, not trip averages or individual GPS–TDR pairs. Hold historical queries at 100 km. Require complete archive, ≥5 raw wet points and ≥80% of candidates. Report sensitivity to requiring two distinct native cells in every model. Compare common transfers with the subset of tiles with corresponding breeding records. The three distances have different support. No species rankings.

@@ -1,0 +1,57 @@
+name: Coastal review bundle v05
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths:
+      - '.github/workflows/coastal-review-bundle-v05.yml'
+      - 'research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/replay_bundle.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy matplotlib pyproj
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+          M=research/macro_marine_land_footprint_v1
+          D=$M/gentoo_external_reference_20261129
+          S=$D/manuscript_v01
+          B="$PWD/review_bundle"
+          mkdir -p "$B"/{inputs,code/physical,code/diagnostics,code/figures,code/foodweb,provenance/physical,provenance/diagnostics,verification}
+          cp "$S"/{README_REPLAY.md,SUPPORTING_INFORMATION_v05.md,MANUSCRIPT_INTEGRATED_v04.md,REVIEW_V04.md,EVIDENCE_LEDGER.md,EVIDENCE_LEDGER_V02_ADDENDUM.md,LITERATURE_POSITIONING_20261130.md,DDI_EDITORIAL_GATE.md,source_manifest.json,replay_bundle.py} "$B/"
+          cp "$M"/{common_polynya_v29b.py,terrain_match_v30b.py,terrain_residual_v30c.py,future_physical_v31c.py} "$B/code/physical/"
+          cp "$D"/diagnostics/{thermal_gap,joint_novelty,species_exposure,polynya_future_overlap,land_marine_overlap}.py "$B/code/diagnostics/"
+          cp "$S"/{audit_v04.py,make_figures_v04.py} "$B/code/figures/"
+          cp -r "$S/figure_inputs" "$B/code/figures/"
+          cp "$M"/{CONTRACT_*.md,DECISION_*.md,GEOMETRY_AMENDMENT_V25B.md,SOURCE_ROUTE_AMENDMENT_V26D.md,RESULT_*.json} "$B/provenance/physical/"
+          cp "$M"/{macro_rock_frame_v25b.py,macro_rock_marine_30yr_v26d.py,hydro_tiles_v27.py,native_polynya_tiles_v29.py,terrain_frame_v30.py,cmip_source_gate_v31.py,cmip_native_tiles_v31b.py,cmip_native_access_v31e.py,cmip_native_cesm_v31f.py} "$B/provenance/physical/"
+          cp "$D"/diagnostics/*.md "$B/provenance/diagnostics/"
+          git fetch --no-tags --depth=1 origin 63e53748a7db8b5dbae3f7789d6dd4f836288d69
+          git archive 63e53748a7db8b5dbae3f7789d6dd4f836288d69 "$D/productivity" | tar -x -C "$B/code/foodweb" --strip-components=4
+          for id in $(python -c 'import json,sys;print(" ".join(str(x["id"]) for x in json.load(open(sys.argv[1]))["entries"]))' "$B/source_manifest.json"); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$B/inputs/$id.zip"
+          done
+          git rev-parse HEAD > "$B/provenance/repository_revision.txt"
+          pip freeze > "$B/requirements.txt"
+          python "$B/replay_bundle.py" "$B" "$PWD/replayed"
+          cp replayed/replay_receipt.json "$B/verification/"
+          cp replayed/audit/audit_v04.json "$B/verification/"
+          cp replayed/figures/Fig* "$B/verification/"
+          for d in replayed/*/; do cp "$d/run.log" "$B/verification/$(basename "$d").log"; done
+          (cd "$B" && find . -type f ! -name manifest.sha256 -print0 | sort -z | xargs -0 sha256sum > manifest.sha256 && sha256sum -c manifest.sha256 >/dev/null)
+          cat "$B/verification/replay_receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coastal-author-review-v05
+          path: review_bundle/

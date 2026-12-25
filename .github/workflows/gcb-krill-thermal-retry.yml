@@ -1,0 +1,34 @@
+name: GCB krill thermal depth retry
+on:
+  push:
+    branches: [analysis/gcb-krill-thermal-depth-20261225]
+    paths: ['.github/workflows/gcb-krill-thermal-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  ROOT: research/gcb_krill_thermal_20261225
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  thermal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Score archived 13-model thermal contrasts
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 pyproj==3.8.0
+          python "$ROOT/score.py"
+          cp "$ROOT"/{score.py,artifact_roster.json,PROTOCOL.md} krill_output/
+          (cd krill_output && sha256sum *.csv *.py *.json *.md > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krill-thermal-depth-13models
+          path: krill_output/
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "verified_archive_manifest_entries": 43,
+  "primary_eligible": {
+    "sites": 27,
+    "tiles": 17,
+    "blocks": 5,
+    "site_seasons": 114
+  },
+  "compared_sites": 26,
+  "compared_tiles": 16,
+  "informative_blocks": 4,
+  "comparisons": {
+    "pre2015_expanded/SIC_SSS_SST": {
+      "concordance": 0.38333333333333336,
+      "exact_p": 0.5533101851851852,
+      "wins": 13,
+      "pairs": 29,
+      "permutations": 1036800
+    },
+    "pre2015_expanded/SIC": {
+      "concordance": 0.625,
+      "exact_p": 0.5212692901234568,
+      "wins": 14,
+      "pairs": 29,
+      "permutations": 1036800
+    },
+    "pre2015_antarctic/SIC_SSS_SST": {
+      "concordance": 0.4166666666666667,
+      "exact_p": 0.6840335648148148,
+      "wins": 15,
+      "pairs": 29,
+      "permutations": 1036800
+    },
+    "pre2015_antarctic/SIC": {
+      "concordance": 0.5916666666666667,
+      "exact_p": 0.6510841049382716,
+      "wins": 12,
+      "pairs": 29,
+      "permutations": 1036800
+    },
+    "historical_polynya/P100": {
+      "concordance": 0.36666666666666664,
+      "exact_p": 0.4895891203703704,
+      "wins": 12,
+      "pairs": 29,
+      "permutations": 1036800
+    }
+  },
+  "paired_climate_contrast": {
+    "reference": "pre2015_expanded",
+    "blocks": 4,
+    "within_block_pairs": 29,
+    "concordant_both": 8,
+    "concordant_joint_only": 5,
+    "concordant_sea_ice_only": 6,
+    "concordant_neither": 10,
+    "equal_block_joint_minus_ice": -0.24166666666666667,
+    "pooled_joint_minus_ice": -0.034482758620689655,
+    "exact_permutations": 1036800,
+    "exact_p_two_sided": 0.5583333333333333
+  },
+  "strict_2024_2025": {
+    "sites": 5,
+    "comparable_sites": 3,
+    "blocks": 1,
+    "pairs": 3,
+    "concordant": 2
+  },
+  "input_coverage": {
+    "physical_tiles": 1401,
+    "pre2015_antarctic_reference_tiles": 45,
+    "external_breeding_records": 69,
+    "external_unique_climates": 59,
+    "verified_P100_tile_months": 77490
+  },
+  "reconstructed_output_sha256": {
+    "analysis/summary.csv": "eafee3a1c9dd96dc4a84a42866e8c501d07a71f3873761c335a94ca98898d193",
+    "analysis/paired_contrast.json": "62226e9cf7fe2acb4b387d4b9c099cc92e54af3d31d4b9071feffa099cfd02d2",
+    "analysis/strict_2024_2025_summary.csv": "1d8b5c3a3f4ae4fbdce50184d915977ad0101a4ee040b63cc6a1bdba6bcf216c",
+    "audit/decision.json": "f1d986f98b298ee4173700831c307bbacbd563c7a977a97a954af392b48cfca7",
+    "audit/p100_primary.json": "a26af8484b4e1f63a907af9919a10db7173cdae559cfc964d44e0043674b1a84",
+    "counts/training_reference_pre2015.csv": "756573fc36cee9e930d75810520932f241751f11f102b44aacf45655c70694d8",
+    "climate/tile_scores.csv": "442e31108b734203b491da9b1fb227d1cb5b40012e4a974fc559cf9406f54865",
+    "polynya/p100_pre2015_tiles.csv": "8a167aaa74353543721a3aa1a3592bf3be0db4e602b662ae5c75fe8e97b9415d"
+  }
+}

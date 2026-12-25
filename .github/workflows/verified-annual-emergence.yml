@@ -1,0 +1,93 @@
+name: Verified annual climate novelty emergence
+on:
+  push:
+    branches: [analysis/scenario-exposure-emergence-20261201]
+    paths: ['.github/workflows/verified-annual-emergence.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/scenario_exposure/emergence.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-and-estimate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SOURCE_RUN: '46569904726'
+      SOURCE_SHA: 'a19f6cb9dd853a503a7b3000e422c7b9a4d8e62c'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj matplotlib
+      - name: Check synthetic persistence, censoring and nearest-reference equivalence
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          PYTHONPATH="$D/scenario_exposure" python - <<'PY'
+          import numpy as np
+          from emergence import self_test, distances, pair
+          from joint_novelty import nearest
+          self_test()
+          rng=np.random.default_rng(20261201)
+          z=rng.normal(size=(20,3)); b=np.repeat(np.arange(5),4)
+          y=rng.normal(size=(7,20,3))
+          y[0]=z
+          for mode,mask in [('held_block',b[:,None]==b[None,:]),('held_tile',np.eye(len(z),dtype=bool))]:
+              got=distances(y,z,b,mode)
+              expected=np.stack([nearest(v,z,mask) for v in y])
+              assert np.allclose(got,expected,rtol=0,atol=1e-12)
+          print('SYNTHETIC_TESTS_PASS')
+          PY
+      - name: Require completed successful exact annual source run
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 120); do
+            rec=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN")
+            test "$(jq -r .head_sha <<<"$rec")" = "$SOURCE_SHA"
+            status=$(jq -r .status <<<"$rec")
+            if [ "$status" = completed ]; then
+              test "$(jq -r .conclusion <<<"$rec")" = success
+              echo "SOURCE_RUN_SUCCESS=$SOURCE_RUN"
+              exit 0
+            fi
+            echo "SOURCE_STATUS=$status"
+            sleep 15
+          done
+          echo 'Annual source run not completed within bounded gate'; exit 1
+      - name: Download and verify exactly the three source artifacts
+        run: |
+          set -euo pipefail
+          mkdir inputs annual
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name future.zip -print -quit)
+          test -n "$F"
+          cp "$F" inputs/future.zip
+          cp "$(dirname "$F")/frame.zip" inputs/frame.zip
+          manifest=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100")
+          for MODEL in ACCESS-CM2 BCC-CSM2-MR CESM2; do
+            NAME="annual-native-$MODEL"
+            row=$(jq -c --arg n "$NAME" '[.artifacts[]|select(.name==$n and .expired==false)]|if length==1 then .[0] else error("artifact mismatch") end' <<<"$manifest")
+            ID=$(jq -r .id <<<"$row")
+            DIGEST=$(jq -r .digest <<<"$row")
+            [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > "$NAME.zip"
+            echo "${DIGEST#sha256:}  $NAME.zip" | sha256sum -c -
+            unzip -q "$NAME.zip" -d "annual/$NAME"
+            (cd "annual/$NAME"; sed 's#  annual/#  #' SHA256SUMS | sha256sum -c -)
+            echo "VERIFIED_ANNUAL_ARTIFACT $MODEL $ID $DIGEST"
+          done
+      - name: Reconcile old periods then estimate emergence
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          python "$D/scenario_exposure/emergence.py" inputs annual emergence_output
+          (cd emergence_output; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-annual-emergence
+          path: emergence_output/
+          retention-days: 30
+          if-no-files-found: error

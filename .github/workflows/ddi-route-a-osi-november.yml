@@ -1,0 +1,47 @@
+name: DDI route A OSI source archive
+on:
+  push:
+    branches: [submission/ddi-first-shot-20261201]
+    paths: ['.github/workflows/ddi-route-a-osi-november.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  public-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover only the seven already verified public OSI SAF provider files
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15496920566/zip" > receipt.zip
+          echo 'b3eff36316c49f2b0ffb85e7737a65eb1632bb8ac1b3321b3a67954b7f4bd9c0  receipt.zip' | sha256sum -c -
+          unzip -q receipt.zip -d prior
+          (cd prior; sha256sum -c SHA256SUMS)
+          mkdir -p out
+          python - <<'PY'
+          import urllib.request,json,hashlib,concurrent.futures
+          from pathlib import Path
+          p=Path('out')
+          rows=[r for r in json.loads(Path('prior/comparison_receipt.json').read_text())['source_months'] if r['mode']=='new_November_source']
+          assert len(rows)==7
+          def fetch(r):
+              u=r['source']
+              assert u.startswith('https://thredds.met.no/thredds/fileServer/osisaf/met.no/reprocessed/ice/conc_450a1_files/monthly/')
+              with urllib.request.urlopen(u,timeout=50) as f:b=f.read(4000001)
+              assert len(b)==r['bytes'] and hashlib.sha256(b).hexdigest()==r['sha256']
+              (p/u.split('/')[-1]).write_bytes(b)
+              print('SOURCE_MATCH',r['yyyymm'],flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:list(ex.map(fetch,rows))
+          (p/'SOURCE_NOTICE.txt').write_text('EUMETSAT Ocean and Sea Ice Satellite Application Facility (OSI SAF), OSI-450-a1 v3.1, https://doi.org/10.15770/EUM_SAF_OSI_0023 ; product https://osi-saf.eumetsat.int/products/osi-450-a1 ; CC BY 4.0. Unmodified public provider files, exact dates and digests in source_months.json. No study-derived data.\n')
+          (p/'source_months.json').write_text(json.dumps(rows,indent=2)+'\n')
+          PY
+          (cd out; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: route-a-osi-seven-public-source-files
+          path: out/
+          retention-days: 30

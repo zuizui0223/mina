@@ -1,0 +1,24 @@
+name: Resolve AADC occupancy public dataset
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-predator-aadc-resolve.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/aadc_resolve.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: predator-aadc-resolve
+          path: aadc_resolve/
+          retention-days: 30

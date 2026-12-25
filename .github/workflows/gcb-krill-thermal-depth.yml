@@ -1,0 +1,92 @@
+name: GCB krill thermal depth and omitted prey tracking
+on:
+  push:
+    branches: [analysis/gcb-krill-thermal-depth-20261225]
+    paths: ['.github/workflows/gcb-krill-thermal-depth.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  ROOT: research/gcb_krill_thermal_20261225
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify r14.1 and restore original empirical prey result
+        run: |
+          set -euo pipefail
+          mkdir -p inputs output
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17846590567/zip" > inputs/r14.1.zip
+          echo 'c1f763eb51bf884468a90758f895fb4cdf5f9697aaf392cccfb44b305ef7a678  inputs/r14.1.zip' | sha256sum -c -
+          unzip -q inputs/r14.1.zip -d output
+          (cd output && sha256sum -c SHA256SUMS)
+          cp output/submission/mina_GCB_manuscript.docx inputs/prior.docx
+          cp output/submission/mina_GCB_supporting_information.pdf inputs/prior-si.pdf
+          gh api "repos/$GITHUB_REPOSITORY/contents/research/krill_tracking/summary.json?ref=74c83afb453ace6445643ae14cf46f76eb4b6590" --jq .content | base64 -d > inputs/summary.json
+          test "$(git hash-object inputs/summary.json)" = a3246e1f6553a3e54074c1548d1ad1d2cb4dbe4f
+          python -m pip install python-docx==1.2.0 pymupdf==1.26.6
+          python "$ROOT/restore_prey_null.py" output inputs/summary.json
+          for p in PROTOCOL.md analyse.py RESULTS.md; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/research/krill_tracking/$p?ref=74c83afb453ace6445643ae14cf46f76eb4b6590" --jq .content | base64 -d > "output/reproduction/krill_tracking/$p"
+          done
+          cp "$ROOT/restore_prey_null.py" output/reproduction/krill_tracking/
+      - name: Render and validate corrected manuscript
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+          rm output/submission/mina_GCB_{manuscript,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb-r14-2-lo --headless --convert-to pdf --outdir output/submission output/submission/mina_GCB_manuscript.docx output/submission/mina_GCB_cover_letter.docx
+          python - <<'PY'
+          from docx import Document
+          from pathlib import Path
+          import re,fitz,zipfile,hashlib
+          a=Path('inputs/prior.docx');b=Path('output/submission/mina_GCB_manuscript.docx')
+          x=[p.text for p in Document(a).paragraphs];y=[p.text for p in Document(b).paragraphs]
+          assert len(x)==len(y)
+          assert [i for i in range(len(x)) if x[i]!=y[i]]==[40,60,69]
+          assert all(y[i].startswith(x[i]) for i in [40,60,69])
+          def media(p):
+              with zipfile.ZipFile(p) as z:return {n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.startswith('word/media/')}
+          assert media(a)==media(b)
+          prior=fitz.open('inputs/prior-si.pdf');s=fitz.open('output/submission/mina_GCB_supporting_information.pdf')
+          def norm(p):return re.sub(r'GCB-08r14\.[12]','',p.get_text()).strip()
+          assert len(s)==len(prior)==33 and all(norm(s[i])==norm(prior[i]) for i in range(33) if i!=19)
+          assert 'Palmer prey-tracking sensitivity' in s[19].get_text() and '-0.49 [-1.86, 1.14]' in s[19].get_text()
+          m=fitz.open('output/submission/mina_GCB_manuscript.pdf')
+          assert 'not detectably deeper' in ' '.join(p.get_text() for p in m).replace('\n',' ')
+          assert all(p.get_text().strip() for p in m)
+          print('PASS exact source/null result, unchanged title, abstract, existing paragraphs and figures, 33 SI pages')
+          PY
+          cd output
+          grep -vE 'submission/mina_GCB_(manuscript|cover_letter)\.(docx|pdf)$|submission/mina_GCB_supporting_information\.pdf$|SI_MANIFEST\.json$' SHA256SUMS | sha256sum -c -
+          mv SHA256SUMS SHA256SUMS.r14.1
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r14.2-prey-tracking
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
+  thermal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Score archived 13-model thermal contrasts
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 pyproj==3.8.0
+          python "$ROOT/score.py"
+          cp "$ROOT"/{score.py,artifact_roster.json,PROTOCOL.md} krill_output/
+          (cd krill_output && sha256sum *.csv *.py *.json *.md > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krill-thermal-depth-13models
+          path: krill_output/
+          retention-days: 30
+          if-no-files-found: error

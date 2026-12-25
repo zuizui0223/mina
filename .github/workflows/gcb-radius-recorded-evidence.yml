@@ -1,0 +1,38 @@
+name: GCB recorded landscape evidence consolidation
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['.github/workflows/gcb-radius-recorded-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15694822201/zip" > paired300.zip
+          echo '8343dc54ce08aaf4c9ada77fe78bb6cca12b8d5787efa654129aaf4af9bf5859  paired300.zip' | sha256sum -c -
+          unzip -q paired300.zip -d paired300
+          (cd paired300; sha256sum -c SHA256SUMS)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15694076441/zip" > paired1000.zip
+          echo '6a17621a79a29ce125d9b74657645d6f65effe7d13c1aa2dbe434e62b13b66b0  paired1000.zip' | sha256sum -c -
+          unzip -q paired1000.zip -d paired1000
+          (cd paired1000; sha256sum -c SHA256SUMS)
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ecological_connection/radius_budget_recorded_evidence.py" paired300 paired1000 result
+          (cd result; sha256sum *.csv > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-radius-recorded-evidence
+          path: result/
+          retention-days: 30

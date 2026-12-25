@@ -1,0 +1,61 @@
+name: GCB review legacy rank replay
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-review-legacy-rank.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: pip install numpy==2.5.5 pandas==3.1.1 scipy==1.18.1
+      - name: Repeat the exact old polynya overlap in original physical environment
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          mkdir inputs result
+          jq -r '.entries[]|select(.name=="polynya" or .name=="future" or .name=="ACCESS-CM2" or .name=="BCC-CSM2-MR" or .name=="CESM2" or .name=="polynya_overlap")|[.id,.name,.sha256]|@tsv' "$D/manuscript_v01/source_manifest.json" | while IFS=$'\t' read -r id name digest; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/$name.zip"
+            echo "$digest  inputs/$name.zip" | sha256sum -c -
+          done
+          python "$D/diagnostics/polynya_future_overlap.py" inputs result > result/replay.log
+          python - <<'PY'
+          import json,zipfile,platform
+          from pathlib import Path
+          import pandas as pd,numpy as np,scipy
+          comparisons=[]
+          with zipfile.ZipFile('inputs/polynya_overlap.zip') as z:
+              assert z.testzip() is None
+              for n in ['summary','blocks','quartiles','local_quartiles','species','tiles']:
+                  member=[x for x in z.namelist() if Path(x).name==n+'.csv'];assert len(member)==1
+                  a=pd.read_csv(z.open(member[0]));b=pd.read_csv(Path('result')/(n+'.csv'))
+                  try:
+                      pd.testing.assert_frame_equal(a,b,check_dtype=False,check_exact=False,rtol=1e-9,atol=1e-10)
+                      comparisons.append(dict(table=n,rows=len(b),status='MATCH'))
+                  except AssertionError as exc:
+                      comparisons.append(dict(table=n,rows=len(b),status='MISMATCH',detail=str(exc)[:2000]))
+          result=dict(runtime=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__),comparisons=comparisons,status='PASS_EXACT_LEGACY_RANK_REPLAY' if all(c['status']=='MATCH' for c in comparisons) else 'LEGACY_REPLAY_MISMATCH',scope='original pinned physical data only, not anonymous repack or full current archive')
+          print('LEGACY_REPLAY_RESULT',json.dumps(result))
+          Path('result/receipt.json').write_text(json.dumps(result,indent=2))
+          assert result['status']=='PASS_EXACT_LEGACY_RANK_REPLAY'
+          PY
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gcb-review-legacy-rank-replay
+          path: result/
+          retention-days: 30

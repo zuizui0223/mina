@@ -1,0 +1,55 @@
+name: DDI neutral-role physical strict replay
+on:
+  push:
+    branches: [submission/ddi-first-shot-20261201]
+    paths: ['.github/workflows/ddi-neutral-physical-replay.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/ddi_first_shot/repack_physical_review.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Verify original author archive and recreate minimized physical inputs
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/ddi_first_shot
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15333030228/zip" > legacy.zip
+          echo '4907ce5161e03b9d5128a2a4cb68de5ca0e9fc14d7e372667543ea8fa8dd53b2  legacy.zip' | sha256sum -c -
+          unzip -q legacy.zip -d original
+          ROOT=$(find original -name source_manifest.json -type f -printf '%h\n' | head -1)
+          test -f "$ROOT/replay_bundle.py"
+          (cd "$ROOT"; sha256sum -c manifest.sha256)
+          python -m pip install -r "$ROOT/requirements.txt"
+          python "$D/repack_physical_review.py" "$ROOT" neutral
+          python neutral/replay_bundle.py neutral fresh
+          mkdir receipt
+          cp neutral/repack_receipt.json fresh/replay_receipt.json receipt/
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('receipt')
+          a=json.loads((p/'replay_receipt.json').read_text())
+          assert a['status']=='PASS_PHYSICAL_DERIVED_REPLAY' and len(a['comparisons'])==26
+          assert all(x['status']=='MATCH' for x in a['comparisons'])
+          print('NEUTRAL_PHYSICAL_STRICT_PASS',json.dumps(dict(tables=len(a['comparisons']),runtime=a['runtime'])))
+          PY
+          (cd receipt; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-neutral-physical-strict-receipt
+          path: receipt/
+          retention-days: 30

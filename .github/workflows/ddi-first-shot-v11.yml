@@ -1,0 +1,51 @@
+name: DDI first-shot v11 author review
+on:
+  push:
+    branches: [submission/ddi-first-shot-20261201]
+    paths: ['.github/workflows/ddi-first-shot-v11.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/ddi_first_shot/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib pyproj pillow
+      - name: Verify previous author-review archives and rebuild DDI manuscript
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          S="$D/ensemble_expansion/ddi_first_shot"
+          git diff --exit-code b8a513a369c002ce86705aa084e1ade6637574a3 HEAD -- "$D/manuscript_v01" "$D/ensemble_expansion/submission_gate"
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > archive.zip
+            echo "$2  archive.zip" | sha256sum -c -
+            unzip -q archive.zip -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch_zip 15469002048 9c91c4cd958c137b4244688b4ed0b4b7ed7eece3ccfeb21ba11383e784a8ea3a v04
+          fetch_zip 15463913938 1c9f9cfac4c0407e0eb8888e706b1ab9a6f7e7bcd469de0b62edf77dc7c204bc v10
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15169338322/zip" > frame.zip
+          echo '13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060  frame.zip' | sha256sum -c -
+          python "$S/render_ddi_maps.py" v04/numerical_evidence frame.zip maps
+          # Only staged image copies are replaced; the original archive stays immutable.
+          cp maps/Fig*.png maps/Fig*.svg v04/
+          python "$S/build_ddi_v11.py" v04 v10/DDI_v10 frame.zip "$S/DDI_FIRST_DECISION.md" out
+          cp "$S/DDI_DATA_EXCEPTION_INQUIRY_DRAFT.md" "$S/build_ddi_v11.py" "$S/render_ddi_maps.py" out/author_only/
+          printf '%s\n' 'AUTHOR REVIEW ONLY. review_format is not a complete anonymous repository. Do not submit until access/permissions and author approval are resolved; author_only must never be included in anonymous reviewer material.' > out/READ_ME.txt
+          (cd out; find . -type f -not -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-first-shot-v11-author-review
+          path: out/
+          retention-days: 30

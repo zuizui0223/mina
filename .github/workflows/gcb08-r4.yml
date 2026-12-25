@@ -1,0 +1,88 @@
+name: GCB 08r4 central-place foraging and optimal diving
+on:
+  push:
+    branches: [review/gcb-08-r4]
+    paths: ['.github/workflows/gcb08-r4.yml','manuscript/GCB-08/foraging.py','manuscript/GCB-08/highres_results.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            manuscript/GCB-06
+            manuscript/GCB-08
+            research/signy_highres/highres_results.json
+          sparse-checkout-cone-mode: false
+      - run: |
+          (cd manuscript/GCB-06 && sha256sum -c SHA256SUMS)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-liberation
+          pip install python-docx==1.2.0
+      - name: Rebuild and integrate the verified high-resolution analysis
+        working-directory: manuscript/GCB-08
+        run: |
+          set -euo pipefail
+          cmp highres_results.json ../../research/signy_highres/highres_results.json
+          mkdir -p /tmp/gcb08r3-cover
+          cp mina_GCB_cover_letter.{docx,pdf} /tmp/gcb08r3-cover/
+          python build.py
+          python revise_b2.py
+          python streamline.py
+          python ecology.py
+          python foraging.py
+          cp /tmp/gcb08r3-cover/mina_GCB_cover_letter.{docx,pdf} .
+          rm -f mina_GCB_{manuscript,biology}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/mina08r4 --headless --convert-to pdf mina_GCB_{manuscript,biology}.docx
+          for f in mina_GCB_{manuscript,biology,cover_letter,regional_appendix}.pdf; do
+            pdfinfo "$f" | grep Pages
+            pdftotext -layout "$f" "$f.txt"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          def load(f):return re.sub(r'\s+',' ',Path(f).read_text())
+          m=load('mina_GCB_manuscript.pdf.txt')
+          b=load('mina_GCB_biology.pdf.txt')
+          c=load('mina_GCB_cover_letter.pdf.txt')
+          for term in ['08r4','45.5%','17.7%','83.9%','21.4%','116.5','Orians','Houston','Kramer','Charnov','central-place','23 chinstrap']:
+              assert term.lower() in m.lower(), term
+          for term in ['08r4','407','380','Table B7','Table B8','Table B9','1,047','153.63','1,862.9','highres_results.json']:
+              # Number formatting in the new table follows Python f() without thousands separators.
+              assert term.replace(',','').lower() in b.replace(',','').lower(), term
+          assert '17.7%' in c
+          print('Rendered text and inherited results verified')
+          PY
+          cmp mina_GCB_cover_letter.docx /tmp/gcb08r3-cover/mina_GCB_cover_letter.docx
+          cmp mina_GCB_cover_letter.pdf /tmp/gcb08r3-cover/mina_GCB_cover_letter.pdf
+          rm *.pdf.txt
+          sha256sum *.docx *.pdf *.csv build.py replay.R ecology.py streamline.py revise_b2.py foraging.py B2_report.json highres_results.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r4
+          path: manuscript/GCB-08/
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/review/gcb-08-r4' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: manuscript/GCB-08
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r4
+          path: manuscript/GCB-08/
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f manuscript/GCB-08/mina_GCB_{manuscript,biology}.{docx,pdf} manuscript/GCB-08/SHA256SUMS
+          git diff --cached --quiet || git commit -m 'Render GCB-08r4 theory-integrated manuscript and supplementary evidence'
+          git push origin HEAD:review/gcb-08-r4

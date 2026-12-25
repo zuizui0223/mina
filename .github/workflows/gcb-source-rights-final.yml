@@ -1,0 +1,52 @@
+name: GCB version-specific rights metadata audit
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-source-rights-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact source metadata and EML intellectual rights only
+        run: |
+          set -euo pipefail
+          mkdir rights
+          python - <<'PY'
+          import json,urllib.request,urllib.error,hashlib,xml.etree.ElementTree as ET,concurrent.futures
+          from pathlib import Path
+          DOIS=['10.7265/efmz-2t65','10.6073/pasta/03e6d72a78bc2512ef5bb327e686f8fa','10.6073/pasta/25b4c17c2c53892d09721299d1a070cb']
+          jobs=[('datacite',d,'https://api.datacite.org/dois/'+d) for d in DOIS]
+          for domain in ['https://pasta.lternet.edu','https://pasta.edirepository.org']:
+              for id,rev in [('212','4'),('199','11')]:
+                  jobs.append(('eml',f'knb-lter-pal.{id}.{rev}',f'{domain}/package/metadata/eml/knb-lter-pal/{id}/{rev}'))
+          def read(j):
+              kind,key,url=j
+              r=dict(kind=kind,key=key,url=url)
+              try:
+                  q=urllib.request.Request(url,headers={'User-Agent':'research-metadata-audit/1.0','Accept':'application/json' if kind=='datacite' else 'application/xml'})
+                  with urllib.request.urlopen(q,timeout=25) as f:
+                      b=f.read(4000001);assert len(b)<=4000000;r.update(http=f.status,final_url=f.url,sha256=hashlib.sha256(b).hexdigest())
+                  if kind=='datacite':
+                      a=json.loads(b)['data']['attributes'];assert a['doi'].lower()==key.lower()
+                      r.update(title=a['titles'][0]['title'],rights=a.get('rightsList',[]),url_in_record=a.get('url'),publisher=a.get('publisher'),publication_year=a.get('publicationYear'),identifiers=a.get('identifiers',[]))
+                  else:
+                      e=ET.fromstring(b);r['packageId']=e.attrib.get('packageId');r['intellectualRights']=[' '.join(' '.join(x.itertext()).split()) for x in e.iter() if x.tag.split('}')[-1]=='intellectualRights'];r['alternateIdentifier']=[' '.join(x.itertext()) for x in e.iter() if x.tag.split('}')[-1]=='alternateIdentifier'];r['title']=[x.text for x in e.iter() if x.tag.split('}')[-1]=='title'][:4]
+              except Exception as e:r.update(error=type(e).__name__+': '+str(e)[:200])
+              return r
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:r=list(ex.map(read,jobs))
+          Path('rights/metadata_receipt.json').write_text(json.dumps(r,indent=2))
+          print('RIGHTS_METADATA',json.dumps(r))
+          PY
+          (cd rights; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-version-specific-rights-metadata
+          path: rights/
+          retention-days: 30

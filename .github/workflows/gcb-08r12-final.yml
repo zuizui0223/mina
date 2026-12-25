@@ -1,0 +1,95 @@
+name: GCB-08r12 climate-first editorial final
+on:
+  push:
+    branches: ['review/gcb-08-r12-final']
+    paths: ['.github/workflows/gcb-08r12-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ROOT: research/gcb_integrated_20261225
+      EDIT: research/gcb_editorial_20261225
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify r10 and Palmer source artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p inputs output palmer
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17837397519/zip" > inputs/r10.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17830380909/zip" > inputs/palmer.zip
+          echo '671aa830cf091756dfdc43ab67e8b755213c6398c5d500bab4fe7ff10ed23ce7  inputs/r10.zip' | sha256sum -c -
+          echo '05226dacb86cf1a8a2f574e88869b829524a73f98ac557bd593df83792c80e4f  inputs/palmer.zip' | sha256sum -c -
+          unzip -q inputs/r10.zip -d output
+          unzip -q inputs/palmer.zip -d palmer
+          (cd output && sha256sum -c SHA256SUMS)
+          echo 'da4debee300074b7aa2c405f819cacb24f11edf8a15694440a127cc14182b119  palmer/palmer_recovery_summary.json' | sha256sum -c -
+      - name: Reproduce r11 then apply editorial-only r12
+        run: |
+          set -euo pipefail
+          python -m pip install pandas==2.2.3 numpy==2.3.5 matplotlib==3.10.8 python-docx==1.2.0 reportlab==4.4.10 pypdf pymupdf==1.26.6
+          python "$ROOT/path_diagnostic.py" output/reproduction/warming/model_all.csv diagnostic
+          python "$ROOT/revise_r11.py" output palmer diagnostic
+          cp "$ROOT/"*.py output/reproduction/integrated/
+          python "$EDIT/editorial_r12.py" output
+          cp "$EDIT/"*.py "$EDIT/"*.md output/reproduction/editorial/
+      - name: Render publication files
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+          rm output/submission/mina_GCB_{manuscript,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb-r12-lo --headless --convert-to pdf --outdir output/submission output/submission/mina_GCB_manuscript.docx output/submission/mina_GCB_cover_letter.docx
+      - name: Named document and evidence validation
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import re, json
+          from pathlib import Path
+          from docx import Document
+          import fitz
+          sub=Path('output/submission')
+          def check(condition,label):
+              print(('PASS ' if condition else 'FAIL ')+label,flush=True)
+              assert condition,label
+          def text_pdf(name):
+              f=fitz.open(sub/name)
+              check(len(f)>0 and all(p.get_text().strip() for p in f),name+' nonblank pages')
+              return ' '.join(p.get_text() for p in f),len(f)
+          def compact(s):
+              return re.sub(r'\s+','',s)
+          doc=Document(sub/'mina_GCB_manuscript.docx')
+          paras=[p.text for p in doc.paragraphs]
+          text=' '.join(paras)
+          check([p for p in paras if re.fullmatch(r'Figure \d+',p)]==[f'Figure {i}' for i in range(1,5)],'four ordered figure headings')
+          check(len(paras[4].split())<=300,'abstract word limit')
+          count=len(' '.join(paras[paras.index('Introduction'):paras.index('References')]).split())
+          check(count<8000,'article word count: '+str(count))
+          main,n=text_pdf('mina_GCB_manuscript.pdf')
+          si,sn=text_pdf('mina_GCB_supporting_information.pdf')
+          cover,cn=text_pdf('mina_GCB_cover_letter.pdf')
+          for key in ['10.15784/602035','48.2%','82.0%','70.8%','29.5%','mixed-layer','Table S19']:
+              check(compact(key) in compact(text) and compact(key) in compact(main),'main text and rendered PDF: '+key)
+          for key in ['Table S18','Table S19','Figure S20','GCB-08r12']:
+              check(compact(key) in compact(si),'SI '+key)
+          check(sn==33,'33 reviewer SI pages')
+          check('Warming erodes the potential' in cover,'updated cover title')
+          check('GCB 08r8 / Supporting information' not in si,'obsolete SI header removed')
+          print(json.dumps({'main_words':count,'main_pages':n,'abstract_words':len(paras[4].split()),'si_pages':sn,'cover_pages':cn}))
+          PY
+          cd output
+          grep -vE 'submission/mina_GCB_(manuscript|cover_letter)\.(docx|pdf)$|submission/mina_GCB_supporting_information\.pdf$|SI_MANIFEST\.json$' SHA256SUMS | sha256sum -c -
+          mv SHA256SUMS SHA256SUMS.r10
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r12-final
+          path: output/
+          retention-days: 30
+          if-no-files-found: error

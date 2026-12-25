@@ -1,0 +1,43 @@
+name: Palmer derived result verification
+on:
+  push:
+    branches: ['review/gcb-08-r9-cimino']
+    paths: ['.github/workflows/palmer-derived-verify.yml','research/palmer_cimino_20261225/PALMER_TIMING_SUMMARY.json','research/palmer_cimino_20261225/palmer_paired_deployment_medians.csv']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently recompute aggregate statistics (derived data, not raw replay)
+        run: |
+          cd research/palmer_cimino_20261225
+          python - <<'PY'
+          import csv,json,statistics,math
+          from pathlib import Path
+          r=json.loads(Path('PALMER_TIMING_SUMMARY.json').read_text())
+          rows=list(csv.DictReader(open('palmer_paired_deployment_medians.csv')))
+          assert len(r['source_files'])==7 and all(x['match'] for x in r['source_files'])
+          assert sum(x['deployments'] for x in r['source_summary'].values())==241
+          assert sum(x.get('rows',0) for x in r['source_files'])==15906520
+          for s in ('ADPE','GEPE'):
+              g=[x for x in rows if x['species']==s]
+              a=r['timing']['r8_adjacent_15mps_30min'][s]
+              assert len(g)==a['deployments']
+              for col,value in a['medians'].items():
+                  assert math.isclose(statistics.median(float(x[col]) for x in g),value,rel_tol=1e-10)
+              assert sum(float(x['ratio_radius_depthall'])>1 for x in g)==a['all_cycle_depth_cheaper_deployments']
+              assert a['medians']==r['timing']['r8_adjacent_15mps_60min'][s]['medians']
+          assert len(rows)==19
+          print('Verified 7 source audit records, 241 deployments and 19 anonymized paired deployment medians. Raw source was processed locally, not replayed by this run.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Palmer-602035-derived-results
+          path: |
+            research/palmer_cimino_20261225/PALMER_TIMING_SUMMARY.json
+            research/palmer_cimino_20261225/palmer_paired_deployment_medians.csv
+            research/palmer_cimino_20261225/*.py
+            research/palmer_cimino_20261225/IMPLEMENTATION.md

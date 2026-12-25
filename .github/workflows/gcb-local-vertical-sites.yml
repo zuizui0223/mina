@@ -1,0 +1,56 @@
+name: Three-site local vertical climate feasibility
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-local-vertical-sites.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - model: FGOALS-g3
+            id: '15691847824'
+            pin: 8d92c9a1a63f979853906767124fc18663396afbc9de963fc0805f7cae7d20fc
+          - model: CIESM
+            id: '15692486957'
+            pin: 3cee2b0e7417195e08e7e98fd3aab064cce3a34016935e62af9fc1f81ceca712
+          - model: MPI-ESM1-2-LR
+            id: '15692742287'
+            pin: 0ee32390db58b54b1047092eee3e63f760410ca8068355fbf3eb6b7c05d72b39
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py
+      - name: Extract local depth fields using original geometry
+        run: |
+          set -euo pipefail
+          mkdir -p vertical_pilot
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16609895633/zip" > inventory.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.id }}/zip" > surface.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15169338322/zip" > frame.zip
+          python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/vertical_cmip6/extract_local_anchors.py "${{ matrix.model }}" "${{ matrix.pin }}"
+      - name: Hash outputs
+        if: always()
+        run: |
+          mkdir -p vertical_pilot
+          (cd vertical_pilot; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vertical-local-${{ matrix.model }}
+          path: vertical_pilot/
+          retention-days: 30

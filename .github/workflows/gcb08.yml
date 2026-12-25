@@ -1,0 +1,82 @@
+name: GCB 08 camera replay and review documents
+on:
+  push:
+    branches: [review/gcb-08]
+    paths: ['.github/workflows/gcb08.yml','manuscript/GCB-08/build.py','research/signy_camera/orkney.R','research/signy_camera/effort.R','manuscript/GCB-08/replay.R']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            manuscript/GCB-06
+            manuscript/GCB-08
+            research/signy_camera
+      - run: |
+          (cd manuscript/GCB-06 && sha256sum -c SHA256SUMS)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-liberation
+          pip install python-docx==1.2.0
+      - name: Retrieve public camera study at fixed revision
+        run: |
+          git init -q /tmp/wiggles
+          cd /tmp/wiggles
+          git fetch --depth 1 https://github.com/ChrisOosthuizen/PenguinWiggles.git 54d33724231ad45ab8a0eed0ed41f274935690f3
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "54d33724231ad45ab8a0eed0ed41f274935690f3"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+          use-public-rspm: true
+      - name: Check all 2458 dive totals and calculate depth bands
+        run: |
+          mkdir -p manuscript/GCB-08
+          cd /tmp/wiggles
+          Rscript "$GITHUB_WORKSPACE/manuscript/GCB-08/replay.R"
+          cp maxdepth.csv rates.csv paired.csv timing.csv bird_band.csv bands.csv records.csv site_year.csv sensitivity.csv "$GITHUB_WORKSPACE/manuscript/GCB-08/"
+          cat bands.csv site_year.csv sensitivity.csv
+      - name: Render and check documents
+        working-directory: manuscript/GCB-08
+        run: |
+          rm -f mina_GCB_*.docx mina_GCB_*.pdf
+          python build.py
+          libreoffice -env:UserInstallation=file:///tmp/mina08 --headless --convert-to pdf *.docx
+          for f in *.pdf; do
+            echo "$f"
+            pdfinfo "$f" | grep Pages
+            pdftotext -layout "$f" "$f.txt"
+            grep -F '45.5%' "$f.txt"
+          done
+          grep -F "Table B5" mina_GCB_biology.pdf.txt
+          cp ../GCB-06/mina_GCB_regional_appendix.{docx,pdf} .
+          sha256sum *.docx *.pdf *.csv build.py replay.R > SHA256SUMS
+          rm *.pdf.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08
+          path: manuscript/GCB-08/
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/review/gcb-08' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: manuscript/GCB-08
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08
+          path: manuscript/GCB-08/
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f manuscript/GCB-08/*.pdf manuscript/GCB-08/*.docx manuscript/GCB-08/*.csv manuscript/GCB-08/SHA256SUMS
+          git diff --cached --quiet || git commit -m 'Publish checked GCB 08 review documents and depth tables'
+          git push origin HEAD:review/gcb-08

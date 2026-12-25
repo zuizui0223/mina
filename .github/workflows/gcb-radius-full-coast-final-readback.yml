@@ -1,0 +1,49 @@
+name: GCB full-coast final mapping readback
+on:
+  push:
+    branches: [analysis/gcb-climate-radius-budget-20261203]
+    paths: ['research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01/readback_full_coast.py','.github/workflows/gcb-radius-full-coast-final-readback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 matplotlib==3.10.3 pyproj==3.8.0
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/
+          mkdir -p inputs result radii shards
+          unzip -q "$D/replication.zip" -d /tmp/replication
+          F=$(find /tmp/replication -name frame.zip -print -quit)
+          test -n "$F"; cp "$F" inputs/frame.zip
+          while read -r name id pin; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > tmp.zip
+            echo "$pin  tmp.zip" | sha256sum -c -
+            mkdir -p "$name"; unzip -q tmp.zip -d "$name"
+            (cd "$name"; sha256sum -c SHA256SUMS)
+          done <<'EOF'
+          radii/100 15699468037 01a42bf5e7b503a04d011927dc77419b847a1cd66aacca20e5f679d62da8b5ad
+          radii/75 15697014698 886615bb4e4ab48e9a53f45763083e63186bf96192558967274ce4726a321bd0
+          radii/50 15693103363 3d7bc9fd4f81c7caca9240909eea587a0a937eb7517658e82e75ad2dd6ce75f5
+          shards/0 15697457508 b5973a30948250b31b45023f4517404e56a345c34406df49eab12c45f52ed6e6
+          shards/1 15697408048 e1311ee990f49892ddcaca8f7d7a216347dccb2859f6c9556f74fdbaab4628d6
+          shards/2 15696722754 2689de7e554e23596fcedd6ceac275aaeb22addb999393681b6092c7f5663d99
+          EOF
+          python "research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_radius_candidate_v01/readback_full_coast.py" inputs radii shards result
+          (cd result; sha256sum *.csv *.json *.png *.svg > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-full-coast-final-readback
+          path: result/
+          retention-days: 30

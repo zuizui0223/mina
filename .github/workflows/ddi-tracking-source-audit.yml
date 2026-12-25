@@ -1,0 +1,76 @@
+name: Antarctic breeding tracking source audit
+on:
+  push:
+    branches: [analysis/ddi-ecological-connection-20261202]
+    paths: ['.github/workflows/ddi-tracking-source-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public source files and schema, no biological results
+        run: |
+          mkdir -p out
+          python - <<'PY'
+          import urllib.request,urllib.parse,hashlib,zipfile,io,json,csv,re,concurrent.futures,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from html.parser import HTMLParser
+          p=Path('out')
+          def get(u,cap=120_000_000):
+              q=urllib.request.Request(u,headers={'User-Agent':'Antarctic-research-reproducibility/1.0'})
+              with urllib.request.urlopen(q,timeout=55) as f:
+                  b=f.read(cap+1)
+                  if len(b)>cap:raise ValueError('size cap')
+                  return b,f.url,f.status
+          def audit_raatd():
+              u='https://ipt.biodiversity.aq/archive.do?r=scar_raatd_trackingdata&v=1.5'
+              try:
+                  b,final,status=get(u)
+                  z=zipfile.ZipFile(io.BytesIO(b))
+                  assert z.testzip() is None
+                  names=z.namelist()
+                  manifest=ET.fromstring(z.read('meta.xml'))
+                  tables=[]
+                  for x in manifest:
+                      loc=next((y.text for y in x.iter() if y.tag.endswith('location')),None)
+                      if not loc:continue
+                      fields={int(y.attrib['index']):y.attrib['term'].split('/')[-1] for y in x if y.tag.endswith('field') and 'index' in y.attrib}
+                      # Only extract header and schema; no outcome selection
+                      with z.open(loc) as f:
+                          header=f.readline().decode('utf-8','replace').strip()
+                          example=f.readline().decode('utf-8','replace').strip()
+                      tables.append({'name':loc,'bytes':z.getinfo(loc).file_size,'fields':fields,'header':header,'example':example[:1500]})
+                  (p/'RAATD_v1.5.zip').write_bytes(b)
+                  return dict(status='VERIFIED',url=u,final=final,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),members=names,tables=tables)
+              except Exception as e:return dict(status='FAILED',url=u,error=repr(e))
+          class Links(HTMLParser):
+              def __init__(self):super().__init__();self.links=[]
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if t=='a' and a.get('href'):self.links.append(a['href'])
+          def audit_landing(pair):
+              tag,u=pair
+              try:
+                  b,final,status=get(u,2_000_000)
+                  h=Links();h.feed(b.decode('utf-8','replace'))
+                  links=list(dict.fromkeys(urllib.parse.urljoin(final,a) for a in h.links))
+                  return dict(source=tag,status=status,url=final,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),links=[a for a in links if re.search(r'csv|zip|download|entry/get|access|archive|dataset',a,re.I)][:45])
+              except Exception as e:return dict(source=tag,status='FAILED',url=u,error=repr(e))
+          jobs=[('Signy_ADPE','https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=55b4d36f-c5e1-4d64-bb14-0b832dcd4b88'),('Signy_CHPE','https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=8f8ccba5-01af-4b00-8a3b-c3c85b24bf92'),('Signy_GEPE','https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=9cb04ca6-f88f-4368-b715-45ff73ff81eb'),('Palmer','https://www.usap-dc.org/view/dataset/602035'),('AADC','https://data.aad.gov.au/metadata/records/fulldisplay/SCAR_EGBAMM_RAATD_2018_Standardised')]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+              a=ex.submit(audit_raatd);other=list(ex.map(audit_landing,jobs));receipt={'raatd':a.result(),'other':other}
+          (p/'source_receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print('TRACKING_SOURCE_RECEIPT',json.dumps(receipt))
+          PY
+          (cd out; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-tracking-source-audit
+          path: out/
+          retention-days: 7

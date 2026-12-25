@@ -1,0 +1,13 @@
+# Pointe Géologie original-source extension: decision
+Support protocol c5b8fad6c2ec8f4652a4a0b50e3176708dbf321e. Original-source artifact 15312897642 SHA256 9f7fbed09b8c47e5c1b16ac9b31b735ba97f88c37c5ffe3c058583501236d4cd verified locally; source receipt and original files retained in artifact. Future archive 15249889624 SHA256 bac958ee1c96168e730a1f5c23c13614da6d3da322d04ee29ee504d857466e94 verified. All 83 merged colony units map to tile 382715, block 6:-8. 76 eligible units, 438 unit-seasons; 22 positive, 52 negative, 2 zero Theil-Sen log1p breeding-pair count slopes; equal-unit mean -0.0292069416754 per year. Fixed roster 60 complete merged units in six observed seasons: 2015 26408, 2017 26655, 2018 22825, 2019 21242, 2020 22923, 2021 19281 pairs; fixed-roster log1p Theil-Sen slope -0.0524221404841/year. 2016 entirely missing, not zero. Partial within-merged-unit observations possible under published aggregation, not a whole archipelago population estimate.
+## Conditional physical exposure
+Recomputed held-block distance threshold Q95 0.4148342151263905 on original 1401 common tiles. Historical distance 0.0997214952893. All 12 future panels below threshold; no SIC clipping for this tile. Future distances:
+| Model | SSP245 mid | SSP245 late | SSP585 mid | SSP585 late |
+|---|---:|---:|---:|---:|
+|ACCESS-CM2|0.099828|0.311436|0.121733|0.297769|
+|BCC-CSM2-MR|0.066056|0.058849|0.115351|0.127513|
+|CESM2|0.062752|0.079865|0.071951|0.151853|
+
+This adds one distinct tile and one block to previous selected roster (14 tiles, six blocks), no within-source pair-comparable block, so demographic inference gate still fails. A recent decline within this fixed monitored roster coexists with relatively familiar projected physical conditions under the particular diagnostic. This does not establish future safety or a population forecast, independence of trend and novelty, or direct replication of MAPPPD observations. No model fitting or merge to main.
+
+Replay: read original raw_109_demo.csv from Figshare artifact with pandas sep=';' decimal=','; group by colony_code,year, sum adults with min_count=1; retain years 2015,2017,2018,2019,2020,2021; require >=3 valid annual observations spanning >=4 years; scipy.stats.theilslopes(log1p(count), year).slope per unit. Fixed roster is complete on those six years. Use original held-block calculation in INDEPENDENT_ADELIE_DECISION.md with roster [382715] instead of eleven units. Assert historical threshold and all 12 panel keys. Source data license CC BY 4.0, credit Méheust et al. 2024 DOI 10.1007/s00442-024-05523-0 and dataset DOI 10.6084/m9.figshare.22341229.v1.

@@ -1,0 +1,34 @@
+name: DDI non-CMIP bibliography audit
+on:
+  push:
+    branches: [submission/ddi-first-shot-20261201]
+    paths: ['.github/workflows/ddi-non-cmip-references.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/ensemble_expansion/ddi_first_shot
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15471329958/zip > v11.zip
+          echo 'bf7c097fa5538a6c114c8e00b766cf5d0c000e0ea2548213f5f09a80dcc5e1e1  v11.zip' | sha256sum -c -
+          unzip -q v11.zip -d v11
+          (cd v11; sha256sum -c SHA256SUMS)
+          python "$D/audit_non_cmip_references.py" v11/review_format/DDI_MAIN_TEXT_v11.md out
+          (cd out; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddi-non-cmip-bibliography-audit
+          path: out/
+          retention-days: 30

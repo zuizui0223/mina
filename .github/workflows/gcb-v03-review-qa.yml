@@ -1,0 +1,80 @@
+name: GCB v03 mock-review amendment QA
+on:
+  push:
+    branches: [analysis/gcb-cmip6-ensemble-expansion-20261201]
+    paths: ['.github/workflows/gcb-v03-review-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy pillow
+      - name: Verify exact review artifacts and author-review manuscript
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129
+          M="$D/manuscript_v01"
+          git diff --exit-code 7bcbb90bc6d37457c2c0a656182e6b38a13bdd5c HEAD -- "$M/gcb_first_shot_v02" "$M/DDI_MAIN_TEXT_v10.md" "$M/DDI_SUPPORTING_INFORMATION_v10.md" "$M/DDI_COVER_LETTER_v10.md"
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > archive.zip
+            echo "$2  archive.zip" | sha256sum -c -
+            unzip -q archive.zip -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch_zip 15465346698 2f8c1aaa0d802234d69871a5259a698d52ae5238b222e54f8b5c074db804fb63 subset
+          fetch_zip 15465890215 cc86148c1b83bcfc46fe36fd50d8fb96a78831796b684f17de6643100b149376 replay
+          fetch_zip 15463913938 1c9f9cfac4c0407e0eb8888e706b1ab9a6f7e7bcd469de0b62edf77dc7c204bc v02
+          mkdir out
+          cp "$M/gcb_first_shot_v03/"* out/
+          cp "$D/ensemble_expansion/review_v03/MOCK_REVIEW_RESULT.md" "$D/ensemble_expansion/review_v03/FROZEN_REVIEW_GATE.md" out/
+          cp subset/*.csv out/
+          cp subset/receipt.json out/subset_receipt.json
+          cp replay/receipt.json out/legacy_replay_receipt.json
+          cp v02/GCB_v02/Fig*.png v02/GCB_v02/Fig*.svg out/
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          import numpy as np,pandas as pd
+          from PIL import Image
+          from xml.etree import ElementTree as ET
+          o=Path('out');m=(o/'GCB_MAIN_TEXT_v03.md').read_text();s=(o/'GCB_SUPPORTING_INFORMATION_v03.md').read_text();l=(o/'GCB_COVER_LETTER_v03.md').read_text()
+          a=m.split('## Abstract',1)[1].split('Keywords:',1)[0].strip();body=m.split('## Introduction',1)[1].split('## References',1)[0]
+          assert len(a.split())<=300 and len(body.split())<=8000
+          answers=re.split(r'^## [1-7]\. [^\n]+\n',l,flags=re.M)[1:7]
+          assert len(answers)==6 and max(len(x.split()) for x in answers)<=50
+          assert len(re.findall(r'^\*\*Figure [1-5]\.\*\*',m,re.M))==5
+          assert [int(x) for x in re.findall(r'^\*\*Table S3\.(\d+)\.\*\*',s,re.M)]==list(range(1,9))
+          for token in ['−0.13‰','9.62%','0.37%','6.02%','35.39%','10.5194/tc-20-1815-2026','10.1029/2019GL086729','15.083','49.432','16.781']:
+              assert token in m,token
+          f=pd.read_csv(o/'subset_model_diagnostic.csv').query("mode=='held_block' and q==.95 and period=='2081-2100' and experiment=='ssp585' and scope=='complete'")
+          assert len(f)==27 and np.allclose(f[['joint_not_sic_pct','joint_not_any_scalar_pct','joint_not_any_pair_pct']].median(),[27.2394,9.6182,.3671],atol=.0001)
+          c=pd.read_csv(o/'subset_consensus_diagnostic.csv').query("experiment=='ssp585' and period=='2081-2100' and definition=='consensus_of_within_model_category'")
+          assert (c.joint_not_any_pair_n==0).all()
+          z=c.query("mode=='held_block' and q==.95 and scope=='complete'");assert len(z)==1 and z.joint_not_sic_n.iloc[0]==82 and z.joint_not_any_scalar_n.iloc[0]==0
+          assert json.load(open(o/'legacy_replay_receipt.json'))['status']=='PASS_EXACT_LEGACY_RANK_REPLAY'
+          for p in o.glob('Fig*.png'):
+              with Image.open(p) as im:im.verify()
+              ET.parse(p.with_suffix('.svg'))
+          assert len(list(o.glob('Fig*.png')))==7
+          rec=dict(status='MOCK_REVIEW_AMENDMENT_QA_PASS',abstract_words=len(a.split()),main_body_words=len(body.split()),cover_answers=[len(x.split()) for x in answers],figures=7,legacy_original_replay='PASS',anonymous_full_replay='HOLD',visual_inspection='NOT_PERFORMED',data_release='HOLD',submission=False,new_biological_effect=False)
+          (o/'QA.json').write_text(json.dumps(rec,indent=2))
+          print('REVIEW_QA_PASS',json.dumps(rec))
+          PY
+          (cd out; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-v03-mock-review-author-review
+          path: out/
+          retention-days: 30

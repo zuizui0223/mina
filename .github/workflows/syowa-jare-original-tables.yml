@@ -1,0 +1,59 @@
+name: Syowa JARE original table audit
+on:
+  push:
+    branches: [analysis/gentoo-external-reference-replay-20261129]
+    paths: ['.github/workflows/syowa-jare-original-tables.yml']
+  workflow_dispatch:
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf
+      - run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, hashlib, json, pathlib, fitz
+          out=pathlib.Path("source");out.mkdir()
+          targets=[
+            (56,13582,"南極地域観測隊第56次隊報告.pdf",282),
+            (58,15109,"南極観測隊第58次隊報告.pdf",278),
+            (59,15582,"南極観測隊第59次隊報告.pdf",None),
+            (61,16539,"南極観測隊第61次隊報告.pdf",None),
+            (64,2000693,"南極地域観測隊第64次隊越冬報告.pdf",105)]
+          receipt=[]
+          for n,r,name,page in targets:
+              url="https://nipr.repo.nii.ac.jp/record/"+str(r)+"/files/"+urllib.parse.quote(name)
+              item=dict(jare=n,url=url)
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"Antarctic census research source audit/1.0"})
+                  with urllib.request.urlopen(req,timeout=40) as res:
+                      raw=res.read(100_000_001)
+                  if len(raw)>100_000_000 or not raw.startswith(b"%PDF"):raise ValueError("Not a bounded PDF")
+                  item.update(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+                  doc=fitz.open(stream=raw,filetype="pdf")
+                  hits=[]
+                  for i,p in enumerate(doc):
+                      t=p.get_text()
+                      s="".join(t.split())
+                      if ("営巣数" in s or "営巣" in s) and ("オングルカルベン" in s or "水くぐり浦" in s or "ルンペ" in s or "ルンバ" in s):
+                          hits.append(i)
+                  if not hits and page is not None: hits=[i for i in range(page-1,page+13) if 0<=i<len(doc)]
+                  selected=sorted({j for i in hits for j in [i,i+1] if j<len(doc)})
+                  if len(selected)>30: raise ValueError("Too many candidate pages; inspect text separately")
+                  for i in selected:
+                      p=doc[i];stem=out/f"JARE{n}_pdfpage{i+1:03d}"
+                      stem.with_suffix(".txt").write_text(p.get_text(),encoding="utf-8")
+                      p.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).save(str(stem.with_suffix(".png")))
+                  item.update(status="PDF_READ",pages=len(doc),selected_pdf_pages=[i+1 for i in selected])
+              except Exception as e:
+                  item.update(status="FAILED",error=repr(e))
+              receipt.append(item);print(json.dumps(item,ensure_ascii=False),flush=True)
+          (out/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syowa-original-table-pages
+          path: source/

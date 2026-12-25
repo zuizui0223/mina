@@ -1,0 +1,28 @@
+name: GCB v0.13 editorial manuscript snapshot
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-v013-editorial-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Freeze revised manuscript and editorial receipt only
+        run: |
+          set -euo pipefail
+          P=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/synthesis_v13
+          mkdir -p build/editorial
+          cp "$P/MANUSCRIPT_V0_13_CORE.md" "$P/EDITORIAL_REVIEW.md" build/editorial/
+          git rev-parse HEAD > build/editorial/GIT_COMMIT.txt
+          (cd build/editorial; sha256sum MANUSCRIPT_V0_13_CORE.md EDITORIAL_REVIEW.md GIT_COMMIT.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-v013-editorial-snapshot
+          path: build/editorial/
+          if-no-files-found: error
+          retention-days: 90

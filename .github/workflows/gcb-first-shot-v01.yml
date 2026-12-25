@@ -1,0 +1,80 @@
+name: GCB first-shot v01 author-review QA
+on:
+  push:
+    branches: [submission/gcb-first-shot-20261201]
+    paths: ['.github/workflows/gcb-first-shot-v01.yml','research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01/gcb_first_shot_v01/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy matplotlib pyproj
+      - name: Re-render pinned figures and verify GCB-specific editorial structure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/manuscript_v01
+          G="$D/gcb_first_shot_v01"
+          mkdir inputs output
+          for ID in 15249745700 15249532378 15312730576 15318290508 15312268840; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > "inputs/$ID.zip"
+          done
+          python "$G/make_figures_gcb_v01.py" inputs output
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15450707886/zip" > inputs/ddi09.zip
+          echo 'a88fe61465c2d2e4045081daaaf7dccb174190d5de5f4cfa306d7f51da34ced6  inputs/ddi09.zip' | sha256sum -c -
+          unzip -q inputs/ddi09.zip -d inputs/ddi09
+          (cd inputs/ddi09; sha256sum -c SHA256SUMS)
+          cp inputs/ddi09/Fig5_novelty_timing.{png,svg} inputs/ddi09/Fig5_curve_values.csv output/
+          python - "$G" <<'PY'
+          from pathlib import Path
+          import re,json,sys
+          g=Path(sys.argv[1]); d=g.parent
+          m=(g/'GCB_MAIN_TEXT_v01.md').read_text()
+          s=(g/'GCB_SUPPORTING_INFORMATION_v01.md').read_text()
+          l=(g/'GCB_COVER_LETTER_v01.md').read_text()
+          orig=(d/'DDI_MAIN_TEXT_v09.md').read_text()
+          manifest=json.loads((g/'GCB_MANIFEST_v01.json').read_text())
+          abstract=m.split('## Abstract',1)[1].split('Keywords:',1)[0]
+          body=m.split('## Introduction',1)[1].split('## References',1)[0]
+          keywords=m.split('Keywords:',1)[1].splitlines()[0].strip().split(', ')
+          running=re.search(r'^Running title: (.*)$',m,re.M).group(1)
+          assert len(abstract.split())<=300 and len(body.split())<=8000
+          assert 6<=len(keywords)<=10 and len(running)<45
+          answers=re.split(r'^## [1-7]\. [^\n]+\n',l,flags=re.M)[1:7]
+          assert len(answers)==6 and max(len(a.split()) for a in answers)<=50
+          assert re.search(r'^## 7\. Potential reviewers',l,re.M)
+          assert 'AI-assisted work disclosure' in m and 'OpenAI ChatGPT' in m
+          assert m.index('### 1. A winter marine descriptor')<m.index('### 3. Conventional marine descriptors')
+          assert 'Fig. 1a' in m and 'Fig. 1b' in m and 'Fig. 2)' in m
+          assert [int(i) for i in re.findall(r'^\*\*Figure (\d)\.\*\*',m,re.M)]==[1,2,3,4,5]
+          for n in [3,4,5]:
+              cap=lambda t:next(x for x in t.splitlines() if x.startswith(f'**Figure {n}.**'))
+              assert cap(m)==cap(orig)
+          for value in ['−0.833','−1.317','−0.348','399','1.581','60.18%','0.45%','11.1%','224/1,401','139 and 79','+123 to +277','+69 to +114','35 recorded tiles','29.0%','50.2%']:
+              assert value in m,value
+          assert all(x in m for x in ['Krumhardt et al., 2026','10.1038/s41558-026-02561-9','Iles et al., 2020','Sojitra et al., 2024','did not fit a new breeding-success effect'])
+          assert all(x in s for x in ['17,422','1,726','329 candidate metadata rows','four original geographic blocks','No reproductive effect estimate was produced'])
+          assert manifest['new_biological_effect'] is False and manifest['submission'] is False
+          figs=sorted(Path('output').glob('Fig*.png'))
+          assert [int(p.name[3]) for p in figs]==[1,2,3,4,5]
+          assert len(list(Path('output').glob('Fig*.svg')))==5
+          record={'status':'GCB_AUTHOR_REVIEW_QA_PASS','abstract_words':len(abstract.split()),'main_body_words':len(body.split()),'keyword_count':len(keywords),'running_title_characters':len(running),'cover_answer_words':[len(a.split()) for a in answers],'figures':5,'data_release':'HOLD','submission':False,'reviewer_list':'PENDING_AUTHOR_CONFLICT_CHECK','prior_DDI_figures_3_5_legend_unchanged':True,'new_biological_effect':False}
+          print('GCB_QA_PASS',json.dumps(record))
+          Path('output/GCB_QA.json').write_text(json.dumps(record,indent=2)+'\n')
+          PY
+          cp "$G"/GCB_*.md "$G/GCB_MANIFEST_v01.json" "$G/make_figures_gcb_v01.py" "$D/CMIP6_STORE_CITATIONS_v07.csv" output/
+          (cd output; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcb-first-shot-v01-author-review
+          path: output/
+          retention-days: 30

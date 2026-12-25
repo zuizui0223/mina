@@ -1,0 +1,15 @@
+# Integration candidate — 2026-12-09 (internal)
+Working title: Geographic breeding allocation changes the distribution of projected marine climate exposure in Antarctic penguins.
+Broader physical application alternative: Multivariate marine climate exposure across Antarctic predator breeding distributions and observed use locations.
+
+## Result sequence
+1. Fixed physical field: 27 CMIP6 models, 1346 coastal tiles, sea-ice versus multivariate analogue loss. Sign of nested matching is mathematical; magnitude/geography is the physical result.
+2. Independent breeding and marine-use observations establish biological relevance but not risk calibration. Show matched geography and null trait/behavior results; no predator-specific physical effect.
+3. Apply earlier and recent observed site-median counts to identical projected fields. This is the direct accounting bridge to actual distributional change. Show mean, spatial SD, parent bounds and common-region/site sensitivity. Complete CHPE/GEPE panels consistently broaden in ensemble means across 12 conditions while mean changes are small. ADPE matched panels narrow but inadequate parent coverage.
+4. Keep historical SIC breadth and temporal covariance (PR229/230) distinct from DJF future analogue loss. Different seasonal windows/ensembles/endpoints. No causal climate-demography, adaptation, niche or resilience claims.
+
+## Candidate Results paragraph
+Applying earlier and recent site-median breeding-count allocations to identical future climate-analogue fields altered the spatial dispersion of represented exposure more consistently than its mean. Across all twelve combinations of emissions pathway, projection period and tolerance, model-mean joint loss dispersion increased in both windows of the complete monitored chinstrap and gentoo rosters. In Adélie subsets it decreased in 23 of 24 combinations, but only 22–40% of recent parent count sums were supported and full-parent mean contrasts could not be signed under bounded missing-site contributions. For complete rosters, late-century high-emissions mean allocation contrasts were within 0.4 percentage points, compared with 18.8–22.3 points between scenarios under the recent allocation. The long chinstrap dispersion increase was positive in 24 of 27 models, whereas regional omissions changed directions for several other contrasts. The exact seven-site chinstrap–gentoo comparison no longer showed a gentoo increase. These comparisons describe geographically contingent changes in represented physical exposure, not causal trait differences or population resilience.
+
+## Figure plan
+1 coast-wide SIC-only vs joint discrepancy; 2 colony and tracking exposure with geographic/behavioral limits; 3 historical allocation mean and dispersion with ADPE bounds; 4 separate historical breadth/covariance only if integrated into the reorganization manuscript. Avoid duplicate central allocation results across PR229/230 and PR231; choose a single manuscript role with supervisor. GCB fit remains unresolved without independent response evidence. No automatic rewrite, submission, or merge.

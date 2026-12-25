@@ -1,0 +1,58 @@
+name: Signy anchor recovery per hour
+on:
+  push:
+    branches: [analysis/signy-paired-efficiency-20261220]
+    paths: ['.github/workflows/signy-anchor-efficiency.yml','research/signy_anchor_efficiency/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/signy_paired_efficiency
+            research/signy_anchor_efficiency
+            research/mina_b8_replay
+            research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/depth_geography_20261216
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare original climate and BAS readers
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pyproj==3.7.2
+          bash research/mina_b8_replay/setup.sh
+      - name: Verify archived CMIP6 data
+        working-directory: test8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRESERVED_URL: ${{ secrets.MINA_B8_ARCHIVE_URL }}
+        run: |
+          set -e
+          if [[ -n "$PRESERVED_URL" ]]; then
+            trap 'rm -f preserved.zip' EXIT
+            curl -q -fsL --proto '=https' --retry 2 --max-time 600 --max-filesize 300000000 -o preserved.zip -- "$PRESERVED_URL"
+            python ../research/mina_b8_replay/climate.py preserved.zip
+          else
+            python ../research/mina_b8_replay/climate.py
+          fi
+      - name: Retrieve BAS and verify 325 checksums
+        working-directory: test8
+        run: |
+          python ../research/mina_b8_replay/bas.py --collections
+          python ../research/mina_b8_replay/pressure.py
+          python ../research/mina_b8_replay/bas.py --offline
+      - name: Pair costs and scenario recoveries at identical trip limits
+        working-directory: test8
+        run: |
+          PYTHONPATH=../research/signy_paired_efficiency OPENBLAS_NUM_THREADS=1 python ../research/signy_anchor_efficiency/analyse.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signy-anchor-efficiency
+          path: test8/anchor_results.json
+          if-no-files-found: error

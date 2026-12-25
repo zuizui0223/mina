@@ -1,0 +1,37 @@
+name: Camera effort audit
+on:
+  push:
+    paths: ['.github/workflows/camera-effort.yml','research/signy_camera/effort.R','research/signy_camera/orkney.R']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/signy_camera
+      - name: Retrieve public camera study at fixed revision
+        run: |
+          git init -q /tmp/wiggles
+          cd /tmp/wiggles
+          git fetch --depth 1 https://github.com/ChrisOosthuizen/PenguinWiggles.git 54d33724231ad45ab8a0eed0ed41f274935690f3
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "54d33724231ad45ab8a0eed0ed41f274935690f3"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+          use-public-rspm: true
+      - name: Compare in-band rates and evaluate timing sensitivity
+        run: |
+          mkdir output
+          cd /tmp/wiggles
+          Rscript "$GITHUB_WORKSPACE/research/signy_camera/effort.R"
+          cp bird_band.csv paired.csv rates.csv timing.csv "$GITHUB_WORKSPACE/output/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: camera-effort
+          path: output/
+          if-no-files-found: error

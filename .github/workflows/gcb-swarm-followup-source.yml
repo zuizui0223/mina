@@ -1,0 +1,24 @@
+name: SWARM publisher link and cited depth software audit
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-swarm-followup-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/acoustic_depth_bridge/followup_source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: swarm-followup-source
+          path: swarm_followup/
+          retention-days: 14

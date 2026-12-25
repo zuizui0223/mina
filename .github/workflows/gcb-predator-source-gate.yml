@@ -1,0 +1,24 @@
+name: Marine predator exposure open-source acquisition gate
+on:
+  push:
+    branches: [analysis/marine-predator-exposure-20261208]
+    paths: ['.github/workflows/gcb-predator-source-gate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/source_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marine-predator-open-source-gate
+          path: source_gate/
+          retention-days: 30

@@ -1,0 +1,132 @@
+{
+  "status": "PRIVATE_REVIEW_BUNDLE_DERIVED_STAGE_ONLY",
+  "entries": [
+    {
+      "id": 15169338322,
+      "name": "frame",
+      "sha256": "13bfe5866a27f6fbfad681ed4a44d834f6019c663f94193e1039e96b81c22060",
+      "role": "fixed coastal frame and recorded breeding labels"
+    },
+    {
+      "id": 15171205908,
+      "name": "ice",
+      "sha256": "9007f1d426d9fe2914782f7044d46fda8ec2f44c7ba6cac6cb55079e4de52f73",
+      "role": "observed SIC extracted tile-months"
+    },
+    {
+      "id": 15170756736,
+      "name": "hydro",
+      "sha256": "b52f0f5f534690fc26b3dd95b8a9db14d840c462362040c3939ba6d06f8d013f",
+      "role": "GLORYS extracted tile-months"
+    },
+    {
+      "id": 15171167651,
+      "name": "native_polynya",
+      "sha256": "dd2865ab2b3de3821138a8c48bdaa5381a5be923ec22d4d521a7dc02144ab84a",
+      "role": "daily-source aggregated P100 months and winters"
+    },
+    {
+      "id": 15249701928,
+      "name": "terrain",
+      "sha256": "531b94c8f38b4117d54bb9f3de0f293fdcf3120d1a7f991fb7eb8926e4536511",
+      "role": "mapped rock area and terrain summary"
+    },
+    {
+      "id": 15249745700,
+      "name": "polynya",
+      "sha256": "5f883169cc78726d80f17a9427738a28da87a139233e049fe9201b83795e765f",
+      "role": "reference historical common frame output"
+    },
+    {
+      "id": 15249532378,
+      "name": "terrain_match",
+      "sha256": "2c0fea532599e03b8a0f61b3833431d39fa48069b00dc716b246719c1a612049",
+      "role": "reference matching and residual outputs"
+    },
+    {
+      "id": 15249954003,
+      "name": "ACCESS-CM2",
+      "sha256": "1c7d282e4d77930679b1bd444f624fc7aa513f1f2b70c857e6e8254defb79bd5",
+      "role": "extracted native monthly model samples"
+    },
+    {
+      "id": 15250117023,
+      "name": "BCC-CSM2-MR",
+      "sha256": "57d1b908cb18a0e8f6cd4a3fab116220915e28daacf707bb7639629c87c7cca3",
+      "role": "extracted native monthly model samples"
+    },
+    {
+      "id": 15249859620,
+      "name": "CESM2",
+      "sha256": "f514be11e1ad3d175631a994a326981e6ddd11d75c5ff661212f10c082b2ee87",
+      "role": "extracted native monthly model samples"
+    },
+    {
+      "id": 15250056990,
+      "name": "cmip_source",
+      "sha256": "9b30ce7d9ed05c12d723b82a9b1951bf80ad4078d5de8636542425927afb23ee",
+      "role": "source store provenance metadata"
+    },
+    {
+      "id": 15249889624,
+      "name": "future",
+      "sha256": "bac958ee1c96168e730a1f5c23c13614da6d3da322d04ee29ee504d857466e94",
+      "role": "reference conditional future fields"
+    },
+    {
+      "id": 15312730576,
+      "name": "joint",
+      "sha256": "58616f46bab484829604fdc4033451307542a0c8e90416de0881efdc68bae801",
+      "role": "reference joint novelty tables"
+    },
+    {
+      "id": 15312268840,
+      "name": "species",
+      "sha256": "d9b4f50461b36e2ab2f063f7c40bb5cf8ccfed2480e567416b6a8dad21ebb576",
+      "role": "reference species and common-block exposure"
+    },
+    {
+      "id": 15315696058,
+      "name": "polynya_overlap",
+      "sha256": "48ac7521ae51668acc29dd9f8556bc14857273dc3caf8d4fec62bab4b4a4ce52",
+      "role": "reference polynya/future overlap"
+    },
+    {
+      "id": 15318290508,
+      "name": "land",
+      "sha256": "e91a2b049bce5326f8c3b6efb8f42339b61cac24006d337a604ce4d1009af551",
+      "role": "reference land/future overlap"
+    },
+    {
+      "id": 15331151547,
+      "name": "figures_v02",
+      "sha256": "96c9a2c466853ba9f9e36da49ce782eecc0f300e414f06815090b68b87a1fd00",
+      "role": "historical audit pin (figure archive)"
+    },
+    {
+      "id": 15331803664,
+      "name": "figures_v04",
+      "sha256": "741b75b0cd278a81fad7f45fc6a26732116dec9e58b479137bbc9669403a20fa",
+      "role": "reviewed manuscript and reference figures"
+    }
+  ],
+  "biological_refit": {
+    "status": "NOT_AVAILABLE_IN_THIS_BUNDLE",
+    "source_revision": "63e53748a7db8b5dbae3f7789d6dd4f836288d69",
+    "missing": [
+      {
+        "name": "polynya_npp_v37_replay.zip",
+        "sha256": "61bb935c47da6ebca48481b5bf8acdd2a63f1bcdbb7a5321e9b1e1df167770e8"
+      },
+      {
+        "name": "polynya_foodweb_v38_replay.zip",
+        "sha256": "84f5b9f49c6f964fbfe06abb0d48f7e33a1c62639acec42e3bd8b78b64c9c641"
+      },
+      {
+        "name": "polynya_krill_v39_replay.zip",
+        "sha256": "929adfb0ca2143e5f7bf4df9ef260a6ed30a364e98e849b06f17bd47c520e37a"
+      }
+    ]
+  },
+  "limits": "Already extracted monthly/native-cell samples, not original raw gridded source acquisition; private author review only; no public deposition or guarantee of redistribution rights. Figure 2 replay from verified coefficient tables only."
+}
