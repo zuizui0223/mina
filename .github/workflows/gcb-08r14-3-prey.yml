@@ -62,8 +62,13 @@ jobs:
           prior=fitz.open('inputs/prior-si.pdf');s=fitz.open('output/submission/mina_GCB_supporting_information.pdf')
           def norm(p):
               t=re.sub(r'GCB-08r14\.[23]','',p.get_text())
-              return re.sub(r'SI\s*\|\s*\d+\s*/\s*3[34]','',t).strip()
+              t=re.sub(r'SI\s*\|\s*\d+\s*/\s*3[34]','',t)
+              return sorted(line.strip() for line in t.splitlines() if line.strip())
           assert len(s)==34 and all(norm(s[i])==norm(prior[i]) for i in range(1,33))
+          for i in range(1,33):
+              # Header/footer redraw changes extraction order, not the rendered scientific page body.
+              aimg=prior[i].get_pixmap(clip=fitz.Rect(0,35,prior[i].rect.width,810));bimg=s[i].get_pixmap(clip=fitz.Rect(0,35,s[i].rect.width,810))
+              assert aimg.samples==bimg.samples, i+1
           assert '20  Krill thermal growth component by depth' in s[-1].get_text()
           assert '9% of paired weight' in s[-1].get_text()
           m=fitz.open('output/submission/mina_GCB_manuscript.pdf')
