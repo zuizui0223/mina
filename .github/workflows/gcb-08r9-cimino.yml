@@ -1,0 +1,85 @@
+name: GCB-08r9 Cimino update and Palmer source gate
+on:
+  push:
+    branches: ['review/gcb-08-r9-cimino']
+    paths: ['.github/workflows/gcb-08r9-cimino.yml','research/palmer_cimino_20261225/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: GCB-08r8
+          run-id: 51289768284
+          github-token: ${{ github.token }}
+          path: output
+      - name: Verify r8 and update literature
+        run: |
+          (cd output && sha256sum -c SHA256SUMS)
+          python -m pip install python-docx requests
+          python research/palmer_cimino_20261225/revise_r9.py output
+          cp research/palmer_cimino_20261225/{PLAN.md,revise_r9.py} output/
+      - name: Official metadata access checks (no data scoring)
+        run: |
+          python - <<'PY'
+          import requests,json
+          from pathlib import Path
+          urls={
+            'USAP_landing':'https://www.usap-dc.org/view/dataset/602035',
+            'USAP_iso':'https://www.usap-dc.org/metadata/isoxml/602035iso.xml',
+            'DataCite':'https://api.datacite.org/dois/10.15784/602035',
+            'CMR':'https://cmr.earthdata.nasa.gov/search/collections.json?short_name=USAP-1744885_1',
+            'Crossref':'https://api.crossref.org/works/10.1002/lno.70565'
+          }
+          out={}
+          for key,url in urls.items():
+            try:
+              r=requests.get(url,timeout=30)
+              rec={'status':r.status_code,'url':r.url,'content_type':r.headers.get('content-type'),'bytes':len(r.content),'captcha_mentioned':'captcha' in r.text.lower()}
+              if r.ok and key in ('DataCite','CMR','Crossref'):
+                data=r.json()
+                if key=='DataCite':
+                  a=data['data']['attributes']
+                  rec.update({k:a.get(k) for k in ('titles','url','relatedIdentifiers','contentUrl','rightsList')})
+                elif key=='CMR':
+                  rec.update({'entries':[{'title':e.get('title'),'links':e.get('links')} for e in data['feed']['entry']]})
+                else:
+                  m=data['message']; rec.update({k:m.get(k) for k in ('title','author','link','published')})
+              if r.ok and key=='USAP_iso':
+                import xml.etree.ElementTree as ET
+                tree=ET.fromstring(r.content)
+                rec['published_urls']=[e.text for e in tree.iter() if e.tag.endswith('}URL') and e.text]
+              out[key]=rec
+            except Exception as ex:
+              out[key]={'error':str(ex),'url':url}
+          out['decision']='Metadata only. Raw file headers and trip coverage not verified; no new biological result.'
+          Path('output/PALMER_SOURCE_GATE.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
+          print(json.dumps(out,indent=2,ensure_ascii=False))
+          PY
+      - name: Render revised documents and check unchanged evidence
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+          rm output/submission/mina_GCB_{manuscript,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb-r9-lo --headless --convert-to pdf --outdir output/submission output/submission/mina_GCB_manuscript.docx output/submission/mina_GCB_cover_letter.docx
+          pdftotext output/submission/mina_GCB_manuscript.pdf /tmp/manuscript.txt
+          grep -q 'e70565' /tmp/manuscript.txt
+          pdftotext output/submission/mina_GCB_cover_letter.pdf /tmp/cover.txt
+          grep -q 'Cimino et al.' /tmp/cover.txt
+          cd output
+          grep -vE 'submission/mina_GCB_(manuscript|cover_letter)\.(docx|pdf)$' SHA256SUMS | sha256sum -c -
+          mv SHA256SUMS SHA256SUMS.r8
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r9
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
