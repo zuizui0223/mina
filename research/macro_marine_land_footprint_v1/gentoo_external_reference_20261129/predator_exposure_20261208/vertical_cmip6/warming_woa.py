@@ -17,13 +17,18 @@ def datasets():
     ds={}; receipts=[]
     for var,stem in (("temperature","t"),("salinity","s")):
         root=f"https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/{var}/netcdf/"
-        listing=get(root).decode()
+        try:listing=get(root).decode()
+        except Exception:listing=""
         for decade,options in [("1995-2004",["95A4"]),("2005-2014",["A5B4"])]:
             folders=re.findall(r'href=["\']([^"\']+/)["\']',listing)
             folder=next((p for p in options if any(x.strip("/").split("/")[-1]==p for x in folders)),None)
             if folder is None:folder=options[0]
             url=root+f"{folder}/1.00/woa23_{folder}_{stem}13_01.nc"
-            b=get(url);p=O/f"{stem}_{folder}.nc";p.write_bytes(b)
+            try:b=get(url)
+            except Exception:
+                url=f"https://www.ncei.noaa.gov/thredds-ocean/fileServer/woa23/DATA/{var}/netcdf/{folder}/1.00/woa23_{folder}_{stem}13_01.nc"
+                b=get(url)
+            p=O/f"{stem}_{folder}.nc";p.write_bytes(b)
             x=xr.open_dataset(p,decode_times=False)
             receipts.append(dict(url=url,sha256=hashlib.sha256(b).hexdigest(),attrs={k:str(v) for k,v in x.attrs.items()},decade=decade))
             ds[stem,decade]=x
@@ -58,7 +63,7 @@ def run():
                     vals=[]
                     for stem in ("t","s"):
                         x=ds[stem,dec]; r=x.sel(lat=lat[k],lon=lon[k],method="nearest")
-                        assert abs(float(r.lat)-lat[k])<=.501 and abs(float(r.lon)-lon[k])<=.501
+                        assert abs(float(r.lat)-lat[k])<=.501 and abs((float(r.lon)-lon[k]+180)%360-180)<=.501
                         vals.append(float(r[f"{stem}_{field}"].sel(depth=depth).squeeze()))
                         counts.append(float(r[f"{stem}_dd"].sel(depth=depth).squeeze()) if f"{stem}_dd" in r else np.nan)
                     if np.isfinite(vals).all():
