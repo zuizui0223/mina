@@ -1,0 +1,91 @@
+name: GCB-08r14 ecological narrative
+on:
+  push:
+    branches: ['review/gcb-08-r14-ecological']
+    paths: ['.github/workflows/gcb-08r14-ecological.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{github.token}}
+      EDIT: research/gcb_editorial_20261225
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify completed r13 artifact and frozen evidence
+        run: |
+          set -euo pipefail
+          mkdir -p inputs output
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17841937853/zip" > inputs/r13.zip
+          echo '6a6c668d616cbfe67b40c1255c68aa8bf89ff06c333fda5218ee6f31ea92cdfb  inputs/r13.zip' | sha256sum -c -
+          unzip -q inputs/r13.zip -d output
+          (cd output && sha256sum -c SHA256SUMS)
+          cp output/submission/mina_GCB_manuscript.docx inputs/r13.docx
+          cp output/submission/mina_GCB_supporting_information.pdf inputs/r13-si.pdf
+      - name: Ecological narrative revision only
+        run: |
+          set -euo pipefail
+          python -m pip install python-docx==1.2.0 pymupdf==1.26.6
+          python "$EDIT/editorial_r14.py" output
+          cp "$EDIT/editorial_r14.py" output/reproduction/editorial/
+      - name: Render manuscript and cover
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+          rm output/submission/mina_GCB_{manuscript,cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb-r14-lo --headless --convert-to pdf --outdir output/submission output/submission/mina_GCB_manuscript.docx output/submission/mina_GCB_cover_letter.docx
+      - name: Validate unchanged scientific evidence and revised narrative
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import re,json,zipfile,hashlib
+          from pathlib import Path
+          from docx import Document
+          import fitz
+          sub=Path('output/submission')
+          def ck(ok,label):
+              print(('PASS ' if ok else 'FAIL ')+label,flush=True)
+              assert ok,label
+          def compact(s):return re.sub(r'\s+','',s)
+          def media(p):
+              with zipfile.ZipFile(p) as z:return {n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.startswith('word/media/')}
+          ck(media('inputs/r13.docx')==media(sub/'mina_GCB_manuscript.docx'),'all embedded figures unchanged')
+          a=Document('inputs/r13.docx');d=Document(sub/'mina_GCB_manuscript.docx')
+          p=[q.text for q in d.paragraphs];old=[q.text for q in a.paragraphs];t=' '.join(p)
+          ck(len(old)==len(p),'paragraph structure retained')
+          ck(all(old[i]==p[i] for i in range(13,63) if i not in [14,43,46,52,59,62]),'methods and numerical results verbatim')
+          ck(old[62].startswith(p[62]) and 'mixed-layer' in p[62],'null result retained; duplicate interpretation removed')
+          ck(old[74:]==p[74:],'declarations references and figure captions unchanged')
+          n=len(' '.join(p[p.index('Introduction'):p.index('References')]).split())
+          ck(4500<=n<8000,'body words '+str(n))
+          ck(len(p[4].split())<=300 and '82%' not in p[4],'abstract word limit and headline')
+          ck('three-dimensional foraging environment' in p[0] and 'opportunities and costs of behavioural flexibility' in t,'ecological framing')
+          ck([q for q in p if re.fullmatch(r'Figure \d+',q)]==[f'Figure {i}' for i in range(1,5)],'four ordered figure headings')
+          main=fitz.open(sub/'mina_GCB_manuscript.pdf');s=fitz.open(sub/'mina_GCB_supporting_information.pdf');prior=fitz.open('inputs/r13-si.pdf');cover=fitz.open(sub/'mina_GCB_cover_letter.pdf')
+          m=compact(' '.join(q.get_text() for q in main));st=' '.join(q.get_text() for q in s)
+          for k in ['only four retained losses','77.3%','29.5%','48.2%','10.1073/pnas.2500440122','10.15784/602035','mixed-layer','7.3 percentage points']:
+              ck(compact(k) in compact(t) and compact(k) in m,'source and rendered claim: '+k)
+          def strip(page):return re.sub(r'GCB-08r1[34] / Supporting Information','',page.get_text()).strip()
+          ck(len(s)==len(prior)==33 and all(strip(s[i])==strip(prior[i]) for i in range(1,33)),'SI evidence text unchanged')
+          ck('GCB-08r14' in st and 'Table S19' in st and 'Figure S20' in st,'SI identifiers')
+          ck(all(q.get_text().strip() for q in main) and all(q.get_text().strip() for q in cover),'nonblank main and cover')
+          c=Document(sub/'mina_GCB_cover_letter.docx')
+          ck(all(len(c.paragraphs[i].text.split())<=50 for i in [3,5,7,9,11,13]),'six cover answers <=50 words')
+          print(json.dumps({'main_words':n,'abstract_words':len(p[4].split()),'main_pages':len(main),'SI_pages':len(s),'cover_pages':len(cover)}))
+          PY
+          cd output
+          grep -vE 'submission/mina_GCB_(manuscript|cover_letter)\.(docx|pdf)$|submission/mina_GCB_supporting_information\.pdf$|SI_MANIFEST\.json$' SHA256SUMS | sha256sum -c -
+          mv SHA256SUMS SHA256SUMS.r13
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r14-ecological
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
