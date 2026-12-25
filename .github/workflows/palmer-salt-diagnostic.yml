@@ -1,0 +1,47 @@
+name: Palmer salinity range diagnostic
+on:
+  push:
+    branches: ['analysis/palmer-highres-20261225']
+    paths: ['.github/workflows/palmer-salt-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/palmer_highres
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.3.5 netCDF4 requests
+      - name: Check one January sample per experiment against KMT
+        run: |
+          PYTHONPATH=research/palmer_highres python -u - <<'PY'
+          import source as s,numpy as np,json
+          from pathlib import Path
+          out={}
+          for case,(_,_,lo,hi) in s.CASES.items():
+              row=next(x for x in s.catalog(case) if x[0]=='SALT' and x[2]<=lo<=x[4])
+              _,p,a,b,c,d=row
+              i=lo*12-(a*12+b-1)
+              ys,xs=slice(297,351),slice(433,488)
+              with s.open_ds(p) as ds:
+                  z=ds['SALT']
+                  x=s.arr(z[i,:10,ys,xs])
+                  kmt=np.nan_to_num(s.arr(ds['KMT'][ys,xs]),nan=0)
+                  wet=kmt[None,:,:]>=np.arange(1,11)[:,None,None]
+                  finite=np.isfinite(x);bad=finite&((x<=0)|(x>=45))
+                  lat=s.arr(ds['TLAT'][ys,xs]);lon=s.arr(ds['TLONG'][ys,xs])
+                  loc=[dict(depth_index=int(k),lat=float(lat[y,j]),lon=float(lon[y,j]),kmt=int(kmt[y,j]),value=float(x[k,y,j])) for k,y,j in zip(*np.where(bad&wet))]
+                  rec=dict(units=getattr(z,'units',''),attrs={k:str(getattr(z,k)) for k in z.ncattrs()},raw_range=[float(x[finite].min()),float(x[finite].max())],wet_range=[float(x[finite&wet].min()),float(x[finite&wet].max())],wet_bad=int((bad&wet).sum()),dry_bad=int((bad&~wet).sum()),wet_count=int(wet.sum()),finite_count=int(finite.sum()),wet_bad_locations=loc[:100])
+                  out[case]=rec
+                  print(case,json.dumps(rec),flush=True)
+          Path('salt_diagnostic.json').write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palmer-salt-diagnostic
+          path: salt_diagnostic.json
