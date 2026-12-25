@@ -1,0 +1,86 @@
+name: GCB warming levels — two low-emissions source retries
+on:
+  push:
+    branches: [analysis/gcb-warming-levels-20261225]
+    paths: ['.github/workflows/gcb-warming-low-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  ROOT: research/macro_marine_land_footprint_v1/gentoo_external_reference_20261129/predator_exposure_20261208/vertical_cmip6
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 155
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+
+          - model: CanESM5
+            scenario: ssp126
+            id: '15692182039'
+            pin: '00a32a1208ad72987644f3c83b11b07cc888b59b0817160268996b0191f2c0cd'
+            oldid: '16633211685'
+            oldpin: '3b00638aad56639c0e8e8e0f26af5169cf261a0e2efaa220121f031406128137'
+          - model: CESM2-WACCM
+            scenario: ssp126
+            id: '15692408591'
+            pin: 'd294cd88e2a18dc1783953440883cb978f0c2c4dd59963c0ab8949f6f655edda'
+            oldid: '16632867151'
+            oldpin: '03a8439d49e705686e242c42f1879e724133f7ac3f098791f6174b95aad6a479'
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download pinned original catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17832221701/zip" > catalog.zip
+          echo '83b76dc6508d76d6fc3ef7ebe0a0d5187b9aacd43fc6ef08bc7a7af41c39e7af  catalog.zip' | sha256sum -c -
+          unzip -o catalog.zip
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 xarray==2025.6.1 fsspec==2026.9.0 zarr==2.18.7 'numcodecs<0.16' cftime==1.6.6.1 pyproj==3.8.0 scipy 'aiohttp>=3.10,<4' h5py netCDF4 gsw
+      - name: Fetch original pinned archives
+        run: |
+          set -euo pipefail
+          mkdir -p warming_output
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16609895633/zip" > inventory.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.id }}/zip" > surface.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15169338322/zip" > frame.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.oldid }}/zip" > baseline.zip
+          echo '${{ matrix.oldpin }}  baseline.zip' | sha256sum -c -
+      - name: Extract real scenario and GMST trajectories
+        id: climate
+        run: python "$ROOT/warming_extract_low_repair.py" "${{ matrix.model }}" "${{ matrix.pin }}" "${{ matrix.scenario }}" "${{ matrix.oldpin }}"
+      - name: Score fixed-reference losses, depth and range expansion
+        if: steps.climate.outcome == 'success'
+        run: python "$ROOT/warming_score.py" "${{ matrix.model }}" "${{ matrix.scenario }}" "$ROOT/stage1_scales.csv" "$ROOT/stage2_scales.csv"
+      - name: Historical WOA23 observed T/S validation
+        if: always() && matrix.scenario == 'ssp245'
+        run: |
+          if test -f warming_output/native_geometry.npz; then
+            python "$ROOT/warming_woa.py" "${{ matrix.model }}"
+          else
+            echo 'Original native geometry not reconstructed; observations not scored' | tee warming_output/woa_hold.txt
+          fi
+      - name: Hash evidence
+        if: always()
+        run: |
+          mkdir -p warming_output
+          (cd warming_output; find . -type f ! -name SHA256SUMS ! -name '*.nc' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: warming-${{ matrix.model }}-${{ matrix.scenario }}
+          path: |
+            warming_output/
+            !warming_output/*.nc
+          retention-days: 30
