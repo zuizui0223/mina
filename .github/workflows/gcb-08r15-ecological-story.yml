@@ -1,0 +1,81 @@
+name: GCB-08r15 ecology-first author review
+on:
+  push:
+    branches: [review/gcb-08-r15-ecological-story]
+    paths: ['.github/workflows/gcb-08r15-ecological-story.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  ROOT: research/gcb_krill_thermal_20261225
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verified input and ecology-first revision
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: python-docx==1.2.0 pymupdf==1.26.6 pandas==2.2.3 numpy==2.3.5 matplotlib==3.10.7
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-liberation fonts-dejavu
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17850672556/zip" > prior.zip
+          echo 'e2ff9aff954739d97a6817c028f940ad01eb0f925696fc97c1535a1f97502b4e  prior.zip' | sha256sum -c -
+          unzip -q prior.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS)
+          cp -a prior output
+          python "$ROOT/revise_r15.py" output
+          cp "$ROOT"/{revise_r15.py,GCB_R15_EDITORIAL_BENCHMARK.md} output/reproduction/editorial_r15/
+          rm output/submission/{mina_GCB_manuscript,mina_GCB_cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb15 --headless --convert-to pdf --outdir output/submission output/submission/*.docx
+      - name: Verify retained results and manuscript
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import fitz,re,hashlib,zipfile
+          from pathlib import Path
+          from docx import Document
+          a,b=Path('prior'),Path('output')
+          x,y=[Document(z/'submission/mina_GCB_manuscript.docx') for z in (a,b)]
+          assert x.paragraphs[0].text==y.paragraphs[0].text
+          assert 180<=len(y.paragraphs[4].text.split())<=300
+          for i in range(13,59): assert x.paragraphs[i].text==y.paragraphs[i].text,i
+          for i in (60,61,62):
+              def num(p):return re.findall(r'(?<![A-Za-z])[-−+]?\d+(?:\.\d+)?',re.sub(r'Fig\. 4[a-z,]*|SI section 12','',p.text))
+              assert num(x.paragraphs[i])==num(y.paragraphs[i]),(i,num(x.paragraphs[i]),num(y.paragraphs[i]))
+          for p in (a/'reproduction').rglob('*'):
+              if p.is_file(): assert p.read_bytes()==(b/p.relative_to(a)).read_bytes(),p
+          for z in (a,b):
+              with zipfile.ZipFile(z/'submission/mina_GCB_manuscript.docx') as f:
+                  media={hashlib.sha256(f.read(n)).hexdigest() for n in f.namelist() if n.startswith('word/media/')}
+              if z==a: orig=media
+              else: assert len(orig-media)<=1 and len(media-orig)==1
+          s,t=[fitz.open(z/'submission/mina_GCB_supporting_information.pdf') for z in (a,b)]
+          assert len(s)==len(t)==34
+          def norm(p):return sorted(v.strip() for v in re.sub(r'GCB-08r(?:14\.4|15)','GCB-X',p.get_text()).replace('Fig. 4c','arch.').splitlines() if v.strip())
+          for i in range(34):assert norm(s[i])==norm(t[i]),i
+          m=fitz.open(b/'submission/mina_GCB_manuscript.pdf')
+          body=' '.join(' '.join(p.get_text().split()) for p in m)
+          assert 'Bas et al., 2025' in body and 'Sojitra et al., 2024' in body
+          assert '111/150' in body or '111 of 150' in body
+          assert '28 of 34' in body
+          assert len(fitz.open(b/'submission/mina_GCB_cover_letter.pdf'))>=1
+          print('PASS: unchanged methods, primary results, numerical prey results, all reproduction files, other figures and 34-page SI')
+          print('Manuscript pages:',len(m),'Abstract words:',len(y.paragraphs[4].text.split()))
+          PY
+          cd output
+          mv SHA256SUMS SHA256SUMS.r14.4
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r15-ecology-first
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
