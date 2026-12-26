@@ -88,9 +88,11 @@ for pg in pdf:
   for l in b.get('lines',[]):
    for s in l['spans']:
     t=s['text'];new=t.replace('GCB-08r14.4','GCB-08r15')
-    if pg.number==19:new=new.replace('Fig. 4c','archive')
+    if pg.number==19:new=new.replace('Fig. 4c','arch.')
     if t!=new:
-     changes.append((s,new));pg.add_redact_annot(fitz.Rect(s['bbox']),fill=(1,1,1))
+     changes.append((s,new));rect=fitz.Rect(s['bbox'])
+     if t=='Fig. 4c':rect.x1=447.0
+     pg.add_redact_annot(rect,fill=(1,1,1))
  if changes:
   pg.apply_redactions(images=0,graphics=0,text=0)
   for s,new in changes:
