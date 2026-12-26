@@ -58,7 +58,7 @@ jobs:
               else: assert len(orig-media)<=1 and len(media-orig)==1
           s,t=[fitz.open(z/'submission/mina_GCB_supporting_information.pdf') for z in (a,b)]
           assert len(s)==len(t)==34
-          def norm(p):return sorted(v.strip() for v in re.sub(r'GCB-08r(?:14\.4|15)','GCB-X',p.get_text()).replace('Fig. 4c','archive').splitlines() if v.strip())
+          def norm(p):return sorted(v.strip() for v in re.sub(r'GCB-08r(?:14\.4|15)','GCB-X',p.get_text()).replace('Fig. 4c','arch.').splitlines() if v.strip())
           for i in range(34):assert norm(s[i])==norm(t[i]),i
           m=fitz.open(b/'submission/mina_GCB_manuscript.pdf')
           body=' '.join(' '.join(p.get_text().split()) for p in m)
