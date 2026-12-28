@@ -1,0 +1,50 @@
+name: GCB-08r16 central-place foraging and three-dimensional climate change
+on:
+  push:
+    branches: [review/gcb-08-r16-central-place-3d]
+    paths: ['.github/workflows/gcb-08r16-central-place-3d.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  ROOT: research/gcb_krill_thermal_20261225
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble verified r15 input and revise r16
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: python-docx==1.2.0 pymupdf==1.26.6
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-liberation fonts-dejavu
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17888570645/zip" > prior.zip
+          echo 'f399a2460ecbb7426e55864df43597b1e443178ec1c41a9e01a4ef04735f80ec  prior.zip' | sha256sum -c -
+          unzip -q prior.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS)
+          cp -a prior output
+          python "$ROOT/revise_r16.py" output
+          cp "$ROOT"/{revise_r16.py,verify_r16.py,GCB_R16_CENTRAL_PLACE.md} output/reproduction/editorial_r16/
+          rm output/submission/{mina_GCB_manuscript,mina_GCB_cover_letter}.pdf
+          libreoffice -env:UserInstallation=file:///tmp/gcb16 --headless --convert-to pdf --outdir output/submission output/submission/*.docx
+      - name: Verify evidence retention and revised manuscript
+        run: |
+          set -euo pipefail
+          python "$ROOT/verify_r16.py" prior output pdf
+          cd output
+          mv SHA256SUMS SHA256SUMS.r15
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GCB-08r16-central-place-3d
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
